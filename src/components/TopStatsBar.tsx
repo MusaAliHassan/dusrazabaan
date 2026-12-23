@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Flame, Heart, Zap, Sparkles } from 'lucide-react';
+import { Flame, Heart } from 'lucide-react';
 import type { ScriptMode, UserProgress } from '../types';
 import { msUntilNextHeart } from '../lib/storage';
 
@@ -11,7 +11,7 @@ interface TopStatsBarProps {
 
 const SCRIPT_LABELS: Record<ScriptMode, string> = {
   both: 'Both',
-  marked: 'ā/ī/ū',
+  marked: 'Marked',
   plain: 'Plain',
 };
 
@@ -36,37 +36,37 @@ export function TopStatsBar({ progress, onCycleScriptMode, onPracticeForHeart }:
   const remMs = msUntilNextHeart(progress);
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--dz-bg)]/95 backdrop-blur-md border-b border-[var(--dz-border)] pt-safe">
-      <div className="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-30 bg-[var(--dz-bg)]/95 backdrop-blur-sm border-b border-[var(--dz-border)] pt-safe">
+      <div className="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <span className="font-serif-urdu font-bold text-base tracking-tight text-[var(--dz-text)]">
+          DusraZabaan
+        </span>
+
         <div className="flex items-center gap-3">
-          {/* Streak */}
-          <div className="flex items-center gap-1 font-extrabold text-sm text-orange-600 dark:text-orange-400">
-            <Flame className={`w-5 h-5 ${progress.streak > 0 ? 'fill-orange-500 text-orange-500' : 'opacity-50'}`} />
+          <div className="flex items-center gap-1 text-xs font-semibold text-[var(--dz-accent)]">
+            <Flame className="w-4 h-4" />
             <span>{progress.streak}</span>
           </div>
-          {/* XP */}
-          <div className="flex items-center gap-1 font-extrabold text-sm text-amber-600 dark:text-amber-400">
-            <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
-            <span>{progress.xp}</span>
+          <div className="text-xs font-semibold text-[var(--dz-muted)]">
+            {progress.xp} XP
           </div>
-          {/* Hearts */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setShowHeartsMenu((v) => !v)}
-              className="flex items-center gap-1 font-extrabold text-sm text-rose-600 dark:text-rose-400 px-1.5 py-0.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              className="flex items-center gap-1 text-xs font-semibold text-[var(--dz-danger)] px-1 py-0.5 rounded hover:bg-[var(--dz-danger-soft)]"
               aria-label="Hearts status"
             >
-              <Heart className={`w-5 h-5 ${progress.hearts > 0 ? 'fill-rose-500 text-rose-500' : 'opacity-40'}`} />
+              <Heart className={`w-4 h-4 ${progress.hearts > 0 ? 'fill-current' : 'opacity-40'}`} />
               <span>{progress.hearts}</span>
             </button>
             {showHeartsMenu && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowHeartsMenu(false)} />
-                <div className="absolute left-0 top-10 z-50 w-64 dz-card p-4 shadow-xl animate-dz-pop">
+                <div className="absolute right-0 top-9 z-50 w-60 dz-card p-4 shadow-lg animate-dz-pop">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-extrabold text-sm">Hearts</span>
-                    <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
+                    <span className="font-semibold text-sm">Hearts</span>
+                    <span className="text-xs font-semibold text-[var(--dz-danger)]">
                       {progress.hearts} / {progress.maxHearts}
                     </span>
                   </div>
@@ -74,18 +74,18 @@ export function TopStatsBar({ progress, onCycleScriptMode, onPracticeForHeart }:
                     {Array.from({ length: progress.maxHearts }).map((_, i) => (
                       <Heart
                         key={i}
-                        className={`w-5 h-5 ${
-                          i < progress.hearts ? 'fill-rose-500 text-rose-500' : 'text-[var(--dz-border)]'
+                        className={`w-4 h-4 ${
+                          i < progress.hearts ? 'fill-[var(--dz-danger)] text-[var(--dz-danger)]' : 'text-[var(--dz-border)]'
                         }`}
                       />
                     ))}
                   </div>
                   {progress.hearts >= progress.maxHearts ? (
-                    <p className="text-xs text-[var(--dz-muted)]">You have full hearts! Keep speaking Urdu.</p>
+                    <p className="text-xs text-[var(--dz-muted)]">Full hearts.</p>
                   ) : (
                     <div className="space-y-2.5">
                       <p className="text-xs text-[var(--dz-muted)]">
-                        Next heart refills in <span className="font-extrabold text-[var(--dz-text)]">{formatCountdown(remMs)}</span>
+                        Next heart in <span className="font-semibold text-[var(--dz-text)]">{formatCountdown(remMs)}</span>
                       </p>
                       <button
                         type="button"
@@ -93,10 +93,9 @@ export function TopStatsBar({ progress, onCycleScriptMode, onPracticeForHeart }:
                           setShowHeartsMenu(false);
                           onPracticeForHeart();
                         }}
-                        className="dz-btn dz-btn-primary w-full py-2 text-xs flex items-center justify-center gap-1.5"
+                        className="dz-btn dz-btn-primary w-full py-2 text-xs"
                       >
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Practice to earn a heart</span>
+                        Practice to restore one
                       </button>
                     </div>
                   )}
@@ -104,18 +103,16 @@ export function TopStatsBar({ progress, onCycleScriptMode, onPracticeForHeart }:
               </>
             )}
           </div>
-        </div>
 
-        {/* Brand + Script Mode Quick Toggle */}
-        <button
-          type="button"
-          onClick={onCycleScriptMode}
-          title="Switch Roman Urdu style (Both / Vowel-marked / Plain)"
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border-2 border-[var(--dz-border)] bg-[var(--dz-surface)] text-xs font-extrabold text-[var(--dz-primary)] active:scale-95 transition"
-        >
-          <span className="text-[10px] uppercase tracking-wide text-[var(--dz-muted)]">Script:</span>
-          <span>{SCRIPT_LABELS[progress.scriptMode]}</span>
-        </button>
+          <button
+            type="button"
+            onClick={onCycleScriptMode}
+            title="Switch Roman Urdu display"
+            className="px-2 py-1 rounded-md border border-[var(--dz-border)] bg-[var(--dz-surface)] text-[11px] font-semibold text-[var(--dz-text)] hover:bg-[var(--dz-surface-alt)]"
+          >
+            {SCRIPT_LABELS[progress.scriptMode]}
+          </button>
+        </div>
       </div>
     </header>
   );

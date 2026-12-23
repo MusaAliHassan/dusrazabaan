@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u5-1',
       title: 'How Urdu names big emotions',
       patternLabel: 'Mujhe ġhuṣṣa ā rahā hai · Maiñ khush hūñ',
-      summary: 'Some feelings ARE you ("maiñ khush hūñ" = I am happy, "maiñ thakā hūñ" = I am tired). Others COME TO you with "mujhe … ānā / lagnā" ("mujhe ġhuṣṣa ā rahā hai" = anger is coming to me, "mujhe ḍar lag rahā hai" = fear is striking me)!',
+      summary: 'Some feelings use "hūñ" directly ("maiñ khush hūñ" = I am happy). Others come to you using "mujhe" ("mujhe ġhuṣṣa ā rahā hai", "mujhe ḍar lag rahā hai").',
       exampleSentenceId: 'u5_l2_s2',
     },
     {
       id: 'gp-u5-2',
       title: 'Gentle encouragement with "Shābāsh" & "Mat"',
-      patternLabel: 'Shābāsh! · Ghabrāo mat',
-      summary: 'Words like "shābāsh" (well done), "merī jān" (my dear life), and "ṣabr karo" (be patient) anchor an affectionate Urdu home — firm on character, soft in tone.',
+      patternLabel: 'Shābāsh · Ghabrāo mat',
+      summary: 'Phrases like "shābāsh" (well done), "merī jān" (dear), and "ṣabr karo" (be patient) keep correction calm and affectionate.',
       exampleSentenceId: 'u5_l1_s1',
     },
   ],
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'Bravo! You [ne] very good work did.',
           context: 'To Kids • Praise',
           tts: 'شاباش! تم نے بہت اچھا کام کیا۔',
-          grammarNote: 'Classic "ne" past! Because "kām" (work/job) is masculine, both "achhā" and "kiyā" take masculine singular endings.',
+          grammarNote: '"Kām" (work/job) is masculine, so after "ne" both "achhā" and "kiyā" take masculine singular endings.',
           grammarTags: ['ne-past', 'gender', 'expression'],
           breakdown: [
             { marked: 'Shābāsh', plain: 'Shabash', literal: 'well done / bravo', role: 'interjection', category: 'expression', tts: 'شاباش' },
@@ -55,7 +55,7 @@ export const unit = {
           literal: 'To-me you on much pride is.',
           context: 'To Kids • Pride',
           tts: 'مجھے تم پر بہت فخر ہے۔',
-          grammarNote: 'Urdu says "pride ON you" ("tum par fakhr")! Remember "par" + "mujhe … hai" gives heartfelt weight.',
+          grammarNote: 'Urdu says pride "on" someone: "tum par fakhr".',
           grammarTags: ['ko-experiencer', 'postposition'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -73,7 +73,7 @@ export const unit = {
           literal: 'Come, my life, to-the-neck attach.',
           context: 'To Kids • Affection',
           tts: 'آؤ، میری جان، گلے لگ جاؤ۔',
-          grammarNote: '"Gale lagnā" literally = "to cling to the neck" (warm hug). "Jān" (life/soul) is always feminine → "merī jān" even for a son!',
+          grammarNote: '"Gale lagnā" means to hug. "Jān" is feminine, so "merī jān" is used for both boys and girls.',
           grammarTags: ['gender', 'compound-verb', 'expression'],
           breakdown: [
             { marked: 'Merī jān', plain: 'Meri jaan', literal: 'my life / sweetheart', role: 'term of endearment', category: 'expression', tts: 'میری جان' },
@@ -89,7 +89,7 @@ export const unit = {
           literal: 'I you with much love do (m.).',
           context: 'Home • Affection',
           tts: 'میں تم سے بہت پیار کرتا ہوں۔',
-          grammarNote: 'Urdu says "love WITH someone" ("tum se pyār karnā")! A mother says "kartī hūñ".',
+          grammarNote: 'Urdu says love "with" someone ("tum se pyār karnā"). A mother says "kartī hūñ".',
           grammarTags: ['postposition', 'habitual', 'gender'],
           breakdown: [
             { marked: 'Maiñ', plain: 'Main', literal: 'I', role: 'pronoun', category: 'pronoun' },
@@ -122,7 +122,7 @@ export const unit = {
           literal: 'How-much good (f.) thing said (f.) you [ne]!',
           context: 'To Kids • Praise',
           tts: 'کتنی اچھی بات کہی تم نے!',
-          grammarNote: 'Look at that triple feminine agreement: "kitnī" + "achhī" + "bāt" + "kahī" — Urdu sounds like music when every ending rhymes!',
+          grammarNote: 'All four words agree with feminine "bāt": "kitnī", "achhī", "bāt", "kahī".',
           grammarTags: ['ne-past', 'gender'],
           breakdown: [
             { marked: 'Kitnī', plain: 'Kitni', literal: 'how / what a (f.)', role: 'exclamative (f.)', category: 'adj', tts: 'کتنی' },
@@ -148,7 +148,7 @@ export const unit = {
           literal: 'Today I very happy am.',
           context: 'Home • Feelings',
           tts: 'آج میں بہت خوش ہوں۔',
-          grammarNote: '"Khush" (happy) is invariable (same for boys and girls!). Opposite: "udās" (sad) or "nārāẓ" (upset/displeased).',
+          grammarNote: '"Khush" does not change for gender. Opposites: "udās" (sad) and "nārāẓ" (upset).',
           grammarTags: ['pronoun'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'adverb', category: 'adj' },
@@ -165,7 +165,7 @@ export const unit = {
           literal: 'To-me anger coming is.',
           context: 'Home • Feelings',
           tts: 'مجھے غصہ آ رہا ہے۔',
-          grammarNote: 'What a gentle framing for kids too! Anger isn\'t who you ARE — it\'s a wave "coming to you" ("ġhuṣṣa ānā") that can pass.',
+          grammarNote: 'In Urdu, anger is framed as something arriving ("ġhuṣṣa ānā") rather than something you are.',
           grammarTags: ['ko-experiencer', 'continuous'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -181,7 +181,7 @@ export const unit = {
           literal: 'Fear don\'t, I right-here am.',
           context: 'To Kids • Comfort',
           tts: 'ڈرو مت، میں یہیں ہوں۔',
-          grammarNote: '"Yahāñ" = here; "yahīñ" = RIGHT here (extra emphatic reassurance!). Similarly "wahāñ" → "wahīñ" = right there.',
+          grammarNote: '"Yahīñ" means "right here" (emphatic form of "yahāñ"). Similarly "wahīñ" means "right there".',
           grammarTags: ['negation', 'imperative'],
           breakdown: [
             { marked: 'Ḍaro mat', plain: 'Daro mat', literal: 'don\'t be afraid', role: 'neg. imperative', category: 'negation', tts: 'ڈرو مت' },
@@ -198,7 +198,7 @@ export const unit = {
           literal: 'Question you me with upset are?',
           context: 'Home • Feelings',
           tts: 'کیا تم مجھ سے ناراض ہو؟',
-          grammarNote: 'Before "se", "maiñ" becomes "mujh" (just like "ye" → "is"!). So "angry/upset with me" = "mujh se nārāẓ".',
+          grammarNote: 'Before "se", "maiñ" becomes "mujh", so "upset with me" is "mujh se nārāẓ".',
           grammarTags: ['oblique', 'postposition', 'question'],
           breakdown: [
             { marked: 'Kyā', plain: 'Kya', literal: '(yes/no)', role: 'question starter', category: 'question' },
@@ -214,9 +214,9 @@ export const unit = {
           plain: 'Aaj dil bahut udas hai.',
           english: 'Today my heart feels very sad.',
           literal: 'Today heart very sad is.',
-          context: 'Home • Poetry bridge',
+          context: 'Home • Feelings',
           tts: 'آج دل بہت اداس ہے۔',
-          grammarNote: 'In Urdu, people naturally speak through "dil" (heart) even at home — and it connects directly to majālis & ghazal poetry!',
+          grammarNote: 'Everyday Urdu often speaks through "dil" (heart), the same word used throughout majālis and ghazals.',
           grammarTags: ['poetic'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'adverb', category: 'adj' },
@@ -259,7 +259,7 @@ export const unit = {
           literal: 'Noise don\'t stir-up, Grandpa sleeping are.',
           context: 'To Kids • Home',
           tts: 'شور مت مچاؤ، دادو سو رہے ہیں۔',
-          grammarNote: '"Shor machānā" = to make a ruckus/noise. Notice Grandpa gets respectful plural "so rahe haiñ"!',
+          grammarNote: '"Shor machānā" means making a lot of noise. Grandpa takes respectful plural "so rahe haiñ".',
           grammarTags: ['negation', 'continuous', 'polite'],
           breakdown: [
             { marked: 'Shor', plain: 'Shor', literal: 'noise', role: 'noun (m.)', category: 'noun', tts: 'شور' },
@@ -276,7 +276,7 @@ export const unit = {
           literal: 'Own turn of wait do.',
           context: 'To Kids • Sharing',
           tts: 'اپنی باری کا انتظار کرو۔',
-          grammarNote: '"Bārī" (turn, f.) → "apnī bārī". "Intezār" (waiting, m.) → "kā intezār". Two gender matches inside one crisp sentence!',
+          grammarNote: '"Bārī" (turn) is feminine, so "apnī bārī". "Intezār" (waiting) is masculine, so "kā intezār".',
           grammarTags: ['apna', 'ka-ki-ke', 'gender'],
           breakdown: [
             { marked: 'Apnī', plain: 'Apni', literal: 'your own (f.)', role: 'reflexive poss.', category: 'pronoun', tts: 'اپنی' },
@@ -311,7 +311,7 @@ export const unit = {
           literal: 'Of-shouting need not, calm with talk do.',
           context: 'To Kids • Calm',
           tts: 'چیخنے کی ضرورت نہیں، آرام سے بات کرو۔',
-          grammarNote: '"X kī zarūrat nahīñ" = "there is no need to X"! "Zarūrat" is feminine, so it always takes "kī".',
+          grammarNote: '"X kī zarūrat nahīñ" means "there is no need to X". "Zarūrat" is feminine, so "kī".',
           grammarTags: ['oblique', 'ka-ki-ke', 'negation'],
           breakdown: [
             { marked: 'Chīkhne', plain: 'Cheekhne', literal: 'shouting (obl.)', role: 'infinitive (obl.)', category: 'verb', tts: 'چیخنے' },
@@ -329,7 +329,7 @@ export const unit = {
           literal: 'Patience with work take, stubbornness don\'t do.',
           context: 'To Kids • Character',
           tts: 'صبر سے کام لو، ضد مت کرو۔',
-          grammarNote: '"Ṣabr" (patience/steadfastness) is a thread linking everyday parenting right into *majālis* and *maṣā\'ib*! "Zid karnā" = to throw a tantrum / insist stubbornly.',
+          grammarNote: '"Ṣabr" (patience) appears in everyday parenting as well as majālis and maṣā\'ib. "Zid karnā" means being stubborn or throwing a tantrum.',
           grammarTags: ['majalis', 'negation', 'postposition'],
           breakdown: [
             { marked: 'Ṣabr se', plain: 'Sabr se', literal: 'with patience', role: 'postp. phrase', category: 'majalis', tts: 'صبر سے' },
@@ -346,7 +346,7 @@ export const unit = {
           literal: 'Fighting bad thing is, sharing having-done play.',
           context: 'To Kids • Siblings',
           tts: 'لڑنا بری بات ہے، مل بانٹ کر کھیلو۔',
-          grammarNote: '"Mil bāñṭ kar" (combining "meet" + "share") is classic natural Urdu for sharing with siblings and friends!',
+          grammarNote: '"Mil bāñṭ kar" is the standard phrase for sharing with siblings or friends.',
           grammarTags: ['gender', 'connector', 'imperative'],
           breakdown: [
             { marked: 'Laṛnā', plain: 'Larna', literal: 'to fight', role: 'infinitive', category: 'verb', tts: 'لڑنا' },
@@ -371,10 +371,10 @@ export const unit = {
           literal: 'Stop go! Ahead car coming is.',
           context: 'To Kids • Safety',
           tts: 'رک جاؤ! آگے گاڑی آ رہی ہے۔',
-          grammarNote: '"Ruk jāo" = stop right there! "Gāṛī" (car/vehicle) is feminine → "ā rahī hai".',
+          grammarNote: '"Ruk jāo" means stop. "Gāṛī" (car) is feminine, so "ā rahī hai".',
           grammarTags: ['compound-verb', 'continuous', 'gender'],
           breakdown: [
-            { marked: 'Ruk jāo', plain: 'Ruk jao', literal: 'stop!', role: 'compound imp.', category: 'verb', tts: 'رک جاؤ' },
+            { marked: 'Ruk jāo', plain: 'Ruk jao', literal: 'stop', role: 'compound imp.', category: 'verb', tts: 'رک جاؤ' },
             { marked: 'āge', plain: 'aage', literal: 'ahead / in front', role: 'adverb', category: 'adj', tts: 'آگے' },
             { marked: 'gāṛī', plain: 'gari', literal: 'car / vehicle', role: 'noun (f.)', category: 'noun', tts: 'گاڑی' },
             { marked: 'ā rahī hai', plain: 'aa rahi hai', literal: 'is coming (f.)', role: 'continuous verb', category: 'verb', tts: 'آ رہی ہے' },
@@ -388,7 +388,7 @@ export const unit = {
           literal: 'My hand having-held walk.',
           context: 'To Kids • Safety',
           tts: 'میرا ہاتھ پکڑ کر چلو۔',
-          grammarNote: 'Notice how natural "pakaṛ kar" ("having held") feels compared to clunky English phrasing!',
+          grammarNote: '"Pakaṛ kar" means "holding" or "having grabbed".',
           grammarTags: ['connector', 'imperative'],
           breakdown: [
             { marked: 'Merā hāth', plain: 'Mera haath', literal: 'my hand (m.)', role: 'noun phrase (m.)', category: 'noun', tts: 'میرا ہاتھ' },
@@ -404,7 +404,7 @@ export const unit = {
           literal: 'This to hand don\'t apply, hot is.',
           context: 'To Kids • Safety',
           tts: 'اس کو ہاتھ مت لگاؤ، گرم ہے۔',
-          grammarNote: 'Idiomatic gold! "Hāth lagānā" literally = "to put a hand to" = "to touch". Remember "ye" → "is" before "ko".',
+          grammarNote: '"Hāth lagānā" (literally "put a hand to") means to touch. "Ye" shifts to "is" before "ko".',
           grammarTags: ['oblique', 'negation', 'imperative'],
           breakdown: [
             { marked: 'Is ko', plain: 'Is ko', literal: 'to this (it)', role: 'oblique + postp.', category: 'pronoun', tts: 'اس کو' },
@@ -436,7 +436,7 @@ export const unit = {
           literal: 'Run don\'t, straight walking keep.',
           context: 'To Kids • Outdoors',
           tts: 'دوڑو مت، سیدھے چلتے رہو۔',
-          grammarNote: 'Verb stem + "-te raho" = "keep on doing"! ("chalte raho" = keep walking, "sīkhte raho" = keep learning!).',
+          grammarNote: 'Verb stem plus "-te raho" means "keep doing": "chalte raho" (keep walking), "sīkhte raho" (keep learning).',
           grammarTags: ['negation', 'continuous', 'imperative'],
           breakdown: [
             { marked: 'Dauṛo mat', plain: 'Dauro mat', literal: 'don\'t run', role: 'neg. imperative', category: 'negation', tts: 'دوڑو مت' },
@@ -452,7 +452,7 @@ export const unit = {
           literal: 'My gaze of in-front stay.',
           context: 'To Kids • Outdoors',
           tts: 'میری نظر کے سامنے رہو۔',
-          grammarNote: '"Naẓar" (gaze/sight, f.) is a gorgeous word bridging parenting, *adab*, and poetry! "Ke sāmne" = in front of.',
+          grammarNote: '"Naẓar" (sight/gaze, f.) is used in daily speech, adab, and poetry. "Ke sāmne" means in front of.',
           grammarTags: ['gender', 'postposition', 'poetic'],
           breakdown: [
             { marked: 'Merī naẓar', plain: 'Meri nazar', literal: 'my sight/gaze (f.)', role: 'noun phrase (f.)', category: 'noun', tts: 'میری نظر' },
@@ -476,7 +476,7 @@ export const unit = {
           literal: 'Me from mistake happened (f.), forgiven do.',
           context: 'Home • Repair',
           tts: 'مجھ سے غلطی ہو گئی، معاف کر دو۔',
-          grammarNote: 'Classic humble Urdu grammar: "A mistake happened FROM me" ("mujh se ġhalatī ho ga\'ī"), softening blame while taking ownership!',
+          grammarNote: 'Urdu often softens blame by saying "a mistake happened from me" ("mujh se ġhalatī ho ga\'ī").',
           grammarTags: ['postposition', 'gender', 'past'],
           breakdown: [
             { marked: 'Mujh se', plain: 'Mujh se', literal: 'from / by me', role: 'oblique + postp.', category: 'postposition' },
@@ -493,7 +493,7 @@ export const unit = {
           literal: 'I [ne] to-you forgiven made.',
           context: 'Home • Warmth',
           tts: 'میں نے تمہیں معاف کیا۔',
-          grammarNote: 'When the object is a person marked with "ko/tumheñ", the "ne" past verb defaults to masculine singular "kiyā"!',
+          grammarNote: 'When the object is a person marked with "ko" or "tumheñ", the "ne" past verb defaults to masculine singular "kiyā".',
           grammarTags: ['ne-past', 'polite'],
           breakdown: [
             { marked: 'Maiñ ne', plain: 'Main ne', literal: 'I (agent)', role: 'ergative pronoun', category: 'pronoun' },
@@ -509,7 +509,7 @@ export const unit = {
           literal: 'Come, reconciliation let-us-do.',
           context: 'To Kids • Siblings',
           tts: 'چلو، صلح کر لیتے ہیں۔',
-          grammarNote: '"Ṣulaḥ" = peace / reconciliation (a word children will also hear in Islamic history and *majālis*!).',
+          grammarNote: '"Ṣulaḥ" means peace or making up after an argument.',
           grammarTags: ['habitual', 'majalis'],
           breakdown: [
             { marked: 'Chalo', plain: 'Chalo', literal: 'come on', role: 'encouragement', category: 'expression' },
@@ -525,7 +525,7 @@ export const unit = {
           literal: 'I your (f.) matter understand (m.).',
           context: 'To Kids • Empathy',
           tts: 'میں تمہاری بات سمجھتا ہوں۔',
-          grammarNote: '"Tum + kī" fuses into "tumhārī" (matching feminine "bāt")! Mother says "samajhtī hūñ".',
+          grammarNote: '"Tum" plus "kī" becomes "tumhārī" (matching feminine "bāt"). A mother says "samajhtī hūñ".',
           grammarTags: ['gender', 'habitual'],
           breakdown: [
             { marked: 'Tumhārī', plain: 'Tumhari', literal: 'your (f., warm)', role: 'possessive (f.)', category: 'pronoun', tts: 'تمہاری' },
@@ -557,7 +557,7 @@ export const unit = {
           literal: 'Tears wipe-away, I with am.',
           context: 'To Kids • Comfort',
           tts: 'آنسو پونچھ لو، میں ساتھ ہوں۔',
-          grammarNote: 'Everyday "āñsū" (tears) meets its poetic twin "ashk" later in our *maṣā\'ib* and poetry units!',
+          grammarNote: 'Everyday "āñsū" (tears) corresponds to literary "ashk" in maṣā\'ib and poetry.',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Āñsū', plain: 'Aansu', literal: 'tears', role: 'noun (m.)', category: 'noun', tts: 'آنسو' },

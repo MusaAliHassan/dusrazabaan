@@ -2,7 +2,7 @@ export const unit = {
   id: 'u10',
   order: 10,
   title: 'Poetry & Sha\'irī Imagery',
-  subtitle: 'Heart, night, light, garden, fate & classic lines',
+  subtitle: 'Heart, night, light, garden, fate, and couplets',
   focus: 'Decoding ghazals, marthiyas, and poetic idioms through compact couplets and rich izāfat phrases.',
   color: '#9f1239',
   accentBg: 'from-rose-800 to-amber-700',
@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u10-1',
       title: 'Why Urdu poetry bends word order',
       patternLabel: 'Hum ne dekhā hai / Dekhā hai hum ne',
-      summary: 'Poets freely move the verb or phrase for rhythm and rhyme ("qāfiya"). If a line sounds scrambled, hunt for the verb first, then check "-e-" izāfats and postpositions ("se/meñ/par/ko")!',
+      summary: 'Poets rearrange phrases for meter and rhyme ("qāfiya"). If a line sounds inverted, locate the verb first, then check "-e-" izāfats and postpositions ("se/meñ/par/ko").',
       exampleSentenceId: 'u10_l1_s2',
     },
     {
       id: 'gp-u10-2',
       title: 'Poetic double-meanings to smile at',
       patternLabel: 'shab · sahar · gul · kāñṭā · sham\' · parwāna',
-      summary: 'Poetry speaks in layered symbols: "shab" (night) = sorrow/separation; "sahar" (dawn) = hope/relief; "gul/chaman" (rose/garden) = beloved/beauty; "parwāna" (moth drawn to a flame) = selfless lover/devotee!',
+      summary: 'Common poetic symbols: "shab" (night) often stands for sorrow or separation; "sahar" (dawn) for relief; "gul/chaman" (rose/garden) for beauty; "parwāna" (moth around a flame) for devotion.',
       exampleSentenceId: 'u10_l2_s1',
     },
   ],
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'Of-heart matter tongue on not comes.',
           context: 'Poetry • Idiom',
           tts: 'دل کی بات زبان پر نہیں آتی۔',
-          grammarNote: '"Zubān" = both "tongue" AND "language" (like "DusraZabaan" = "second language"!). Notice "bāt" (f.) → "ātī".',
+          grammarNote: '"Zubān" means both tongue and language. "Bāt" is feminine, so "ātī".',
           grammarTags: ['poetic', 'ka-ki-ke', 'negation'],
           breakdown: [
             { marked: 'Dil kī bāt', plain: 'Dil ki baat', literal: 'the heart\'s unspoken thought', role: 'poss. phrase (f.)', category: 'poetic', tts: 'دل کی بات' },
@@ -54,7 +54,7 @@ export const unit = {
           literal: 'Secret-of-heart anyone to told not goes.',
           context: 'Poetry • Passive ability',
           tts: 'رازِ دل کسی سے کہا نہیں جاتا۔',
-          grammarNote: 'Poetic passive! "Nahīñ [past part.] jātā" = "cannot be done / I just can\'t bring myself to..." ("rahā nahīñ jātā" = can\'t bear it). And "ko\'ī" → "kisī" before "se"!',
+          grammarNote: '"Nahīñ [past part.] jātā" expresses inability ("cannot be told"). "Ko\'ī" becomes "kisī" before "se".',
           grammarTags: ['izafat', 'poetic', 'passive', 'oblique'],
           breakdown: [
             { marked: 'Rāz-e-dil', plain: 'Raz-e-dil', literal: 'secret of the heart', role: 'izāfat phrase', category: 'izafat', tts: 'رازِ دل' },
@@ -70,7 +70,7 @@ export const unit = {
           literal: 'Love and devotion in peace also is and storm also.',
           context: 'Poetry • Balance',
           tts: 'محبت اور عشق میں سکون بھی ہے اور طوفان بھی۔',
-          grammarNote: 'Repeating "bhī … aur … bhī" means "both … AND …"! "Ishq" is deeper, consuming love/devotion compared to gentle "mohabbat" or "ulfat".',
+          grammarNote: '"Bhī ... aur ... bhī" means "both ... and ...". "Ishq" denotes intense devotion compared to "mohabbat".',
           grammarTags: ['poetic', 'connector'],
           breakdown: [
             { marked: 'Mohabbat', plain: 'Mohabbat', literal: 'love / affection', role: 'noun (f.)', category: 'poetic', tts: 'محبت' },
@@ -86,7 +86,7 @@ export const unit = {
           literal: 'This chest in how-much longing and wish remaining is.',
           context: 'Poetry • Longing',
           tts: 'اس سینے میں کتنی آرزو اور تمنا باقی ہے۔',
-          grammarNote: 'Rich longing cluster: "ārzū" (yearning, f.), "tamannā" (heartfelt wish, f.), "armān" (cherished dream, m.), "hasrat" (unfulfilled longing, f.)!',
+          grammarNote: 'Related words for longing: "ārzū" (f.), "tamannā" (f.), "armān" (m.), and "hasrat" (f., unfulfilled longing).',
           grammarTags: ['poetic', 'oblique'],
           breakdown: [
             { marked: 'Sīne meñ', plain: 'Seene mein', literal: 'in the chest/heart', role: 'noun (obl.) + postp.', category: 'poetic', tts: 'سینے میں' },
@@ -102,7 +102,7 @@ export const unit = {
           literal: 'Eye-of-moist behind a deep heart hidden is.',
           context: 'Poetry • Izāfat',
           tts: 'چشمِ نم کے پیچھے ایک گہرا قلب چھپا ہے۔',
-          grammarNote: '"Chashm" = poetic word for "āñkh" (eye)! "Chashm-e-nam" = "moist/tearful eye". "Qalb" = elevated Arabic word for heart/spirit.',
+          grammarNote: '"Chashm" is the poetic word for eye ("āñkh"). "Qalb" is the Arabic word for heart.',
           grammarTags: ['izafat', 'poetic', 'postposition'],
           breakdown: [
             { marked: 'Chashm-e-nam', plain: 'Chashm-e-nam', literal: 'moist/tearful eye', role: 'poetic izāfat', category: 'izafat', tts: 'چشمِ نم' },
@@ -119,7 +119,7 @@ export const unit = {
           literal: 'Without-you reason and frenzy in difference not stayed.',
           context: 'Poetry • Intimate "Tū"',
           tts: 'تیرے بغیر ہوش و جنون میں فرق نہیں رہا۔',
-          grammarNote: 'Classic poetic "o" ("and")! Instead of "aur", poets glue two words with "-o-": "hosh-o-junūn" (reason and passion), "shab-o-roz" (night and day)!',
+          grammarNote: 'Poetic "o" connects two nouns like "aur": "hosh o junūn" (reason and passion), "shab o roz" (night and day).',
           grammarTags: ['poetic', 'aap-vs-tum', 'negation'],
           breakdown: [
             { marked: 'Tere baġhair', plain: 'Tere baghair', literal: 'without you (intimate)', role: 'postp. phrase', category: 'pronoun', tts: 'تیرے بغیر' },
@@ -143,7 +143,7 @@ export const unit = {
           literal: 'Night-of-grief after of-dawn light will-come.',
           context: 'Poetry • Hope',
           tts: 'شبِ غم کے بعد سحر کا نور آئے گا۔',
-          grammarNote: 'A favorite hopeful motif in both ghazals and marthiyas: "shab" (night) → "sahar" (dawn)! Pair "shab-e-gham" (night of grief) with "subh-e-ummīd" (morning of hope).',
+          grammarNote: '"Shab" (night) often contrasts with "sahar" (dawn) in both ghazals and marthiyas.',
           grammarTags: ['izafat', 'poetic', 'future'],
           breakdown: [
             { marked: 'Shab-e-gham', plain: 'Shab-e-gham', literal: 'night of sorrow', role: 'poetic izāfat', category: 'izafat', tts: 'شبِ غم' },
@@ -157,9 +157,9 @@ export const unit = {
           plain: 'Shama jal rahi hai aur parwana ghoom raha hai.',
           english: 'The candle is burning and the moth is circling around it.',
           literal: 'Candle burning is and moth turning is.',
-          context: 'Poetry • Classic image',
+          context: 'Poetry • Imagery',
           tts: 'شمع جل رہی ہے اور پروانہ گھوم رہا ہے۔',
-          grammarNote: 'Perhaps the single most iconic metaphor in Urdu poetry: the "parwāna" (moth) circling the "sham\'" (candle flame) represents fearless devotion!',
+          grammarNote: 'A recurring image in Urdu poetry: the "parwāna" (moth) circling the "sham\'" (candle) stands for single-minded devotion.',
           grammarTags: ['poetic', 'continuous'],
           breakdown: [
             { marked: 'Sham\'', plain: 'Shama', literal: 'candle / lamp', role: 'noun (f.)', category: 'poetic', tts: 'شمع' },
@@ -176,7 +176,7 @@ export const unit = {
           literal: 'Sun sank but stars light giving stayed.',
           context: 'Poetry • Nature',
           tts: 'آفتاب ڈوبا مگر تارے روشنی دیتے رہے۔',
-          grammarNote: '"Āftāb" (or "sūraj") = sun; "māhtāb" (or "chāñd") = moon; "tāre / sitāre" = stars! Notice "magar" is the poetic twin of "lekin" (but).',
+          grammarNote: '"Āftāb" (sun), "māhtāb" (moon), and "tāre" (stars). "Magar" is the literary counterpart of "lekin" (but).',
           grammarTags: ['poetic', 'connector', 'past'],
           breakdown: [
             { marked: 'Āftāb', plain: 'Aftab', literal: 'sun (literary)', role: 'noun (m.)', category: 'poetic', tts: 'آفتاب' },
@@ -193,7 +193,7 @@ export const unit = {
           literal: 'Darkness in even one lamp of-hope lit keep.',
           context: 'Poetry • Word order',
           tts: 'اندھیرے میں بھی ایک چراغ امید کا جلا رکھو۔',
-          grammarNote: 'See poetic inversion! Normal prose would say "ummīd kā chirāġh", while poetry swings "ummīd kā" after "chirāġh" for rhythm!',
+          grammarNote: 'Poetic word order: prose would say "ummīd kā chirāġh", while verse puts "ummīd kā" after "chirāġh" for meter.',
           grammarTags: ['poetic', 'word-order', 'imperative'],
           breakdown: [
             { marked: 'Andhere meñ', plain: 'Andhere mein', literal: 'in darkness', role: 'obl. + postp.', category: 'poetic', tts: 'اندھیرے میں' },
@@ -209,7 +209,7 @@ export const unit = {
           literal: 'Own shadow even sometimes company leaves-gives.',
           context: 'Poetry • Reflection',
           tts: 'اپنا سایہ بھی کبھی کبھی ساتھ چھوڑ دیتا ہے۔',
-          grammarNote: '"Kabhī kabhī" = sometimes (doubling softens time adverbs!). "Sāth chhoṛnā" = to forsake/leave behind.',
+          grammarNote: '"Kabhī kabhī" means sometimes. "Sāth chhoṛnā" means to leave someone\'s side.',
           grammarTags: ['poetic', 'apna', 'compound-verb'],
           breakdown: [
             { marked: 'Sāya', plain: 'Saya', literal: 'shadow / shade', role: 'noun (m.)', category: 'poetic', tts: 'سایہ' },
@@ -225,7 +225,7 @@ export const unit = {
           literal: 'Night-of-separation long was but passed-went.',
           context: 'Poetry • Contrast',
           tts: 'شبِ ہجر لمبی تھی مگر گزر گئی۔',
-          grammarNote: 'Classic pair: "hijr" (separation from the beloved) ↔ "wiṣāl" (union/reunion)! Feminine "shab" turns "lambā" → "lambī".',
+          grammarNote: '"Hijr" (separation) pairs with "wiṣāl" (reunion). Feminine "shab" changes "lambā" to "lambī".',
           grammarTags: ['izafat', 'poetic', 'gender'],
           breakdown: [
             { marked: 'Shab-e-hijr', plain: 'Shab-e-hijr', literal: 'night of separation', role: 'poetic izāfat', category: 'izafat', tts: 'شبِ ہجر' },
@@ -249,7 +249,7 @@ export const unit = {
           literal: 'Garden in rose with thorn also happens.',
           context: 'Poetry • Metaphor',
           tts: 'چمن میں گل کے ساتھ کانٹا بھی ہوتا ہے۔',
-          grammarNote: 'Every ghazal loves this garden trio: "chaman / gulshan" (garden), "gul" (rose/flower — twin of "phūl"), and "kāñṭā / khār" (thorn)!',
+          grammarNote: 'Common garden words: "chaman" or "gulshan" (garden), "gul" (rose/flower), "kāñṭā" or "khār" (thorn).',
           grammarTags: ['poetic', 'postposition', 'habitual'],
           breakdown: [
             { marked: 'Chaman', plain: 'Chaman', literal: 'garden / meadow', role: 'noun (m.)', category: 'poetic', tts: 'چمن' },
@@ -265,7 +265,7 @@ export const unit = {
           literal: 'Wind-of-dawn [ne] their fragrance having-brought gave.',
           context: 'Poetry • Izāfat',
           tts: 'بادِ صبا نے ان کی خوشبو لا کر دی۔',
-          grammarNote: '"Bād-e-ṣabā" (morning breeze) acts as the classic messenger of love in Urdu poetry! Pair "khushbū" (sweet fragrance) ↔ "badbū" (foul smell).',
+          grammarNote: '"Bād-e-ṣabā" (morning breeze) is often used as a messenger in verse. "Khushbū" (fragrance) contrasts with "badbū" (bad smell).',
           grammarTags: ['izafat', 'poetic', 'ne-past'],
           breakdown: [
             { marked: 'Bād-e-ṣabā', plain: 'Bad-e-saba', literal: 'gentle morning breeze', role: 'poetic izāfat', category: 'izafat', tts: 'بادِ صبا' },
@@ -281,7 +281,7 @@ export const unit = {
           literal: 'Ocean of waves from shore of secret ask.',
           context: 'Poetry • Nature',
           tts: 'سمندر کی لہروں سے ساحل کا راز پوچھو۔',
-          grammarNote: '"Samandar" (ocean/sea) + "lahar" (wave, pl. "lahreñ" → oblique "lahroñ"!) + "sāḥil" (shore/coast). "Pūchhnā" takes "se" for who you ask!',
+          grammarNote: '"Samandar" (sea), "lahar" (wave, oblique plural "lahroñ"), "sāḥil" (shore). "Pūchhnā" takes "se" for the person asked.',
           grammarTags: ['poetic', 'oblique', 'postposition'],
           breakdown: [
             { marked: 'Samandar', plain: 'Samandar', literal: 'ocean / sea', role: 'noun (m.)', category: 'poetic', tts: 'سمندر' },
@@ -298,7 +298,7 @@ export const unit = {
           literal: 'This storm in boat to-shore attached-went.',
           context: 'Poetry • Idiom',
           tts: 'اس طوفان میں کشتی کنارے لگ گئی۔',
-          grammarNote: '"Kashtī kināre lagnā" = "a boat reaching shore" = idiom for coming through trouble safely! Also common in sermons ("kashtī-e-najāt" = ark of salvation).',
+          grammarNote: '"Kashtī kināre lagnā" (a boat reaching shore) is an idiom for getting safely through trouble.',
           grammarTags: ['poetic', 'oblique', 'past'],
           breakdown: [
             { marked: 'Kashtī', plain: 'Kashti', literal: 'boat / vessel', role: 'noun (f.)', category: 'poetic', tts: 'کشتی' },
@@ -313,7 +313,7 @@ export const unit = {
           literal: 'Autumn came but even-still rose of hope is.',
           context: 'Poetry • Seasons',
           tts: 'خزاں آئی مگر پھر بھی گل کی امید ہے۔',
-          grammarNote: '"Khizāñ" (autumn — symbol of hardship/decline) ↔ "bahār" (spring — renewal/joy)! "Phir bhī" = "even then / still".',
+          grammarNote: '"Khizāñ" (autumn) contrasts with "bahār" (spring). "Phir bhī" means "even so" or "still".',
           grammarTags: ['poetic', 'connector'],
           breakdown: [
             { marked: 'Khizāñ', plain: 'Khizan', literal: 'autumn / withering', role: 'noun (f.)', category: 'poetic', tts: 'خزاں' },
@@ -329,7 +329,7 @@ export const unit = {
           literal: 'Branch-of-rose on bird song singing is.',
           context: 'Poetry • Lyric',
           tts: 'شاخِ گل پر پرندہ نغمہ گا رہا ہے۔',
-          grammarNote: '"Shākh" = branch; "parinda" = bird (classic lyric image: "bulbul" = nightingale); "naghma" = melody/song.',
+          grammarNote: '"Shākh" (branch), "parinda" (bird), "naghma" (melody). "Bulbul" (nightingale) also appears often.',
           grammarTags: ['izafat', 'poetic', 'continuous'],
           breakdown: [
             { marked: 'Shākh-e-gul', plain: 'Shakh-e-gul', literal: 'branch of the rose', role: 'poetic izāfat', category: 'izafat', tts: 'شاخِ گل' },
@@ -353,7 +353,7 @@ export const unit = {
           literal: 'Destiny and fortune [ko] anyone change not can.',
           context: 'Poetry • Fate',
           tts: 'تقدیر اور نصیب کو کوئی بدل نہیں سکتا۔',
-          grammarNote: '"Taqdīr" (destiny, f.), "qismat" (fate, f.), and "naṣīb" (portion/fortune, m.) are the beloved destiny trio of Urdu!',
+          grammarNote: 'Three common words for fate: "taqdīr" (f.), "qismat" (f.), and "naṣīb" (m.).',
           grammarTags: ['poetic', 'negation', 'sakna'],
           breakdown: [
             { marked: 'Taqdīr', plain: 'Taqdeer', literal: 'destiny', role: 'noun (f.)', category: 'poetic', tts: 'تقدیر' },
@@ -369,7 +369,7 @@ export const unit = {
           literal: 'Era changes, but memories not get-erased.',
           context: 'Poetry • Time',
           tts: 'زمانہ بدلتا ہے، مگر یادیں نہیں مٹتیں۔',
-          grammarNote: '"Miṭnā" = to be erased/vanish; "miṭānā" = to erase! Notice feminine plural "yādeñ" nasalizes the ending of "miṭtīñ"!',
+          grammarNote: '"Miṭnā" means to fade or vanish; "miṭānā" means to erase. Feminine plural "yādeñ" nasalizes "miṭtīñ".',
           grammarTags: ['poetic', 'negation', 'habitual'],
           breakdown: [
             { marked: 'Zamāna', plain: 'Zamana', literal: 'era / world / age', role: 'noun (m.)', category: 'poetic', tts: 'زمانہ' },
@@ -385,7 +385,7 @@ export const unit = {
           literal: 'Journey long granted, yet destination near is.',
           context: 'Poetry • Idiom',
           tts: 'سفر لمبا سہی، مگر منزل قریب ہے۔',
-          grammarNote: '"… sahī, magar …" = "granted / okay even if X, still Y"! Pair "safar" (journey) → "musāfir" (traveler) → "manzil" (destination)!',
+          grammarNote: '"... sahī, magar ..." means "even if X, still Y". Related words: "safar" (journey), "musāfir" (traveler), "manzil" (destination).',
           grammarTags: ['poetic', 'connector'],
           breakdown: [
             { marked: 'Safar', plain: 'Safar', literal: 'journey', role: 'noun (m.)', category: 'poetic', tts: 'سفر' },
@@ -402,7 +402,7 @@ export const unit = {
           literal: 'Dream to-see easy is, fulfillment to-find hard.',
           context: 'Poetry • Reflection',
           tts: 'خواب دیکھنا آسان ہے، تعبیر پانا مشکل۔',
-          grammarNote: 'Urdu idiom: you "SEE" a dream ("khwāb dekhnā")! "Ta\'bīr" = interpretation / coming true of a dream. Note poetic ellipsis drops the second "hai".',
+          grammarNote: 'Urdu says "see" a dream ("khwāb dekhnā"). "Ta\'bīr" is a dream\'s meaning or fulfillment. The second "hai" is left out for brevity.',
           grammarTags: ['poetic', 'word-order'],
           breakdown: [
             { marked: 'Khwāb', plain: 'Khwab', literal: 'dream', role: 'noun (m.)', category: 'poetic', tts: 'خواب' },
@@ -435,7 +435,7 @@ export const unit = {
           literal: 'Path-of-seeking in of-traveler trace stays-behind.',
           context: 'Poetry • Izāfat',
           tts: 'راہِ طلب میں مسافر کا نشان رہ جاتا ہے۔',
-          grammarNote: '"Ṭalab" = yearning/seeking/quest; "musāfir" = traveler; "nishān" = footprint/trace; "rah jānā" = to remain left behind!',
+          grammarNote: '"Ṭalab" (seeking/longing), "musāfir" (traveler), "nishān" (trace). "Rah jānā" means to remain behind.',
           grammarTags: ['izafat', 'poetic', 'compound-verb'],
           breakdown: [
             { marked: 'Rāh-e-ṭalab', plain: 'Rah-e-talab', literal: 'path of seeking', role: 'poetic izāfat', category: 'izafat', tts: 'راہِ طلب' },
@@ -448,7 +448,7 @@ export const unit = {
     {
       id: 'u10_l5',
       order: 5,
-      title: 'Couplet Rhythm & Poetic Wisdom',
+      title: 'Couplets & Everyday Wisdom',
       subtitle: 'Putting every skill together in memorable lines',
       sentences: [
         {
@@ -459,7 +459,7 @@ export const unit = {
           literal: 'Ungrateful don\'t become, thanks with life glows-up.',
           context: 'Poetry • Wisdom',
           tts: 'ناشکرے نہ بنو، شکر سے حیات نکھر جاتی ہے۔',
-          grammarNote: '"Nā-" = "un-" ("nā-shukrā" = ungrateful, "nā-dān" = naive)! "Ḥayāt" = life (elevated twin of "zindagī"). "Nikhar jānā" = to bloom/shine.',
+          grammarNote: '"Nā-" negates adjectives ("nā-shukrā" = ungrateful, "nā-dān" = naive). "Ḥayāt" is the literary word for life. "Nikhar jānā" means to brighten or improve.',
           grammarTags: ['poetic', 'negation', 'compound-verb'],
           breakdown: [
             { marked: 'Nā-shukre', plain: 'Na-shukre', literal: 'ungrateful (pl.)', role: 'adjective', category: 'poetic', tts: 'ناشکرے' },
@@ -475,7 +475,7 @@ export const unit = {
           literal: 'Pain-of-heart understanding-one rarely is-found.',
           context: 'Poetry • Couplet line',
           tts: 'دردِ دل سمجھنے والا کم ہی ملتا ہے۔',
-          grammarNote: 'Verb oblique + "-wālā" creates "one who [verb]s"! ("samajhne wālā" = one who understands, "likhne wālā" = writer, "sunne wālā" = listener.)',
+          grammarNote: 'Oblique verb plus "-wālā" means "one who does": "samajhne wālā" (one who understands), "sunne wālā" (listener).',
           grammarTags: ['izafat', 'poetic', 'oblique'],
           breakdown: [
             { marked: 'Dard-e-dil', plain: 'Dard-e-dil', literal: 'pain of the heart', role: 'poetic izāfat', category: 'izafat', tts: 'دردِ دل' },
@@ -491,7 +491,7 @@ export const unit = {
           literal: 'We [ne] vow-of-loyalty self to made have.',
           context: 'Poetry • Resolve',
           tts: 'ہم نے وعدۂ وفا خود سے کیا ہے۔',
-          grammarNote: 'Look at that vowel link! Nouns ending in silent "-a" ("wā\'da") smoothly take izāfat ("wa\'da-e-wafā" = promise of loyalty).',
+          grammarNote: 'Nouns ending in "-a" ("wa\'da") take the izāfat "-e-" sound smoothly ("wa\'da-e-wafā", promise of loyalty).',
           grammarTags: ['izafat', 'poetic', 'ne-past'],
           breakdown: [
             { marked: 'Wa\'da-e-wafā', plain: 'Wada-e-wafa', literal: 'promise of loyalty', role: 'poetic izāfat', category: 'izafat', tts: 'وعدۂ وفا' },
@@ -507,7 +507,7 @@ export const unit = {
           literal: 'Of-poet voice centuries until alive stays.',
           context: 'Poetry • Heritage',
           tts: 'شاعر کی آواز صدیوں تک زندہ رہتی ہے۔',
-          grammarNote: 'Word family: "shā\'ir" (poet), "she\'r" (couplet), "sha\'irī" (poetry)! "Ṣadī" (century) → oblique plural "ṣadiyoñ" before "tak".',
+          grammarNote: 'Related words: "shā\'ir" (poet), "she\'r" (couplet), "sha\'irī" (poetry). "Ṣadī" (century) takes "-yoñ" before "tak".',
           grammarTags: ['poetic', 'ka-ki-ke', 'postposition'],
           breakdown: [
             { marked: 'Shā\'ir kī', plain: 'Shair ki', literal: 'of the poet', role: 'poss. phrase', category: 'poetic', tts: 'شاعر کی' },
@@ -535,11 +535,11 @@ export const unit = {
           id: 'u10_l5_s6',
           marked: 'Ab ye safar yahīñ khatam nahīñ, nayā āġhāz hai.',
           plain: 'Ab ye safar yahin khatam nahin, naya aaghaz hai.',
-          english: 'This journey doesn\'t end right here — it is a new beginning.',
+          english: 'This journey does not end here, it is a new beginning.',
           literal: 'Now this journey right-here finished not, new beginning is.',
           context: 'Course Finale • Encouragement',
           tts: 'اب یہ سفر یہیں ختم نہیں، نیا آغاز ہے۔',
-          grammarNote: 'Mubārak! You went from "As-salāmu \'alaykum" to home parenting, majālis sermons, maṣā\'ib elegy, and classical poetry — keep listening and speaking every day!',
+          grammarNote: 'That completes the tenth unit, from greetings and household speech through majālis, maṣā\'ib, and poetry.',
           grammarTags: ['poetic', 'majalis', 'negation'],
           breakdown: [
             { marked: 'Ye safar', plain: 'Ye safar', literal: 'this journey', role: 'noun phrase (m.)', category: 'poetic', tts: 'یہ سفر' },

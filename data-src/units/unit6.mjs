@@ -2,8 +2,8 @@ export const unit = {
   id: 'u6',
   order: 6,
   title: 'Family, Kinship & Guests',
-  subtitle: 'Elders, mehmān-nawāzī & rhythms of the day',
-  focus: 'Urdu family titles, welcoming guests gracefully, visiting elders, and time-of-day / seasons (no numbers).',
+  subtitle: 'Elders, guests, and times of day',
+  focus: 'Urdu family titles, hosting guests, visiting elders, and times of day or seasons (no numbers).',
   color: '#6d28d9',
   accentBg: 'from-violet-700 to-purple-600',
   domain: 'family',
@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u6-1',
       title: 'Honorific plural for elders',
       patternLabel: 'Dādī ā rahī haiñ · Abbū ghar par haiñ',
-      summary: 'One single grandmother or father still receives PLURAL verbs ("haiñ", "rahe/rahī haiñ", "gaye/ga\'īñ") and "mere/unke"! That single habit instantly signals true Urdu adab.',
+      summary: 'A single grandmother or father still takes plural verbs ("haiñ", "rahe/rahī haiñ", "gaye/ga\'īñ") and "mere/unke" out of respect.',
       exampleSentenceId: 'u6_l1_s1',
     },
     {
       id: 'gp-u6-2',
       title: 'Exact kinship pairs (Dad\'s vs Mom\'s side)',
       patternLabel: 'Dādā/Dādī vs Nānā/Nānī · Chāchā vs Māmūñ',
-      summary: 'Unlike English "grandpa/uncle/aunt", Urdu distinguishes paternal vs maternal family cleanly so kids always know exactly who someone is!',
+      summary: 'Unlike English "grandpa, uncle, aunt", Urdu gives paternal and maternal relatives separate titles.',
       exampleSentenceId: 'u6_l1_s2',
     },
   ],
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'Dada and dadi today our house coming are.',
           context: 'Home • Family',
           tts: 'دادا اور دادی آج ہمارے گھر آ رہے ہیں۔',
-          grammarNote: '"Ham + ke" fuses into "hamāre" (matching "ghar" in the implied "ghar [par]"). Dādā/Dādī = dad\'s parents; Nānā/Nānī = mom\'s parents!',
+          grammarNote: '"Ham" plus "ke" becomes "hamāre". Dādā and dādī are dad\'s parents; nānā and nānī are mom\'s parents.',
           grammarTags: ['continuous', 'pronoun'],
           breakdown: [
             { marked: 'Dādā', plain: 'Dada', literal: 'paternal grandpa', role: 'noun (m.)', category: 'noun', tts: 'دادا' },
@@ -55,7 +55,7 @@ export const unit = {
           literal: 'Chachu Dad\'s brother is and Mamun Mom\'s.',
           context: 'To Kids • Kinship',
           tts: 'چاچو ابو کے بھائی ہیں اور ماموں امی کے۔',
-          grammarNote: 'Notice how Urdu drops the repeated "bhā\'ī haiñ" at the end — crisp and natural! And "phūphī" = dad\'s sister; "khālā" = mom\'s sister.',
+          grammarNote: 'Urdu drops the repeated "bhā\'ī haiñ" at the end. "Phūphī" is dad\'s sister; "khālā" is mom\'s sister.',
           grammarTags: ['ka-ki-ke', 'polite'],
           breakdown: [
             { marked: 'Chāchū', plain: 'Chachu', literal: 'paternal uncle', role: 'noun (m.)', category: 'noun', tts: 'چاچو' },
@@ -72,7 +72,7 @@ export const unit = {
           literal: 'Maternal-aunt and paternal-aunt to salaam do.',
           context: 'To Kids • Manners',
           tts: 'خالہ اور پھوپھی کو سلام کرو۔',
-          grammarNote: '"Salām karnā" takes "ko" for the person greeted! ("Dādā ko salām karo" = Say salaam to Grandpa.)',
+          grammarNote: '"Salām karnā" uses "ko" for the person greeted (e.g., "Dādā ko salām karo").',
           grammarTags: ['postposition', 'imperative', 'polite'],
           breakdown: [
             { marked: 'Khālā', plain: 'Khala', literal: 'maternal aunt', role: 'noun (f.)', category: 'noun', tts: 'خالہ' },
@@ -89,7 +89,7 @@ export const unit = {
           literal: 'Nani [ne] to-us much love with fed.',
           context: 'Home • Family',
           tts: 'نانی نے ہمیں بہت پیار سے کھلایا۔',
-          grammarNote: '"Ham + ko" fuses into "hameñ" (to us)! And remember causative "khilānā" (to feed) in past tense → "khilāyā".',
+          grammarNote: '"Ham" plus "ko" becomes "hameñ" (to us). "Khilāyā" is the past tense of "khilānā" (to feed).',
           grammarTags: ['ne-past', 'causative', 'postposition'],
           breakdown: [
             { marked: 'Nānī ne', plain: 'Nani ne', literal: 'maternal grandma [ne]', role: 'ergative subject', category: 'noun', tts: 'نانی نے' },
@@ -106,7 +106,7 @@ export const unit = {
           literal: 'My big brother and small sister here are.',
           context: 'Home • Siblings',
           tts: 'میرا بڑا بھائی اور چھوٹی بہن یہاں ہیں۔',
-          grammarNote: '"Baṛā / baṛī" means BOTH "big" and "older"! "Chhoṭā / chhoṭī" means BOTH "small" and "younger"!',
+          grammarNote: '"Baṛā / baṛī" means both big and older. "Chhoṭā / chhoṭī" means both small and younger.',
           grammarTags: ['gender'],
           breakdown: [
             { marked: 'Merā baṛā bhā\'ī', plain: 'Mera bara bhai', literal: 'my older brother', role: 'noun phrase (m.)', category: 'noun', tts: 'میرا بڑا بھائی' },
@@ -122,7 +122,7 @@ export const unit = {
           literal: 'Our family in of-elders respect happens.',
           context: 'Home • Values',
           tts: 'ہمارے خاندان میں بزرگوں کی عزت ہوتی ہے۔',
-          grammarNote: '"Buzurg" (elder) takes oblique plural "-oñ" before "kī". "Izzat" (respect/honor, f.) is a cornerstone of Urdu culture and *majālis*!',
+          grammarNote: '"Buzurg" (elder) takes "-oñ" before "kī". "Izzat" (respect) is feminine.',
           grammarTags: ['oblique', 'ka-ki-ke', 'majalis'],
           breakdown: [
             { marked: 'Khāndān', plain: 'Khandan', literal: 'family / lineage', role: 'noun (m.)', category: 'noun', tts: 'خاندان' },
@@ -137,7 +137,7 @@ export const unit = {
       id: 'u6_l2',
       order: 2,
       title: 'Welcoming Guests (Mehmān-Nawāzī)',
-      subtitle: 'Graceful hosting phrases heard in every Urdu home',
+      subtitle: 'Hosting phrases heard in Urdu homes',
       sentences: [
         {
           id: 'u6_l2_s1',
@@ -147,7 +147,7 @@ export const unit = {
           literal: 'Honor place (polite), this your very-own house is.',
           context: 'Polite • Hosting',
           tts: 'تشریف رکھیے، یہ آپ ہی کا گھر ہے۔',
-          grammarNote: '"Tashrīf rakhiye" literally means "place your honor here" = classic graceful Urdu for "please sit"! Adding "hī" emphasizes "your VERY own".',
+          grammarNote: '"Tashrīf rakhiye" literally means "place your honor", the polite way to ask someone to sit. "Hī" emphasizes "your very own".',
           grammarTags: ['polite', 'imperative', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Tashrīf', plain: 'Tashreef', literal: 'honorable presence', role: 'honorific noun', category: 'polite', tts: 'تشریف' },
@@ -164,7 +164,7 @@ export const unit = {
           literal: 'You honor brought, to-us much joy happened.',
           context: 'Formal • Hosting',
           tts: 'آپ تشریف لائے، ہمیں بہت خوشی ہوئی۔',
-          grammarNote: '"Tashrīf lānā" is the polite twin of "ānā" (to come)! For a guest leaving: "tashrīf le jānā" (to depart).',
+          grammarNote: '"Tashrīf lānā" is the polite equivalent of "ānā" (come). For leaving, say "tashrīf le jānā".',
           grammarTags: ['polite', 'past', 'ko-experiencer'],
           breakdown: [
             { marked: 'Tashrīf lāye', plain: 'Tashreef laye', literal: 'graced / came (resp.)', role: 'honorific verb', category: 'polite', tts: 'تشریف لائے' },
@@ -180,7 +180,7 @@ export const unit = {
           literal: 'Formality don\'t do (polite), something take (polite).',
           context: 'Polite • Hosting',
           tts: 'تکلف مت کیجیے، کچھ لیجیے۔',
-          grammarNote: '"Takalluf" (hesitation/excess formality around hospitality) is a uniquely beloved Urdu concept. Guests protest "nahīñ, ko\'ī takalluf nahīñ!"',
+          grammarNote: '"Takalluf" refers to formality or hesitation when offered food or tea. Guests often reply "ko\'ī takalluf nahīñ".',
           grammarTags: ['polite', 'negation', 'imperative'],
           breakdown: [
             { marked: 'Takalluf', plain: 'Takalluf', literal: 'formality / reserve', role: 'noun (m.)', category: 'polite', tts: 'تکلف' },
@@ -213,7 +213,7 @@ export const unit = {
           literal: 'Food arrange-give (polite), guests awaiting are.',
           context: 'Home • Formal',
           tts: 'کھانا لگا دیجیے، مہمان منتظر ہیں۔',
-          grammarNote: '"Muntazir" (awaiting/expectant) is the elevated twin of "intezār karne wālā" — you\'ll hear it often in *majālis* ("Imām ke muntazir")!',
+          grammarNote: '"Muntazir" (awaiting) is the formal counterpart of "intezār karne wālā". You also hear it in majālis.',
           grammarTags: ['polite', 'majalis', 'imperative'],
           breakdown: [
             { marked: 'Khānā lagā dījiye', plain: 'Khana laga dijiye', literal: 'please lay out the meal', role: 'polite imp.', category: 'polite', tts: 'کھانا لگا دیجیے' },
@@ -230,7 +230,7 @@ export const unit = {
           literal: 'Of-coming much thanks, again honor bring (warm future imp.).',
           context: 'Polite • Farewell',
           tts: 'آنے کا بہت شکریہ، پھر تشریف لائیے گا۔',
-          grammarNote: 'Adding "-gā" onto "-iye" ("lāiyegā", "āiyegā", "rakhiyegā") creates the warmest, gentlest future invitation in Urdu!',
+          grammarNote: 'Adding "-gā" to "-iye" ("lāiyegā", "āiyegā", "rakhiyegā") makes a softer future invitation.',
           grammarTags: ['polite', 'oblique', 'imperative'],
           breakdown: [
             { marked: 'Āne kā', plain: 'Aane ka', literal: 'for coming', role: 'infinitive + poss.', category: 'verb', tts: 'آنے کا' },
@@ -255,7 +255,7 @@ export const unit = {
           literal: 'Of-elders word attention with listen.',
           context: 'To Kids • Adab',
           tts: 'بڑوں کی بات غور سے سنو۔',
-          grammarNote: '"Ġhaur se" = attentively / deeply (a great word for both parenting and listening to a *majlis* sermon!).',
+          grammarNote: '"Ġhaur se" means attentively or carefully, used at home and during sermons.',
           grammarTags: ['oblique', 'ka-ki-ke', 'postposition'],
           breakdown: [
             { marked: 'Baṛoñ kī bāt', plain: 'Baron ki baat', literal: 'elders\' words (f.)', role: 'poss. phrase', category: 'noun', tts: 'بڑوں کی بات' },
@@ -271,7 +271,7 @@ export const unit = {
           literal: 'When someone talk does then middle in don\'t speak.',
           context: 'To Kids • Manners',
           tts: 'جب کوئی بات کرے تو بیچ میں مت بولو۔',
-          grammarNote: 'Pair "Jab … to …" ("When … then …")! And "bīch meñ bolnā" literally = "to speak in the middle" (interrupt).',
+          grammarNote: 'Paired frame: "jab ... to ..." (when ... then ...). "Bīch meñ bolnā" literally means speaking in the middle (interrupting).',
           grammarTags: ['connector', 'postposition', 'negation'],
           breakdown: [
             { marked: 'Jab', plain: 'Jab', literal: 'when', role: 'conjunction', category: 'grammar', tts: 'جب' },
@@ -305,7 +305,7 @@ export const unit = {
           literal: 'Grandma from story having-heard children happy became.',
           context: 'Home • Story',
           tts: 'دادی سے کہانی سن کر بچے خوش ہوئے۔',
-          grammarNote: 'Plural past of "honā" (to become): "huā" (m. sg.), "hu\'ī" (f. sg.), "hue" (m. pl.)!',
+          grammarNote: 'Past forms of "honā" (to become): "huā" (m. sg.), "hu\'ī" (f. sg.), "hue" (m. pl.).',
           grammarTags: ['connector', 'postposition', 'past'],
           breakdown: [
             { marked: 'Dādī se', plain: 'Dadi se', literal: 'from Grandma', role: 'postp. phrase', category: 'noun', tts: 'دادی سے' },
@@ -339,7 +339,7 @@ export const unit = {
           literal: 'Your thanks that you [ne] time took-out.',
           context: 'Polite • Hosting',
           tts: 'آپ کا شکریہ کہ آپ نے وقت نکالا۔',
-          grammarNote: '"Ki" = "that" — links one clause to the next smoothly! "Waqt nikālnā" literally = "to pull out time" (make time).',
+          grammarNote: '"Ki" means "that" and connects clauses. "Waqt nikālnā" literally means pulling out time (making time).',
           grammarTags: ['polite', 'connector', 'ne-past'],
           breakdown: [
             { marked: 'Āp kā shukriya', plain: 'Aap ka shukriya', literal: 'thank you', role: 'polite phrase', category: 'polite' },
@@ -362,9 +362,9 @@ export const unit = {
           plain: 'Subah, dopahar, shaam aur raat.',
           english: 'Morning, afternoon, evening, and night.',
           literal: 'Morning, noon/afternoon, evening and night.',
-          context: 'Everyday • Rhythm',
+          context: 'Everyday • Time',
           tts: 'صبح، دوپہر، شام اور رات۔',
-          grammarNote: 'Bonus pattern: ALL FOUR ("ṣubḥ", "dopahar", "shām", "rāt") are feminine! ("Ṣubḥ ho ga\'ī", "Shām ho ga\'ī", "Rāt ho ga\'ī"!).',
+          grammarNote: 'All four ("ṣubḥ", "dopahar", "shām", "rāt") are feminine, so all take "ho ga\'ī".',
           grammarTags: ['gender'],
           breakdown: [
             { marked: 'Subah', plain: 'Subah', literal: 'morning', role: 'noun (f.)', category: 'noun' },
@@ -381,7 +381,7 @@ export const unit = {
           literal: 'Evening at we all mosque will-go.',
           context: 'Home • Community',
           tts: 'شام کو ہم سب مسجد جائیں گے۔',
-          grammarNote: 'Notice Urdu uses "ko" for times of day ("shām ko" = in the evening, "rāt ko" = at night, "dopahar ko" = in the afternoon)!',
+          grammarNote: 'Urdu uses "ko" with times of day: "shām ko" (in the evening), "rāt ko" (at night), "dopahar ko" (in the afternoon).',
           grammarTags: ['postposition', 'future', 'majalis'],
           breakdown: [
             { marked: 'Shām ko', plain: 'Shaam ko', literal: 'in the evening', role: 'time phrase', category: 'postposition', tts: 'شام کو' },
@@ -398,7 +398,7 @@ export const unit = {
           literal: 'Day-before-yesterday we maternal-grandpa\'s house went had.',
           context: 'Home • Time',
           tts: 'پرسوں ہم نانا کے گھر گئے تھے۔',
-          grammarNote: 'Just like "kal" (yesterday OR tomorrow), "parsōñ" means BOTH "day before yesterday" AND "day after tomorrow" — the verb tells you which!',
+          grammarNote: 'Like "kal" (yesterday or tomorrow), "parsōñ" means either the day before yesterday or the day after tomorrow depending on the verb.',
           grammarTags: ['past', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Parsōñ', plain: 'Parson', literal: 'day before yest. / after tom.', role: 'time adverb', category: 'adj', tts: 'پرسوں' },
@@ -414,7 +414,7 @@ export const unit = {
           literal: 'Dawn after house in much peace happens.',
           context: 'Home • Spiritual',
           tts: 'فجر کے بعد گھر میں بہت سکون ہوتا ہے۔',
-          grammarNote: '"Sukūn" (tranquility/peace) is one of Urdu\'s most soothing words — equally at home in family life, *du\'ā*, and poetry!',
+          grammarNote: '"Sukūn" means calm or peace of mind. Used at home, in du\'ā, and in poetry.',
           grammarTags: ['postposition', 'habitual', 'poetic'],
           breakdown: [
             { marked: 'Fajr ke ba\'d', plain: 'Fajr ke baad', literal: 'after dawn prayer', role: 'postp. phrase', category: 'majalis', tts: 'فجر کے بعد' },
@@ -430,7 +430,7 @@ export const unit = {
           literal: 'Sunset before back come-go.',
           context: 'To Kids • Home',
           tts: 'مغرب سے پہلے واپس آ جانا۔',
-          grammarNote: '"Se pahle" = "before"; "ke ba\'d" = "after". Remember the postposition always sits after the noun!',
+          grammarNote: '"Se pahle" (before) and "ke ba\'d" (after) both come after the noun.',
           grammarTags: ['postposition', 'compound-verb'],
           breakdown: [
             { marked: 'Maghrib', plain: 'Maghrib', literal: 'sunset / evening prayer', role: 'noun (f.)', category: 'majalis', tts: 'مغرب' },
@@ -446,7 +446,7 @@ export const unit = {
           literal: 'Spring of season in flowers bloom.',
           context: 'Home • Seasons',
           tts: 'بہار کے موسم میں پھول کھلتے ہیں۔',
-          grammarNote: '"Bahār" (spring), "khizāñ" (autumn), "garmī" (summer), "sardī" (winter). "Bahār" and "khizāñ" are HUGE metaphors in Urdu poetry too!',
+          grammarNote: 'Seasons: "bahār" (spring), "khizāñ" (autumn), "garmī" (summer), "sardī" (winter). "Bahār" and "khizāñ" also recur in poetry.',
           grammarTags: ['postposition', 'habitual', 'poetic'],
           breakdown: [
             { marked: 'Bahār', plain: 'Bahar', literal: 'spring', role: 'noun (f.)', category: 'poetic', tts: 'بہار' },
@@ -471,7 +471,7 @@ export const unit = {
           literal: 'Your memory coming was (f.).',
           context: 'Warm • Family',
           tts: 'آپ کی یاد آ رہی تھی۔',
-          grammarNote: 'What a tender Urdu idiom! You don\'t "miss" someone actively — "their memory comes to you" ("yād ānā", feminine → "kī yād ā rahī thī").',
+          grammarNote: 'Rather than saying "I missed you", Urdu says "your memory was coming" ("yād ānā", feminine).',
           grammarTags: ['ka-ki-ke', 'continuous', 'past'],
           breakdown: [
             { marked: 'Āp kī yād', plain: 'Aap ki yaad', literal: 'memory of you (f.)', role: 'noun phrase (f.)', category: 'noun', tts: 'آپ کی یاد' },
@@ -486,7 +486,7 @@ export const unit = {
           literal: 'Your voice very slowly/quietly coming is.',
           context: 'Everyday • Calls',
           tts: 'آپ کی آواز بہت آہستہ آ رہی ہے۔',
-          grammarNote: '"Āwāz" (voice/sound) is feminine → "kī āwāz", "ā rahī hai". Same word carries deep power in *majālis* ("ṣadā/āwāz")!',
+          grammarNote: '"Āwāz" (voice/sound) is feminine, so "kī āwāz" and "ā rahī hai".',
           grammarTags: ['ka-ki-ke', 'continuous', 'gender'],
           breakdown: [
             { marked: 'Āwāz', plain: 'Aawaz', literal: 'voice / sound', role: 'noun (f.)', category: 'noun', tts: 'آواز' },
@@ -502,7 +502,7 @@ export const unit = {
           literal: 'Right-now kids slept-have, tomorrow talk will-do.',
           context: 'Home • Calls',
           tts: 'ابھی بچے سو گئے ہیں، کل بات کریں گے۔',
-          grammarNote: 'Here "kal" means TOMORROW because the verb at the end is future ("kareñge" = we will do)!',
+          grammarNote: 'Here "kal" means tomorrow because the ending verb ("kareñge") is future.',
           grammarTags: ['past', 'future'],
           breakdown: [
             { marked: 'Abhī', plain: 'Abhi', literal: 'right now', role: 'adverb', category: 'adj' },
@@ -549,9 +549,9 @@ export const unit = {
           plain: 'Hamare ghar mein roz Urdu bolne ki koshish hai.',
           english: 'In our house there is an effort to speak Urdu every day.',
           literal: 'Our home in daily Urdu speaking of effort is.',
-          context: 'Home • Mission',
+          context: 'Home • Everyday',
           tts: 'ہمارے گھر میں روز اردو بولنے کی کوشش ہے۔',
-          grammarNote: 'Your own family motto in pure Urdu! Notice "bolnā" → "bolne" before "kī", matching feminine "koshish".',
+          grammarNote: '"Bolnā" shifts to "bolne" before "kī", matching feminine "koshish" (effort).',
           grammarTags: ['oblique', 'ka-ki-ke', 'postposition'],
           breakdown: [
             { marked: 'Hamāre ghar meñ', plain: 'Hamare ghar mein', literal: 'in our home', role: 'postp. phrase', category: 'postposition' },

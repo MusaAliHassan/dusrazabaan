@@ -243,9 +243,9 @@ async function main() {
   const uniqueWords = vocab.length;
 
   const curriculum = {
-    version: 1,
+    version: 2,
     appName: 'DusraZabaan',
-    voice: 'ur-PK-AsadNeural',
+    voice: 'human-recordings',
     stats: {
       units: units.length,
       lessons: totalLessons,

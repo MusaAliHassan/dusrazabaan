@@ -5,3 +5,4 @@ dist/
 __pycache__/
 *.pyc
 data-src/tts_cache/
+data-src/raw_human_audio/

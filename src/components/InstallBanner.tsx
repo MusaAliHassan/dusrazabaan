@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Share, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -25,9 +25,7 @@ export function InstallBanner({ dismissed, onDismiss }: InstallBannerProps) {
     const ios = /iPad|iPhone|iPod/.test(ua);
     const webkit = /WebKit/.test(ua);
     const notOther = !/CriOS|FxiOS|OPiOS|EdgiOS/.test(ua);
-    if (ios && webkit && notOther) {
-      setIsIosSafari(true);
-    }
+    if (ios && webkit && notOther) setIsIosSafari(true);
 
     const handler = (e: Event) => {
       e.preventDefault();
@@ -50,32 +48,21 @@ export function InstallBanner({ dismissed, onDismiss }: InstallBannerProps) {
   };
 
   return (
-    <div className="mx-3.5 mt-3 rounded-2xl border-2 border-teal-200 dark:border-teal-800 bg-teal-50/90 dark:bg-teal-950/50 p-3 flex items-start gap-3">
-      <div className="w-9 h-9 rounded-xl bg-[var(--dz-primary)] text-white flex items-center justify-center shrink-0">
-        {isIosSafari ? <Share className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-      </div>
-      <div className="flex-1 text-xs leading-relaxed">
-        <p className="font-extrabold text-[var(--dz-text)]">Install DusraZabaan as an app</p>
-        {isIosSafari ? (
-          <p className="text-[var(--dz-muted)] mt-0.5">
-            In Safari, tap <span className="font-bold">Share</span> → <span className="font-bold">Add to Home Screen</span> for full-screen offline use.
-          </p>
-        ) : (
-          <div className="flex items-center gap-2 mt-1.5">
-            <button
-              type="button"
-              onClick={handleInstall}
-              className="px-3 py-1 rounded-lg bg-[var(--dz-primary)] text-white font-extrabold text-[11px]"
-            >
-              Install Now
+    <div className="max-w-xl mx-auto px-4 pt-3">
+      <div className="rounded-lg border border-[var(--dz-border)] bg-[var(--dz-surface)] px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <div className="text-xs text-[var(--dz-muted)] leading-snug">
+          {isIosSafari ? (
+            <>Add to Home Screen in Safari: tap <span className="font-semibold text-[var(--dz-text)]">Share</span>, then <span className="font-semibold text-[var(--dz-text)]">Add to Home Screen</span>.</>
+          ) : (
+            <button type="button" onClick={handleInstall} className="font-semibold text-[var(--dz-primary)] underline underline-offset-2">
+              Install DusraZabaan to your home screen
             </button>
-            <span className="text-[11px] text-[var(--dz-muted)]">Works offline on your phone</span>
-          </div>
-        )}
+          )}
+        </div>
+        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-[var(--dz-muted)] p-1 shrink-0">
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
-      <button type="button" onClick={onDismiss} aria-label="Dismiss" className="text-[var(--dz-muted)] p-1">
-        <X className="w-4 h-4" />
-      </button>
     </div>
   );
 }

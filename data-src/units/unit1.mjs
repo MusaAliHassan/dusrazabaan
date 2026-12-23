@@ -8,7 +8,7 @@ export const unit = {
   accentBg: 'from-teal-700 to-emerald-600',
   domain: 'ahval',
   skippable: true,
-  skipLabel: 'I know basic ahvāl pursī — skip ahead',
+  skipLabel: 'I know basic ahvāl pursī',
   grammarPoints: [
     {
       id: 'gp-u1-1',
@@ -28,7 +28,7 @@ export const unit = {
       id: 'gp-u1-3',
       title: 'Subject + Object + Verb word order',
       patternLabel: 'Maiñ ṭhīk hūñ',
-      summary: 'Urdu puts the verb at the very end! "Maiñ" (I) + "ṭhīk" (fine) + "hūñ" (am). Once you hear the end of a sentence, you know the tense, gender, and who it is about.',
+      summary: 'Urdu puts the verb at the end. "Maiñ" (I), "ṭhīk" (fine), "hūñ" (am). Once you catch the end of the sentence, you know the tense, gender, and who it refers to.',
       exampleSentenceId: 'u1_l1_s4',
     },
   ],
@@ -47,7 +47,7 @@ export const unit = {
           literal: 'Peace upon you.',
           context: 'Universal • Polite',
           tts: 'السّلامُ عَلَیکُم۔',
-          grammarNote: 'Used with everyone — elders, guests, and kids alike. Teaching kids to start with "As-salāmu \'alaykum" sets an immediate Urdu home rhythm.',
+          grammarNote: 'Used with elders, guests, and children alike. A standard way to begin any conversation in an Urdu household.',
           grammarTags: ['polite', 'greetings'],
           breakdown: [
             { marked: 'As-salāmu', plain: 'Assalamu', literal: 'peace', role: 'noun (greeting)', category: 'polite', tts: 'السّلام' },
@@ -62,7 +62,7 @@ export const unit = {
           literal: 'And upon-you the-peace.',
           context: 'Universal • Reply',
           tts: 'وَعَلَیکُمُ السّلام۔',
-          grammarNote: 'Notice how the word order flips from the greeting! Adding "jī" softly afterward ("Wa \'alaykum as-salām jī") adds extra warmth.',
+          grammarNote: 'The word order flips from the greeting. Adding "jī" afterward ("Wa \'alaykum as-salām jī") sounds softer and more respectful.',
           grammarTags: ['polite', 'greetings'],
           breakdown: [
             { marked: 'Wa', plain: 'Wa', literal: 'and', role: 'conjunction', category: 'grammar' },
@@ -150,7 +150,7 @@ export const unit = {
           literal: 'And you tell-us (politely)?',
           context: 'Polite • Conversational',
           tts: 'اور آپ سنائیے؟',
-          grammarNote: 'The "-iye" ending on "sunāiye" makes a super graceful polite request (literally "please let us hear [your news]"). You will hear this at every family gathering!',
+          grammarNote: 'The "-iye" ending on "sunāiye" makes a polite request (literally "please let us hear your news"). Common at family gatherings.',
           grammarTags: ['imperative', 'polite', 'greetings'],
           breakdown: [
             { marked: 'Aur', plain: 'Aur', literal: 'and', role: 'conjunction', category: 'grammar', tts: 'اور' },
@@ -164,7 +164,7 @@ export const unit = {
       id: 'u1_l2',
       order: 2,
       title: 'Checking In on Health & Family',
-      subtitle: 'Classic Urdu ahvāl pursī phrases',
+      subtitle: 'Everyday ahvāl pursī phrases',
       sentences: [
         {
           id: 'u1_l2_s1',
@@ -174,7 +174,7 @@ export const unit = {
           literal: 'Your (f.) health how (f.) is?',
           context: 'Polite • Care',
           tts: 'آپ کی طبیعت کیسی ہے؟',
-          grammarNote: 'Look at the matching feminine pattern! "tabīyat" (health) is feminine, so both "kī" AND "kaisī" end in "-ī". The verb is singular "hai" because "tabīyat" is singular.',
+          grammarNote: '"tabīyat" (health) is feminine, so both "kī" and "kaisī" end in "-ī". The verb stays singular "hai" because "tabīyat" is singular.',
           grammarTags: ['ka-ki-ke', 'gender', 'question'],
           breakdown: [
             { marked: 'Āp', plain: 'Aap', literal: 'you (polite)', role: 'pronoun', category: 'pronoun' },
@@ -201,7 +201,7 @@ export const unit = {
           literal: 'Home in everyone how are?',
           context: 'Warm • Family',
           tts: 'گھر میں سب کیسے ہیں؟',
-          grammarNote: 'In Urdu, "in" comes AFTER the noun! "Ghar" (home) + "meñ" (in) = "at home". "Sab" (everyone) triggers plural "kaise haiñ".',
+          grammarNote: 'In Urdu, "in" follows the noun: "ghar meñ" means "at home". "Sab" (everyone) takes plural "kaise haiñ".',
           grammarTags: ['postposition', 'question', 'greetings'],
           breakdown: [
             { marked: 'Ghar', plain: 'Ghar', literal: 'home / house', role: 'noun (m.)', category: 'noun', tts: 'گھر' },
@@ -219,7 +219,7 @@ export const unit = {
           literal: 'Your (m.) temperament how (m.) is?',
           context: 'Formal • Adab',
           tts: 'آپ کا مزاج کیسا ہے؟',
-          grammarNote: 'Compare this with "tabīyat"! "Mizāj" (temperament/mood) is masculine, so BOTH "kā" and "kaisā" end in "-ā". Hearing "-ā" vs "-ī" pairs builds instant intuition.',
+          grammarNote: 'Compare with "tabīyat". "Mizāj" (temperament) is masculine, so both "kā" and "kaisā" end in "-ā".',
           grammarTags: ['ka-ki-ke', 'gender', 'polite'],
           breakdown: [
             { marked: 'Āp', plain: 'Aap', literal: 'you (polite)', role: 'pronoun', category: 'pronoun' },
@@ -263,7 +263,7 @@ export const unit = {
           literal: 'Yes (respectful), all well-being is.',
           context: 'Polite • Reply',
           tts: 'جی، سب خیریت ہے۔',
-          grammarNote: '"Jī" is a respectful "yes" (softer and warmer than plain "hāñ"). Saying "Jī" to elders and even to children teaches graceful speech.',
+          grammarNote: '"Jī" is a polite "yes", softer than plain "hāñ". Parents often use it with children too.',
           grammarTags: ['polite', 'greetings'],
           breakdown: [
             { marked: 'Jī', plain: 'Ji', literal: 'yes (respectful)', role: 'polite particle', category: 'polite', tts: 'جی' },
@@ -280,7 +280,7 @@ export const unit = {
           literal: 'Your (f.) prayer is.',
           context: 'Warm • Cultural',
           tts: 'آپ کی دعا ہے۔',
-          grammarNote: 'A classic humble Urdu answer to "How are you?" or "You look well!" — giving credit to the other person\'s prayers ("du\'ā", feminine → "kī").',
+          grammarNote: 'A humble reply to "how are you?", crediting the other person\'s prayers ("du\'ā", feminine, so "kī").',
           grammarTags: ['ka-ki-ke', 'polite', 'majalis'],
           breakdown: [
             { marked: 'Āp', plain: 'Aap', literal: 'you (polite)', role: 'pronoun', category: 'pronoun' },
@@ -349,7 +349,7 @@ export const unit = {
           literal: 'You with having-met happiness happened.',
           context: 'Polite • Warm',
           tts: 'آپ سے مل کر خوشی ہوئی۔',
-          grammarNote: '"Mil kar" means "having met" — adding "kar" after a verb stem chains actions together naturally! "Khushī" (happiness) is feminine, so past "happened" is "hu\'ī".',
+          grammarNote: '"Mil kar" means "having met". Putting "kar" after a verb stem chains two actions together. "Khushī" is feminine, so past "happened" is "hu\'ī".',
           grammarTags: ['postposition', 'gender', 'past'],
           breakdown: [
             { marked: 'Āp', plain: 'Aap', literal: 'you (polite)', role: 'pronoun', category: 'pronoun' },
@@ -385,7 +385,7 @@ export const unit = {
           literal: 'This my (f.) daughter is.',
           context: 'Home • Family',
           tts: 'یہ میری بیٹی ہے۔',
-          grammarNote: 'See the clean vowel flip! "-ā" turns to "-ī" in both words: "merā beṭā" → "merī beṭī". That single pattern drives huge parts of Urdu!',
+          grammarNote: 'Both words shift from "-ā" to "-ī" for feminine nouns: "merā beṭā" becomes "merī beṭī".',
           grammarTags: ['gender', 'pronoun'],
           breakdown: [
             { marked: 'Ye', plain: 'Ye', literal: 'this / she', role: 'pronoun', category: 'pronoun' },
@@ -411,7 +411,7 @@ export const unit = {
           literal: 'That/he my (respectful) father are.',
           context: 'Polite • Elders',
           tts: 'وہ میرے والد ہیں۔',
-          grammarNote: 'Double respect! Even though "father" is one person, we switch "merā" → "mere" AND "hai" → "haiñ" to show honor to an elder.',
+          grammarNote: 'Even for one father, "merā" becomes "mere" and "hai" becomes "haiñ" as a mark of respect for elders.',
           grammarTags: ['gender', 'polite', 'aap-vs-tum'],
           breakdown: [
             { marked: 'Vo', plain: 'Wo', literal: 'that / he / she', role: 'pronoun', category: 'pronoun', tts: 'وہ' },
@@ -457,7 +457,7 @@ export const unit = {
           literal: 'Kindness having-done inside come (polite).',
           context: 'Polite • Guests',
           tts: 'مہربانی کر کے اندر آئیے۔',
-          grammarNote: '"Meharbānī kar ke" (literally "doing kindness") is the classic warm Urdu "please", gentler than English-borrowed "please".',
+          grammarNote: '"Meharbānī kar ke" (literally "doing kindness") is the standard polite Urdu word for please.',
           grammarTags: ['polite', 'imperative'],
           breakdown: [
             { marked: 'Meharbānī', plain: 'Meharbani', literal: 'kindness', role: 'noun (f.)', category: 'polite', tts: 'مہربانی' },
@@ -474,7 +474,7 @@ export const unit = {
           literal: 'Pardon do (polite), to-me delay happened.',
           context: 'Polite • Everyday',
           tts: 'معاف کیجیے، مجھے دیر ہو گئی۔',
-          grammarNote: '"Mujhe" literally means "to me" (never say "maiñ der hūñ"!). Urdu treats delay, hunger, cold, and pain as things that "happen TO you".',
+          grammarNote: '"Mujhe" means "to me" (do not say "maiñ der hūñ"). Urdu frames lateness, hunger, cold, and pain as things that happen to you.',
           grammarTags: ['polite', 'ko-experiencer', 'past'],
           breakdown: [
             { marked: 'Ma\'āf', plain: 'Maaf', literal: 'forgiven / pardon', role: 'adj.', category: 'polite', tts: 'معاف' },
@@ -492,7 +492,7 @@ export const unit = {
           literal: 'Any matter not.',
           context: 'Home • Reassuring',
           tts: 'کوئی بات نہیں۔',
-          grammarNote: 'One of the most used sentences in any Urdu house! "Bāt" literally means "word, talk, or matter".',
+          grammarNote: 'Very common in any Urdu home. "Bāt" means word, talk, or matter depending on context.',
           grammarTags: ['negation', 'expression'],
           breakdown: [
             { marked: 'Ko\'ī', plain: 'Koi', literal: 'any / some', role: 'determiner', category: 'grammar', tts: 'کوئی' },
@@ -524,7 +524,7 @@ export const unit = {
           literal: 'What God willed, very dear is.',
           context: 'Home • Kids',
           tts: 'ماشاء اللہ، بہت پیارا ہے۔',
-          grammarNote: 'Flip "pyārā" → "pyārī" for a girl or feminine noun ("Māshā\'Allāh, bahut pyārī hai!").',
+          grammarNote: 'Change "pyārā" to "pyārī" for a girl or feminine noun.',
           grammarTags: ['gender', 'expression'],
           breakdown: [
             { marked: 'Māshā\'Allāh', plain: 'MashaAllah', literal: 'as God has willed', role: 'blessing', category: 'expression', tts: 'ماشاء اللہ' },
@@ -549,7 +549,7 @@ export const unit = {
           literal: 'God protector, own care keep (polite).',
           context: 'Polite • Farewell',
           tts: 'خدا حافظ، اپنا خیال رکھیے۔',
-          grammarNote: '"Apnā" means "one\'s own" — whenever the possessor is the same person as the subject of the sentence, Urdu uses "apnā / apnī / apne" instead of "āp kā"!',
+          grammarNote: '"Apnā" means "one\'s own". When the owner is the subject of the sentence, use "apnā / apnī / apne" instead of "āp kā".',
           grammarTags: ['polite', 'imperative', 'apna'],
           breakdown: [
             { marked: 'Khudā', plain: 'Khuda', literal: 'God', role: 'noun (m.)', category: 'majalis', tts: 'خدا' },
@@ -601,7 +601,7 @@ export const unit = {
           literal: 'Slowly speak (polite), I learning am (m.).',
           context: 'Learner • Essential',
           tts: 'آہستہ بولیے، میں سیکھ رہا ہوں۔',
-          grammarNote: '"rahā hūñ" = "am [verb]-ing" for a male speaker ("rahī hūñ" for a female speaker!). Replace "sīkh" with any verb stem to make live present-continuous sentences.',
+          grammarNote: '"rahā hūñ" means "am doing" for a male speaker ("rahī hūñ" for a female speaker). Put any verb stem before it.',
           grammarTags: ['continuous', 'polite', 'gender'],
           breakdown: [
             { marked: 'Āhistā', plain: 'Aahista', literal: 'slowly / softly', role: 'adverb', category: 'adj', tts: 'آہستہ' },
@@ -619,7 +619,7 @@ export const unit = {
           literal: 'Of this meaning what is?',
           context: 'Learner • Essential',
           tts: 'اس کا مطلب کیا ہے؟',
-          grammarNote: 'Before a postposition like "kā", "ye" (this) shifts to "is"! Same with "vo" (that) → "us kā matlab". You just learned Urdu\'s oblique rule in one phrase!',
+          grammarNote: 'Before a postposition like "kā", "ye" (this) shifts to "is", and "vo" (that) shifts to "us".',
           grammarTags: ['ka-ki-ke', 'question', 'oblique'],
           breakdown: [
             { marked: 'Is', plain: 'Is', literal: 'this (before postp.)', role: 'oblique pronoun', category: 'pronoun', note: '"ye" becomes "is" before kā/meñ/se', tts: 'اس' },

@@ -12,12 +12,12 @@ export const unit = {
       id: 'gp-u3-1',
       title: 'Compound verbs ("uṭh jāo", "so jāo", "pehan lo")',
       patternLabel: 'stem + jāo / lo / do',
-      summary: 'Urdu loves two-word verbs! Adding "jāo" gives a feeling of completion or movement ("uṭh jāo" = get up, "so jāo" = go to sleep). Adding "lo" means for yourself ("pehan lo" = put on). Adding "do" means for someone else ("de do" = give away, "rakh do" = put down).',
+      summary: 'Urdu frequently uses two-word verbs. Adding "jāo" gives completion ("uṭh jāo" = get up, "so jāo" = go to sleep). "Lo" points back to yourself ("pehan lo"). "Do" points outward ("de do", "rakh do").',
       exampleSentenceId: 'u3_l1_s1',
     },
     {
       id: 'gp-u3-2',
-      title: '"Kar lo" vs "Kar do" — who benefits?',
+      title: '"Kar lo" vs "Kar do"',
       patternLabel: 'hāth dho lo · darwāzā band kar do',
       summary: 'For actions your child does for themselves, use "lo" ("brush kar lo", "khel lo", "soch lo"). For actions affecting something else, use "do" ("light band kar do", "khilōne uṭhā do").',
       exampleSentenceId: 'u3_l1_s3',
@@ -27,7 +27,7 @@ export const unit = {
     {
       id: 'u3_l1',
       order: 1,
-      title: 'Waking Up & Morning Rhythm',
+      title: 'Waking Up & Mornings',
       subtitle: 'Starting the day in Urdu',
       sentences: [
         {
@@ -80,7 +80,7 @@ export const unit = {
           literal: 'Come, teeth clean do (for self).',
           context: 'To Kids • Morning',
           tts: 'چلو، دانت صاف کر لو۔',
-          grammarNote: 'No English "brush" needed! "Dānt sāf karnā" (lit. "to make teeth clean") is pure natural household Urdu.',
+          grammarNote: '"Dānt sāf karnā" (literally "clean the teeth") replaces the English word "brush".',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Chalo', plain: 'Chalo', literal: 'come on', role: 'encouragement', category: 'expression' },
@@ -132,7 +132,7 @@ export const unit = {
           literal: 'Today sleep good (f.) came?',
           context: 'Home • Morning',
           tts: 'آج نیند اچھی آئی؟',
-          grammarNote: 'Urdu idiom: sleep "comes" to you! "Nīñd" (sleep) is feminine, so both "achhī" and "ā\'ī" end in "-ī".',
+          grammarNote: 'Sleep "comes" in Urdu. "Nīñd" is feminine, so both "achhī" and "ā\'ī" end in "-ī".',
           grammarTags: ['gender', 'past', 'question'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'time adverb', category: 'adj', tts: 'آج' },
@@ -173,7 +173,7 @@ export const unit = {
           literal: 'This shirt upside-down/reversed (f.) is, straight (f.) do.',
           context: 'To Kids • Dressing',
           tts: 'یہ قمیض الٹی ہے، سیدھی کرو۔',
-          grammarNote: 'Super handy pair! "Ulṭā / ulṭī" = backwards/upside-down/inside-out; "sīdhā / sīdhī" = right way/straight. Matches feminine "qamīẓ".',
+          grammarNote: '"Ulṭā / ulṭī" means reversed or inside out; "sīdhā / sīdhī" means straight or the right way. Matches feminine "qamīẓ".',
           grammarTags: ['gender', 'imperative'],
           breakdown: [
             { marked: 'Ye', plain: 'Ye', literal: 'this', role: 'pronoun', category: 'pronoun' },
@@ -191,7 +191,7 @@ export const unit = {
           literal: 'Own (pl.) shoes and socks wear.',
           context: 'To Kids • Leaving',
           tts: 'اپنے جوتے اور موزے پہنو۔',
-          grammarNote: 'You\'ll also hear "moze" (standard Urdu for socks). Both "jūte" and "moze" are plural, so "own" becomes "apne"!',
+          grammarNote: '"Moze" is the standard Urdu word for socks. Both "jūte" and "moze" are plural, so "own" becomes "apne".',
           grammarTags: ['apna', 'gender', 'imperative'],
           breakdown: [
             { marked: 'Apne', plain: 'Apne', literal: 'your own (pl.)', role: 'reflexive poss.', category: 'pronoun', tts: 'اپنے' },
@@ -209,7 +209,7 @@ export const unit = {
           literal: 'Hair comb do (for self).',
           context: 'To Kids • Routine',
           tts: 'بال کنگھی کر لو۔',
-          grammarNote: '"Kañghī" is a comb (f.); "kañghī karnā" = "to comb". Note "bāl" works for both one hair and a head of hair!',
+          grammarNote: '"Kañghī" is a comb (f.). "Bāl" works for either one hair or a head of hair.',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Bāl', plain: 'Baal', literal: 'hair', role: 'noun (m.)', category: 'noun', tts: 'بال' },
@@ -225,7 +225,7 @@ export const unit = {
           literal: 'Weather cold is, coat wear.',
           context: 'To Kids • Outdoors',
           tts: 'موسم ٹھنڈا ہے، کوٹ پہن لو۔',
-          grammarNote: '"Mausam" (weather/season) is masculine → "ṭhanḍā" (cold). If talking about water ("pānī"), also "ṭhanḍā"; for tea ("chāy"), "ṭhanḍī"!',
+          grammarNote: '"Mausam" (weather) is masculine, so "ṭhanḍā". For tea ("chāy", f.), use "ṭhanḍī".',
           grammarTags: ['gender', 'compound-verb'],
           breakdown: [
             { marked: 'Mausam', plain: 'Mausam', literal: 'weather', role: 'noun (m.)', category: 'noun', tts: 'موسم' },
@@ -243,7 +243,7 @@ export const unit = {
           literal: 'Now we ready are.',
           context: 'Home • Leaving',
           tts: 'اب ہم تیار ہیں۔',
-          grammarNote: '"Tayyār" never changes for gender or plural ("maiñ tayyār hūñ", "vo tayyār hai", "ham tayyār haiñ"). Easy win!',
+          grammarNote: '"Tayyār" does not change for gender or number.',
           grammarTags: ['pronoun'],
           breakdown: [
             { marked: 'Ab', plain: 'Ab', literal: 'now', role: 'adverb', category: 'adj' },
@@ -268,7 +268,7 @@ export const unit = {
           literal: 'Own toys gather-up (for self).',
           context: 'To Kids • Chores',
           tts: 'اپنے کھلونے سمیٹ لو۔',
-          grammarNote: '"Samēṭnā" is one of the best household Urdu verbs — it means "to gather up, tidy, fold away" (toys, table, bedsheets, clothes).',
+          grammarNote: '"Samēṭnā" means to gather up, tidy, or fold away (toys, dishes, bedsheets, clothes).',
           grammarTags: ['apna', 'compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Apne', plain: 'Apne', literal: 'your own (pl.)', role: 'reflexive poss.', category: 'pronoun' },
@@ -301,7 +301,7 @@ export const unit = {
           literal: 'Trash dustbin in drop/put.',
           context: 'To Kids • Home',
           tts: 'کچرا کوڑے دان میں ڈالو۔',
-          grammarNote: '"-dān" means "holder / container" — "kūṛedān" (trash holder), "pāndān" (betel box), "qalamdān" (pen holder)!',
+          grammarNote: '"-dān" means container: "kūṛedān" (trash bin), "pāndān" (betel box), "qalamdān" (pen holder).',
           grammarTags: ['postposition', 'imperative'],
           breakdown: [
             { marked: 'Kachrā', plain: 'Kachra', literal: 'trash / litter', role: 'noun (m.)', category: 'noun', tts: 'کچرا' },
@@ -318,7 +318,7 @@ export const unit = {
           literal: 'Thing where from picked-up, right-there put back.',
           context: 'To Kids • Habits',
           tts: 'چیز جہاں سے اٹھائی، وہیں رکھ دو۔',
-          grammarNote: 'Classic paired relative words: "jahāñ … wahīñ …" ("where … right there …")! "Chīz" (thing) is feminine → "uṭhā\'ī".',
+          grammarNote: 'Paired words: "jahāñ ... wahīñ ..." ("where ... right there ..."). "Chīz" is feminine, so "uṭhā\'ī".',
           grammarTags: ['connector', 'gender', 'compound-verb'],
           breakdown: [
             { marked: 'Chīz', plain: 'Cheez', literal: 'thing / item', role: 'noun (f.)', category: 'noun', tts: 'چیز' },
@@ -353,7 +353,7 @@ export const unit = {
           literal: 'Kitchen from cloth take-come.',
           context: 'Home • Everyday',
           tts: 'باورچی خانے سے کپڑا لے آؤ۔',
-          grammarNote: '"-khāna" = "house/room" ("bawarchī-khāna" = cook-room/kitchen; "ġhusl-khāna" = bathroom). Before "se", "-khāna" bends to "-khāne"!',
+          grammarNote: '"-khāna" means room or house ("bawarchī-khāna" = kitchen, "ġhusl-khāna" = bathroom). Before "se", it shifts to "-khāne".',
           grammarTags: ['oblique', 'postposition', 'compound-verb'],
           breakdown: [
             { marked: 'Bawarchī-khāne', plain: 'Bawarchi-khane', literal: 'kitchen (obl.)', role: 'noun (m. obl.)', category: 'noun', tts: 'باورچی خانے' },
@@ -378,7 +378,7 @@ export const unit = {
           literal: 'Question to-you bathroom to-go is?',
           context: 'To Kids • Essential',
           tts: 'کیا تمہیں غسل خانے جانا ہے؟',
-          grammarNote: 'Putting "Kyā" right at the START turns any statement into a yes/no question! "Tumheñ" = "tum + ko" (to you).',
+          grammarNote: 'Putting "Kyā" at the start turns a statement into a yes/no question. "Tumheñ" combines "tum" and "ko".',
           grammarTags: ['question', 'ko-experiencer', 'oblique'],
           breakdown: [
             { marked: 'Kyā', plain: 'Kya', literal: '(yes/no marker)', role: 'question starter', category: 'question' },
@@ -412,7 +412,7 @@ export const unit = {
           literal: 'This towel take and hands wipe.',
           context: 'Home • Hygiene',
           tts: 'یہ تولیہ لو اور ہاتھ پونچھ لو۔',
-          grammarNote: 'Use "poñchhnā" for wiping hands, face, or spills — a super practical word you\'ll use ten times a day with kids!',
+          grammarNote: '"Poñchhnā" means wiping hands, faces, or spills.',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Ye', plain: 'Ye', literal: 'this', role: 'pronoun', category: 'pronoun' },
@@ -430,7 +430,7 @@ export const unit = {
           literal: 'Tap close to-do don\'t forget.',
           context: 'To Kids • Habits',
           tts: 'نل بند کرنا مت بھولو۔',
-          grammarNote: '"Band karnā" means "to turn off" for taps, lights, doors, TVs, and fans! "Mat bhūlo" = "don\'t forget".',
+          grammarNote: '"Band karnā" covers turning off taps, lights, doors, and fans. "Mat bhūlo" means "do not forget".',
           grammarTags: ['negation', 'imperative'],
           breakdown: [
             { marked: 'Nal', plain: 'Nal', literal: 'faucet / tap', role: 'noun (m.)', category: 'noun', tts: 'نل' },
@@ -447,7 +447,7 @@ export const unit = {
           literal: 'Today of-bathing time is.',
           context: 'To Kids • Routine',
           tts: 'آج نہانے کا وقت ہے۔',
-          grammarNote: 'When an infinitive ("nahānā" = to bathe) comes before "kā", "-nā" bends to "-ne": "nahāne kā waqt" (time for bathing), "sone kā waqt" (bedtime)!',
+          grammarNote: 'Before "kā", infinitives shift from "-nā" to "-ne": "nahāne kā waqt" (bath time), "sone kā waqt" (bedtime).',
           grammarTags: ['oblique', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'adverb', category: 'adj' },
@@ -474,7 +474,7 @@ export const unit = {
           literal: 'Door inside from close do.',
           context: 'Home • Everyday',
           tts: 'دروازہ اندر سے بند کرو۔',
-          grammarNote: 'Notice how natural "andar se" (from inside) and "bāhar se" (from outside) are! Swap "band karo" for "kholo" to say "open".',
+          grammarNote: '"Andar se" (from inside) pairs with "bāhar se" (from outside). Use "kholo" instead of "band karo" to mean open.',
           grammarTags: ['postposition', 'imperative'],
           breakdown: [
             { marked: 'Darwāzā', plain: 'Darwaza', literal: 'door', role: 'noun (m.)', category: 'noun', tts: 'دروازہ' },
@@ -498,7 +498,7 @@ export const unit = {
           literal: 'Now of-sleeping time has-become.',
           context: 'To Kids • Bedtime',
           tts: 'اب سونے کا وقت ہو گیا ہے۔',
-          grammarNote: 'Just like "nahāne kā waqt"! "Sonā" (to sleep) bends to "sone" right before "kā".',
+          grammarNote: 'Same pattern as "nahāne kā waqt": "sonā" shifts to "sone" before "kā".',
           grammarTags: ['oblique', 'ka-ki-ke', 'past'],
           breakdown: [
             { marked: 'Ab', plain: 'Ab', literal: 'now', role: 'adverb', category: 'adj' },
@@ -532,7 +532,7 @@ export const unit = {
           literal: 'Pillow on head keep and sheet/blanket drape-over.',
           context: 'To Kids • Bedtime',
           tts: 'تکیے پر سر رکھو اور چادر اوڑھ لو۔',
-          grammarNote: 'Look at "takiyā" → "takiye" right before "par"! And "oṛhnā" is a beloved Urdu verb for wrapping a blanket, shawl, or chādar over yourself.',
+          grammarNote: '"Takiyā" becomes "takiye" before "par". "Oṛhnā" means pulling a blanket, shawl, or chādar over yourself.',
           grammarTags: ['oblique', 'postposition', 'compound-verb'],
           breakdown: [
             { marked: 'Takiye', plain: 'Takiye', literal: 'pillow (obl.)', role: 'noun (m. obl.)', category: 'noun', tts: 'تکیے' },
@@ -551,7 +551,7 @@ export const unit = {
           literal: 'Light extinguish give.',
           context: 'Home • Night',
           tts: 'بتی بجھا دو۔',
-          grammarNote: '"Bujhānā" literally means "to extinguish/put out" (a lamp, candle, fire, or light!). You will hear this exact verb in poetry about "sham\'" (candles) too!',
+          grammarNote: '"Bujhānā" means to turn off or put out a light, lamp, or candle. You also hear it in poetry about "sham\'" (candles).',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Battī', plain: 'Batti', literal: 'light / lamp', role: 'noun (f.)', category: 'noun', tts: 'بتی' },
@@ -566,7 +566,7 @@ export const unit = {
           literal: 'Eyes closed do, I story cause-to-hear (m.).',
           context: 'To Kids • Bedtime',
           tts: 'آنکھیں بند کرو، میں کہانی سناتا ہوں۔',
-          grammarNote: '"Sunnā" = to listen/hear; "sunānā" = to tell/recite (literally "make someone listen"!). A mother says "sunātī hūñ".',
+          grammarNote: '"Sunnā" is to listen; "sunānā" is to tell or recite. A mother says "sunātī hūñ".',
           grammarTags: ['habitual', 'gender', 'imperative'],
           breakdown: [
             { marked: 'Āñkheñ', plain: 'Aankhein', literal: 'eyes', role: 'noun (f. pl.)', category: 'noun', tts: 'آنکھیں' },
@@ -583,7 +583,7 @@ export const unit = {
           literal: 'Night with-goodness, Allah guardian.',
           context: 'Home • Farewell',
           tts: 'شب بخیر، اللہ نگہبان۔',
-          grammarNote: '"Shab" is the literary/Urdu word for night (used constantly in poetry and majālis: "shab-e-gham", "shab-e-qadr"!). "Ba-khair" = "with goodness".',
+          grammarNote: '"Shab" is the literary word for night, common in poetry and majālis ("shab-e-gham", "shab-e-qadr"). "Ba-khair" means "with goodness".',
           grammarTags: ['polite', 'poetic', 'expression'],
           breakdown: [
             { marked: 'Shab', plain: 'Shab', literal: 'night', role: 'noun (f.)', category: 'poetic', tts: 'شب' },

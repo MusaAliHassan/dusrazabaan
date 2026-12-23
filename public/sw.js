@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'dusrazabaan-shell-v1';
-const AUDIO_CACHE = 'dusrazabaan-audio-v1';
+const SHELL_CACHE = 'dusrazabaan-shell-v2';
+const AUDIO_CACHE = 'dusrazabaan-audio-v2';
 
 const BASE = self.location.pathname.replace(/sw\.js$/, '');
 
@@ -18,18 +18,6 @@ self.addEventListener('install', (event) => {
         `${BASE}icons/apple-touch-icon.png`,
       ];
       await Promise.allSettled(core.map((u) => cache.add(u)));
-      // Warm Unit 1 sentence audio silently so first lesson works offline right away
-      try {
-        const res = await fetch(`${BASE}audio-manifest.json`);
-        if (res.ok) {
-          const manifest = await res.json();
-          const u1 = manifest.units?.u1 || [];
-          const audioCache = await caches.open(AUDIO_CACHE);
-          await Promise.allSettled(u1.map((id) => audioCache.add(`${BASE}audio/${id}.mp3`)));
-        }
-      } catch {
-        // offline during install — harmless
-      }
       self.skipWaiting();
     })()
   );
@@ -52,11 +40,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Audio MP3 files: cache-first, store on first play for offline replay
   if (url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3')) {
     event.respondWith(
       (async () => {
@@ -75,7 +61,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML navigations: network-first with cached app shell fallback
   if (req.mode === 'navigate') {
     event.respondWith(
       (async () => {
@@ -95,7 +80,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets (JS/CSS/fonts/icons/json): cache-first, revalidate in background
   event.respondWith(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);

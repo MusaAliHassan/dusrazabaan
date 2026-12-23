@@ -3,7 +3,7 @@ export const unit = {
   order: 2,
   title: 'Grammar in Action',
   subtitle: 'How Urdu sentences actually click together',
-  focus: 'Āp vs tum, gender flips, postpositions, negation, tense, and izāfat — always inside real home sentences.',
+  focus: 'Āp vs tum, gender endings, postpositions, negation, tense, and izāfat inside home sentences.',
   color: '#0369a1',
   accentBg: 'from-sky-700 to-cyan-600',
   domain: 'grammar',
@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u2-1',
       title: 'Three levels of "You": Āp, Tum, Tū',
       patternLabel: 'Āp kījiye · Tum karo · Tū kar',
-      summary: 'Speak to elders/guests with "Āp" (kījiye / haiñ). Speak warmly to children with "Tum" (karo / ho) — or gently teach them "Āp" for elders! "Tū" is ultra-intimate, reserved for God in prayers/poetry or very close loved ones.',
+      summary: 'Use "Āp" (kījiye / haiñ) for elders and guests, and "Tum" (karo / ho) for children or close peers. "Tū" is intimate, used mainly when addressing God in prayer and poetry.',
       exampleSentenceId: 'u2_l1_s2',
     },
     {
       id: 'gp-u2-2',
       title: '"Mat" vs "Nahīñ" negation',
       patternLabel: 'Mat karo · Nahīñ hai',
-      summary: 'Use "nahīñ" for statements ("I don\'t know", "It is not here"). Use "mat" for telling someone NOT to do something ("Don\'t run!", "Don\'t touch!").',
+      summary: 'Use "nahīñ" for statements ("I do not know", "It is not here"). Use "mat" when telling someone not to do something ("Do not run", "Do not touch").',
       exampleSentenceId: 'u2_l3_s3',
     },
     {
@@ -45,7 +45,7 @@ export const unit = {
           literal: 'You (polite) here sit (polite).',
           context: 'Polite • Elders',
           tts: 'آپ یہاں بیٹھیے۔',
-          grammarNote: 'Use "baithiye" whenever speaking to elders, guests, or teachers. Hearing the difference between "baithiye" (elders) and "baitho" (kids) immediately unlocks Urdu politeness.',
+          grammarNote: 'Use "baithiye" for elders, guests, or teachers. The contrast with "baitho" (for kids) marks polite distance.',
           grammarTags: ['aap-vs-tum', 'imperative', 'polite'],
           breakdown: [
             { marked: 'Āp', plain: 'Aap', literal: 'you (polite)', role: 'pronoun', category: 'pronoun' },
@@ -61,7 +61,7 @@ export const unit = {
           literal: 'You (warm) here sit, son/child.',
           context: 'To Kids • Home',
           tts: 'تم یہاں بیٹھو، بیٹا۔',
-          grammarNote: 'Parents often say "beṭā" affectionately to BOTH sons and daughters in Urdu! Notice how "Āp … baithiye" becomes "Tum … baitho" — warm and affectionate, never rude to a child.',
+          grammarNote: 'Parents often call both sons and daughters "beṭā" affectionately. Notice how "Āp ... baithiye" shifts to "Tum ... baitho" with kids.',
           grammarTags: ['aap-vs-tum', 'imperative'],
           breakdown: [
             { marked: 'Tum', plain: 'Tum', literal: 'you (familiar/warm)', role: 'pronoun', category: 'pronoun', tts: 'تم' },
@@ -87,7 +87,7 @@ export const unit = {
           literal: 'You what doing are?',
           context: 'To Kids • Everyday',
           tts: 'تم کیا کر رہے ہو؟',
-          grammarNote: 'Notice the exact trio: "tum" always ends with "ho"! To a girl you can soften "rahe" → "rahī" ("Tum kyā kar rahī ho?").',
+          grammarNote: '"Tum" pairs with "ho". When speaking to a girl, change "rahe" to "rahī".',
           grammarTags: ['aap-vs-tum', 'continuous', 'question'],
           breakdown: [
             { marked: 'Tum', plain: 'Tum', literal: 'you (warm)', role: 'pronoun', category: 'pronoun' },
@@ -114,7 +114,7 @@ export const unit = {
           literal: 'We all together will-go.',
           context: 'Home • Family',
           tts: 'ہم سب ساتھ چلیں گے۔',
-          grammarNote: '"Ham" means "we" (and in polite Lucknow/family speech, people even use "ham" warmly to mean "I"!). "Chaleñge" = "we will go/walk along".',
+          grammarNote: '"Ham" means "we" (some Lucknow and older family speakers also use it for "I"). "Chaleñge" is "we will go".',
           grammarTags: ['future', 'pronoun'],
           breakdown: [
             { marked: 'Ham', plain: 'Hum', literal: 'we', role: 'pronoun', category: 'pronoun', tts: 'ہم' },
@@ -131,7 +131,7 @@ export const unit = {
           literal: 'O Allah, You (intimate) my help do.',
           context: 'Prayer • Majālis',
           tts: 'یا اللہ، تو میری مدد کر۔',
-          grammarNote: 'Here is why "Tū" matters: in Urdu prayers, poetry, and *maṣā\'ib*, "Tū" expresses deep closeness with God — never disrespect! "Madad" (help) is feminine → "merī".',
+          grammarNote: 'In Urdu prayer, poetry, and maṣā\'ib, "Tū" expresses closeness with God rather than disrespect. "Madad" is feminine, so "merī".',
           grammarTags: ['aap-vs-tum', 'gender', 'majalis'],
           breakdown: [
             { marked: 'Yā', plain: 'Ya', literal: 'O (calling)', role: 'vocative', category: 'majalis', tts: 'یا' },
@@ -150,7 +150,7 @@ export const unit = {
           literal: 'Elders to "aap" doing speak.',
           context: 'To Kids • Manners',
           tts: 'بڑوں سے آپ کر کے بولو۔',
-          grammarNote: 'Real parenting sentence! "Baṛe" (elders) shifts to "baṛoñ" right before the postposition "se". That "-oñ" ending marks plural nouns before postpositions.',
+          grammarNote: '"Baṛe" (elders) takes the "-oñ" ending ("baṛoñ") before the postposition "se".',
           grammarTags: ['oblique', 'postposition', 'aap-vs-tum'],
           breakdown: [
             { marked: 'Baṛoñ', plain: 'Baron', literal: 'elders (obl. pl.)', role: 'noun (obl. pl.)', category: 'noun', note: 'Plural "-oñ" appears before se/ko/meñ', tts: 'بڑوں' },
@@ -193,7 +193,7 @@ export const unit = {
           literal: 'This tea Dad for is.',
           context: 'Home • Everyday',
           tts: 'یہ چائے ابو کے لیے ہے۔',
-          grammarNote: '"Ke liye" means "for" (always "ke", never "kā/kī"!). Swap "abbū" for anyone: "ammī ke liye" (for Mom), "bachoñ ke liye" (for the kids).',
+          grammarNote: '"Ke liye" means "for" and always uses "ke", never "kā" or "kī". Swap in any name or noun before it.',
           grammarTags: ['postposition', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Ye', plain: 'Ye', literal: 'this', role: 'pronoun', category: 'pronoun' },
@@ -229,7 +229,7 @@ export const unit = {
           literal: 'Children Grandma near seated are.',
           context: 'Home • Family',
           tts: 'بچے دادی کے پاس بیٹھے ہیں۔',
-          grammarNote: '"Ke pās" means "near / with / in the possession of". In Urdu you don\'t "have" things — things are "ke pās" you!',
+          grammarNote: '"Ke pās" means "near" or "with". Urdu uses it where English uses "have".',
           grammarTags: ['postposition', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Bache', plain: 'Bache', literal: 'children', role: 'noun (m. pl.)', category: 'noun', tts: 'بچے' },
@@ -264,7 +264,7 @@ export const unit = {
           literal: 'Mom with market come (along).',
           context: 'To Kids • Home',
           tts: 'امی کے ساتھ بازار چلو۔',
-          grammarNote: '"Ke sāth" = "with / alongside". Notice you don\'t even need a word for "to" after destination nouns in everyday Urdu!',
+          grammarNote: '"Ke sāth" means "with". Everyday Urdu often drops any word for "to" before places like "bāzār" or "ghar".',
           grammarTags: ['postposition', 'imperative'],
           breakdown: [
             { marked: 'Ammī', plain: 'Ammi', literal: 'Mom', role: 'noun (f.)', category: 'noun', tts: 'امی' },
@@ -306,7 +306,7 @@ export const unit = {
           literal: 'We when back will-come?',
           context: 'Home • Kids',
           tts: 'ہم کب واپس آئیں گے؟',
-          grammarNote: 'Kids ask this every outing! Put "kab" (when) right before the action phrase ("wāpas ānā" = to return).',
+          grammarNote: 'Put "kab" (when) right before the verb phrase ("wāpas ānā" means to return).',
           grammarTags: ['question', 'future'],
           breakdown: [
             { marked: 'Ham', plain: 'Hum', literal: 'we', role: 'pronoun', category: 'pronoun' },
@@ -323,7 +323,7 @@ export const unit = {
           literal: 'Like-this don\'t do, injury will-strike.',
           context: 'To Kids • Safety',
           tts: 'ایسے مت کرو، چوٹ لگ جائے گی۔',
-          grammarNote: 'Use "mat" (NOT "nahīñ") before imperatives to say "don\'t!". And "chōṭ lagnā" literally means "injury strikes" (feminine → "lag jāyegī").',
+          grammarNote: 'Use "mat" (not "nahīñ") with commands. "Chōṭ lagnā" literally means an injury strikes (feminine, so "lag jāyegī").',
           grammarTags: ['negation', 'imperative', 'future'],
           breakdown: [
             { marked: 'Aise', plain: 'Aise', literal: 'like this', role: 'adverb', category: 'adj', tts: 'ایسے' },
@@ -367,7 +367,7 @@ export const unit = {
           literal: 'Door at who is?',
           context: 'Home • Everyday',
           tts: 'دروازے پر کون ہے؟',
-          grammarNote: 'Watch the noun change! "Darwāzā" (door, ends in -ā) turns into "darwāze" right before the postposition "par". Masculine "-ā" nouns almost always shift to "-e" before postpositions.',
+          grammarNote: '"Darwāzā" shifts to "darwāze" before "par". Masculine "-ā" nouns usually change to "-e" before a postposition.',
           grammarTags: ['oblique', 'postposition', 'question'],
           breakdown: [
             { marked: 'Darwāze', plain: 'Darwaze', literal: 'door (oblique)', role: 'noun (m. obl.)', category: 'noun', note: '"darwāzā" → "darwāze" before "par"', tts: 'دروازے' },
@@ -409,7 +409,7 @@ export const unit = {
           literal: 'We daily Urdu speaking are.',
           context: 'Home • Habit',
           tts: 'ہم روز اردو بولتے ہیں۔',
-          grammarNote: 'The present habitual! Take verb stem ("bol") + "-te" (plural/mixed group) + "haiñ". A man alone says "maiñ boltā hūñ"; a woman says "maiñ boltī hūñ".',
+          grammarNote: 'Present habitual: verb stem plus "-te haiñ" for plural or mixed groups. A man alone says "boltā hūñ"; a woman says "boltī hūñ".',
           grammarTags: ['habitual', 'word-order'],
           breakdown: [
             { marked: 'Ham', plain: 'Hum', literal: 'we', role: 'pronoun', category: 'pronoun' },
@@ -427,7 +427,7 @@ export const unit = {
           literal: 'Yesterday/tomorrow we home at were.',
           context: 'Home • Past',
           tts: 'کل ہم گھر پر تھے۔',
-          grammarNote: '"Kal" means BOTH "yesterday" and "tomorrow"! You know which one by the verb at the end: "the" (were) tells you it is yesterday.',
+          grammarNote: '"Kal" means both yesterday and tomorrow. The verb at the end ("the" = were) clarifies which one.',
           grammarTags: ['past', 'postposition'],
           breakdown: [
             { marked: 'Kal', plain: 'Kal', literal: 'yesterday (context)', role: 'time adverb', category: 'adj', note: 'Also means "tomorrow" with future verbs', tts: 'کل' },
@@ -444,7 +444,7 @@ export const unit = {
           literal: 'I [ne] food ate (completed).',
           context: 'Home • Past "ne"',
           tts: 'میں نے کھانا کھا لیا۔',
-          grammarNote: 'Here is Urdu\'s famous "ne" rule! In completed past actions with an object, add "ne" after the doer ("maiñ ne"). Then the verb matches the OBJECT ("khānā" = masc. → "liyā")!',
+          grammarNote: 'In completed past actions with an object, add "ne" after the doer. The verb then agrees with the object ("khānā" is masculine, so "liyā").',
           grammarTags: ['ne-past', 'past', 'gender'],
           breakdown: [
             { marked: 'Maiñ ne', plain: 'Main ne', literal: 'I (agent marker)', role: 'ergative subject', category: 'grammar', note: '"ne" marks past transitive doer', tts: 'میں نے' },
@@ -465,7 +465,7 @@ export const unit = {
           literal: 'They [ne] truth said had.',
           context: 'Story • Majālis',
           tts: 'انہوں نے سچ کہا تھا۔',
-          grammarNote: 'Remember how "ye" → "is" before postpositions? Plural/respectful "vo" (they/he) becomes "unhoñ" right before "ne"!',
+          grammarNote: 'Just as "ye" becomes "is", plural or respectful "vo" becomes "unhoñ" before "ne".',
           grammarTags: ['ne-past', 'oblique', 'past'],
           breakdown: [
             { marked: 'Unhoñ ne', plain: 'Unhon ne', literal: 'they / he (resp.)', role: 'ergative pronoun', category: 'pronoun', tts: 'انہوں نے' },
@@ -481,7 +481,7 @@ export const unit = {
           literal: 'To-me water is-needed.',
           context: 'Home • Essential',
           tts: 'مجھے پانی چاہیے۔',
-          grammarNote: 'Super easy pattern! "[person + ko] + [thing] + chāhiye". Swap "mujhe" for "bache ko" (the child wants) or "āp ko" (you need).',
+          grammarNote: 'Pattern: person with "ko", then the thing, then "chāhiye" (is needed or wanted).',
           grammarTags: ['ko-experiencer', 'postposition'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -497,7 +497,7 @@ export const unit = {
           literal: 'To-me Urdu to-learn (f.) is.',
           context: 'Learner • Motivation',
           tts: 'مجھے اردو سیکھنی ہے۔',
-          grammarNote: 'Add any verb infinitive before "hai" for "I have to / want to"! Because "Urdū" is feminine, "sīkhnā" bends to "sīkhnī"!',
+          grammarNote: 'Put an infinitive before "hai" to express needing or wanting to do something. Because "Urdū" is feminine, "sīkhnā" changes to "sīkhnī".',
           grammarTags: ['ko-experiencer', 'gender'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -559,7 +559,7 @@ export const unit = {
           literal: 'This for I quickly came-back.',
           context: 'Everyday • Natural',
           tts: 'اس لیے میں جلدی آ گیا۔',
-          grammarNote: '"Is liye" = "therefore / that is why" (lit. "for this"). "Kyoñki" means "because". Together they let you tell real stories!',
+          grammarNote: '"Is liye" means "therefore" (literally "for this"). "Kyoñki" means "because".',
           grammarTags: ['connector', 'past'],
           breakdown: [
             { marked: 'Is liye', plain: 'Is liye', literal: 'therefore / that\'s why', role: 'connector', category: 'grammar', tts: 'اس لیے' },
@@ -576,7 +576,7 @@ export const unit = {
           literal: 'We outside not went because rain was.',
           context: 'Home • Story',
           tts: 'ہم باہر نہیں گئے کیونکہ بارش تھی۔',
-          grammarNote: '"Kyoñki" literally means "why-that" = "because". And "bārish" (rain) is feminine, so past "was" is "thī"!',
+          grammarNote: '"Kyoñki" means "because". "Bārish" (rain) is feminine, so past "was" is "thī".',
           grammarTags: ['connector', 'negation', 'past', 'gender'],
           breakdown: [
             { marked: 'Ham', plain: 'Hum', literal: 'we', role: 'pronoun', category: 'pronoun' },
@@ -595,7 +595,7 @@ export const unit = {
           literal: 'This People-of-the-House of home is.',
           context: 'Majālis • Izāfat',
           tts: 'یہ اہلِ بیت کا گھر ہے۔',
-          grammarNote: 'Your first "-e-" izāfat in context! "Ahl" (people) + "-e-" (of) + "Bayt" (house/household). Once your ear catches "-e-", majālis lectures and Urdu poetry suddenly open up!',
+          grammarNote: 'An "-e-" izāfat links two nouns: "Ahl" (people) plus "-e-" (of) plus "Bayt" (house). Very common in majālis and poetry.',
           grammarTags: ['izafat', 'majalis', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Ye', plain: 'Ye', literal: 'this', role: 'pronoun', category: 'pronoun' },
@@ -618,7 +618,7 @@ export const unit = {
           literal: 'Heart-of-innocent what may-understand?',
           context: 'Poetry • Izāfat',
           tts: 'دلِ ناداں کیا سمجھے؟',
-          grammarNote: 'In poetry, "-e-" also connects a NOUN to an ADJECTIVE right after it ("dil" = heart, "nādān" = naive/innocent → "innocent heart"). You will hear this everywhere in ghazals and marthiyas!',
+          grammarNote: 'In poetry, "-e-" also links a noun to the adjective after it ("dil" = heart, "nādān" = naive).',
           grammarTags: ['izafat', 'poetic', 'question'],
           breakdown: [
             { marked: 'Dil-e-nādān', plain: 'Dil-e-nadan', literal: 'naive / innocent heart', role: 'poetic izāfat', category: 'izafat', note: 'Noun + -e- + adjective', tts: 'دلِ ناداں' },

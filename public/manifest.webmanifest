@@ -1,13 +1,13 @@
 {
-  "name": "DusraZabaan — Spoken Urdu",
+  "name": "DusraZabaan",
   "short_name": "DusraZabaan",
-  "description": "Sentence-first spoken Urdu learning for home, kids, majalis, masa'ib, and poetry.",
+  "description": "Spoken Urdu for home, kids, majalis, masa'ib, and poetry.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6faf8",
-  "theme_color": "#0f766e",
+  "background_color": "#f7f3eb",
+  "theme_color": "#1f4a3a",
   "icons": [
     {
       "src": "./icons/icon-192.png",

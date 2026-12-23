@@ -21,7 +21,7 @@ export function createInitialProgress(): UserProgress {
   return {
     onboarded: false,
     scriptMode: 'both',
-    darkMode: 'system',
+    darkMode: 'light',
     soundEffects: true,
     autoPlayAudio: true,
     slowByDefault: false,
@@ -87,7 +87,7 @@ export function saveProgress(p: UserProgress): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
   } catch {
-    // storage quota or privacy mode — ignore gracefully
+    // storage quota or privacy mode, ignore gracefully
   }
 }
 

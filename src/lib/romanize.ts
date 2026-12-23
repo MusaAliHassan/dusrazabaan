@@ -5,7 +5,7 @@ export function normalizeRomanUrdu(input: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '') // strip macrons & under-dots
     .replace(/ñ/g, 'n')
-    .replace(/['’‘ʻʼ`.,?!;:"""()\-–—_]/g, ' ')
+    .replace(/['’‘ʻʼ`.,?!;:"""()\-\u2013\u2014_]/g, ' ')
     .replace(/\b(nahi|naheen|nahee|nahin)\b/g, 'nahin')
     .replace(/\b(mein|main|me)\b/g, 'mein')
     .replace(/\b(hain|he|hen)\b/g, 'hain')

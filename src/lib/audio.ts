@@ -1,6 +1,7 @@
-import type { AudioManifest } from '../types';
+import type { AudioManifest, BreakdownToken } from '../types';
 
 const BASE = import.meta.env.BASE_URL || './';
+const AUDIO_CACHE = 'dusrazabaan-audio-v2';
 
 let activeAudio: HTMLAudioElement | null = null;
 let audioCtx: AudioContext | null = null;
@@ -28,13 +29,13 @@ export function playSfx(kind: 'correct' | 'wrong' | 'tap' | 'complete' | 'heart'
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  const tone = (freq: number, start: number, dur: number, type: OscillatorType = 'sine', gain = 0.08) => {
+  const tone = (freq: number, start: number, dur: number, type: OscillatorType = 'sine', gain = 0.05) => {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now + start);
     g.gain.setValueAtTime(0.0001, now + start);
-    g.gain.exponentialRampToValueAtTime(gain, now + start + 0.015);
+    g.gain.exponentialRampToValueAtTime(gain, now + start + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
     osc.connect(g);
     g.connect(ctx.destination);
@@ -43,23 +44,28 @@ export function playSfx(kind: 'correct' | 'wrong' | 'tap' | 'complete' | 'heart'
   };
 
   if (kind === 'tap') {
-    tone(520, 0, 0.055, 'triangle', 0.04);
+    tone(420, 0, 0.035, 'sine', 0.022);
   } else if (kind === 'correct') {
-    tone(523.25, 0, 0.14, 'triangle', 0.09);
-    tone(659.25, 0.08, 0.18, 'triangle', 0.09);
-    tone(783.99, 0.15, 0.24, 'sine', 0.07);
+    tone(440, 0, 0.11, 'sine', 0.045);
+    tone(554.37, 0.07, 0.16, 'sine', 0.045);
   } else if (kind === 'wrong') {
-    tone(220, 0, 0.18, 'sawtooth', 0.05);
-    tone(175, 0.1, 0.22, 'sawtooth', 0.05);
+    tone(220, 0, 0.14, 'triangle', 0.035);
   } else if (kind === 'heart') {
-    tone(440, 0, 0.12, 'sine', 0.08);
-    tone(587.33, 0.09, 0.22, 'triangle', 0.09);
+    tone(392, 0, 0.1, 'sine', 0.04);
+    tone(523.25, 0.08, 0.16, 'sine', 0.04);
   } else if (kind === 'complete') {
-    tone(523.25, 0, 0.14, 'triangle', 0.09);
-    tone(659.25, 0.09, 0.14, 'triangle', 0.09);
-    tone(783.99, 0.18, 0.16, 'triangle', 0.09);
-    tone(1046.5, 0.28, 0.36, 'sine', 0.1);
+    tone(440, 0, 0.12, 'sine', 0.045);
+    tone(554.37, 0.08, 0.12, 'sine', 0.045);
+    tone(659.25, 0.16, 0.24, 'sine', 0.05);
   }
+}
+
+export function normWordKey(plain: string): string {
+  return plain
+    .toLowerCase()
+    .replace(/['’‘ʻʼ`.,?!;:"""()\-\u2013\u2014_]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function audioUrl(audioId: string): string {
@@ -83,8 +89,7 @@ export async function playClip(
   try {
     const audio = new Audio(url);
     audio.preload = 'auto';
-    audio.playbackRate = opts.slow ? 0.72 : 1.0;
-    // preservePitch avoids chipmunk/deep distortion on iOS & Android
+    audio.playbackRate = opts.slow ? 0.78 : 1.0;
     if ('preservesPitch' in audio) {
       audio.preservesPitch = true;
     }
@@ -121,24 +126,50 @@ export async function loadAudioManifest(): Promise<AudioManifest | null> {
   }
 }
 
+export function resolveSentenceAudio(manifest: AudioManifest | null, sentenceId: string): string | null {
+  if (!manifest?.sentenceMap) return null;
+  return manifest.sentenceMap[sentenceId] ?? null;
+}
+
+export function resolveWordAudio(manifest: AudioManifest | null, plain: string): string | null {
+  if (!manifest?.wordMap) return null;
+  const k = normWordKey(plain);
+  return manifest.wordMap[k] ?? null;
+}
+
+/** Find all unique human-recorded words inside a sentence's breakdown (including sub-words inside multi-word chunks). */
+export function getRecordedWordsForSentence(
+  manifest: AudioManifest | null,
+  breakdown: BreakdownToken[]
+): Array<{ label: string; audioId: string }> {
+  if (!manifest?.wordMap) return [];
+  const seen = new Set<string>();
+  const out: Array<{ label: string; audioId: string }> = [];
+  for (const tok of breakdown) {
+    const full = normWordKey(tok.plain);
+    if (full && manifest.wordMap[full] && !seen.has(manifest.wordMap[full])) {
+      seen.add(manifest.wordMap[full]);
+      out.push({ label: tok.plain.replace(/[.,?!]+$/, ''), audioId: manifest.wordMap[full] });
+      continue;
+    }
+    for (const part of full.split(' ')) {
+      if (part && manifest.wordMap[part] && !seen.has(manifest.wordMap[part])) {
+        seen.add(manifest.wordMap[part]);
+        out.push({ label: part, audioId: manifest.wordMap[part] });
+      }
+    }
+  }
+  return out;
+}
+
 export async function countCachedAudio(audioIds: string[]): Promise<number> {
   if (!('caches' in window)) return 0;
   try {
-    const cacheNames = await caches.keys();
-    const audioCaches = await Promise.all(
-      cacheNames.filter((n) => n.startsWith('dusrazabaan-audio')).map((n) => caches.open(n))
-    );
-    if (audioCaches.length === 0) return 0;
+    const cache = await caches.open(AUDIO_CACHE);
     let count = 0;
     for (const id of audioIds) {
-      const target = audioUrl(id);
-      for (const c of audioCaches) {
-        const hit = await c.match(target);
-        if (hit) {
-          count++;
-          break;
-        }
-      }
+      const hit = await cache.match(audioUrl(id));
+      if (hit) count++;
     }
     return count;
   } catch {
@@ -151,7 +182,7 @@ export async function cacheAudioIds(
   onProgress?: (done: number, total: number) => void
 ): Promise<{ ok: number; failed: number }> {
   if (!('caches' in window)) return { ok: 0, failed: audioIds.length };
-  const cache = await caches.open('dusrazabaan-audio-v1');
+  const cache = await caches.open(AUDIO_CACHE);
   let done = 0;
   let ok = 0;
   let failed = 0;

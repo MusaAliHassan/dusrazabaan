@@ -1,23 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  X,
-  Heart,
-  CheckCircle2,
-  XCircle,
-  Sparkles,
-  Volume2,
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-  Award,
-} from 'lucide-react';
-import type { CurriculumData, Exercise, SentenceItem, UserProgress, VocabIndexItem } from '../types';
-import { playClip, playSfx } from '../lib/audio';
+import { X, Heart, CheckCircle2, XCircle, Volume2, ChevronDown, ChevronUp } from 'lucide-react';
+import type { AudioManifest, CurriculumData, Exercise, SentenceItem, UserProgress } from '../types';
+import { getRecordedWordsForSentence, playClip, playSfx, resolveSentenceAudio } from '../lib/audio';
 import { isTypingCloseEnough } from '../lib/romanize';
 import { RomanText } from './RomanText';
 import { AudioButtons } from './AudioButtons';
 import { BreakdownPanel } from './BreakdownPanel';
-import { Confetti } from './Confetti';
 
 interface LessonRunnerProps {
   title: string;
@@ -25,7 +13,7 @@ interface LessonRunnerProps {
   mode: 'lesson' | 'practice' | 'restore_heart' | 'test_out';
   curriculum: CurriculumData;
   progress: UserProgress;
-  vocabLookup: Map<string, VocabIndexItem>;
+  audioManifest: AudioManifest | null;
   onAnswer: (sentenceId: string, correct: boolean, countsForHeart: boolean) => void;
   onFinish: (stats: { correct: number; total: number; passed: boolean }) => void;
   onExit: () => void;
@@ -40,7 +28,7 @@ export function LessonRunner({
   mode,
   curriculum,
   progress,
-  vocabLookup,
+  audioManifest,
   onAnswer,
   onFinish,
   onExit,
@@ -52,7 +40,6 @@ export function LessonRunner({
   const [feedbackDetail, setFeedbackDetail] = useState('');
   const [showBreakdown, setShowBreakdown] = useState(false);
 
-  // Per-exercise state
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [pickedTileIds, setPickedTileIds] = useState<string[]>([]);
   const [typedValue, setTypedValue] = useState('');
@@ -61,7 +48,6 @@ export function LessonRunner({
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
   const [matchWrongFlash, setMatchWrongFlash] = useState(false);
 
-  // Session counters
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const [scoredTotal, setScoredTotal] = useState(0);
   const [seenIds, setSeenIds] = useState<Set<string>>(new Set());
@@ -71,6 +57,11 @@ export function LessonRunner({
 
   const current = queue[index];
   const sentence: SentenceItem | undefined = current ? curriculum.sentences[current.sentenceId] : undefined;
+  const fullAudioId = sentence ? resolveSentenceAudio(audioManifest, sentence.id) : null;
+  const recordedWords = useMemo(
+    () => (sentence ? getRecordedWordsForSentence(audioManifest, sentence.breakdown) : []),
+    [sentence, audioManifest]
+  );
 
   const shuffledMatchRight = useMemo(() => {
     if (!current || current.kind !== 'match_pairs' || !current.pairs) return [];
@@ -82,7 +73,6 @@ export function LessonRunner({
     return copy;
   }, [current]);
 
-  // Reset per-question inputs & autoplay audio
   useEffect(() => {
     setAnswerState('idle');
     setFeedbackDetail('');
@@ -95,18 +85,17 @@ export function LessonRunner({
     setMatchedIds([]);
     setMatchWrongFlash(false);
 
-    if (!current || !sentence || finished || outOfHearts) return;
+    if (!current || !sentence || !fullAudioId || finished || outOfHearts) return;
     if (progress.autoPlayAudio && ['intro', 'listen_pick', 'ur_to_en_pick'].includes(current.kind)) {
       const timer = setTimeout(() => {
-        playClip(sentence.audioId, { slow: progress.slowByDefault });
-      }, 220);
+        playClip(fullAudioId, { slow: progress.slowByDefault });
+      }, 200);
       return () => clearTimeout(timer);
     }
   }, [index, finished, outOfHearts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const heartsActive = mode === 'lesson';
 
-  // Detect running out of hearts after a wrong answer
   const finalizeAnswer = (correct: boolean, detail: string) => {
     if (!current || !sentence) return;
     setAnswerState(correct ? 'correct' : 'wrong');
@@ -123,7 +112,6 @@ export function LessonRunner({
       }
       onAnswer(sentence.id, correct, heartsActive && !correct);
       if (!correct && mode === 'lesson') {
-        // Re-queue once so learner genuinely masters it
         setQueue((prev) => [...prev, { ...current, id: `${current.id}_retry` }]);
       }
     }
@@ -132,24 +120,14 @@ export function LessonRunner({
   const canCheck = (() => {
     if (!current) return false;
     if (current.kind === 'intro') return true;
-    if (['listen_pick', 'ur_to_en_pick', 'grammar_blank', 'role_spotter'].includes(current.kind)) {
-      return selectedOption !== null;
-    }
-    if (current.kind === 'en_to_ur_build') {
-      return pickedTileIds.length > 0;
-    }
-    if (current.kind === 'type_roman') {
-      return typedValue.trim().length > 0;
-    }
-    if (current.kind === 'match_pairs') {
-      return false; // auto-completes when all 4 matched
-    }
+    if (['listen_pick', 'ur_to_en_pick', 'grammar_blank', 'role_spotter'].includes(current.kind)) return selectedOption !== null;
+    if (current.kind === 'en_to_ur_build') return pickedTileIds.length > 0;
+    if (current.kind === 'type_roman') return typedValue.trim().length > 0;
     return false;
   })();
 
   const handleCheck = () => {
     if (!current || !sentence) return;
-
     if (current.kind === 'intro') {
       handleContinue();
       return;
@@ -163,8 +141,8 @@ export function LessonRunner({
         current.kind === 'grammar_blank' && current.blankReason
           ? current.blankReason
           : ok
-          ? `“${sentence.english}”`
-          : `Right answer: “${right?.label ?? sentence.english}”`;
+          ? sentence.english
+          : `Answer: ${right?.label ?? sentence.english}`;
       finalizeAnswer(ok, detail);
       return;
     }
@@ -175,28 +153,22 @@ export function LessonRunner({
       const ok =
         chosenTokens.length === expectedTokens.length &&
         chosenTokens.every((tok, idx) => tok.plain.toLowerCase() === expectedTokens[idx].plain.toLowerCase());
-      finalizeAnswer(ok, ok ? `“${sentence.plain}”` : `${sentence.marked} (${sentence.plain})`);
-      if (ok) playClip(sentence.audioId, { slow: false });
+      finalizeAnswer(ok, ok ? sentence.plain : `${sentence.marked} (${sentence.plain})`);
+      if (ok && fullAudioId) playClip(fullAudioId);
       return;
     }
 
     if (current.kind === 'type_roman' && current.acceptedTyping) {
       const ok = isTypingCloseEnough(typedValue, current.acceptedTyping);
-      finalizeAnswer(
-        ok,
-        ok ? `Natural match: ${sentence.marked} (${sentence.plain})` : `Try: ${sentence.plain} — ${sentence.marked}`
-      );
-      if (ok) playClip(sentence.audioId, { slow: false });
+      finalizeAnswer(ok, ok ? `${sentence.marked} (${sentence.plain})` : `Suggested: ${sentence.plain}`);
+      if (ok && fullAudioId) playClip(fullAudioId);
     }
   };
 
   const handleMatchTap = (side: 'left' | 'right', id: string, audioId?: string) => {
     if (matchedIds.includes(id) || answerState !== 'idle') return;
-    if (side === 'left' && audioId) {
-      playClip(audioId);
-    } else {
-      playSfx('tap', progress.soundEffects);
-    }
+    if (side === 'left' && audioId) playClip(audioId);
+    else playSfx('tap', progress.soundEffects);
 
     const nextLeft = side === 'left' ? id : matchSelectedLeft;
     const nextRight = side === 'right' ? id : matchSelectedRight;
@@ -209,9 +181,8 @@ export function LessonRunner({
         setMatchedIds(nextMatched);
         setMatchSelectedLeft(null);
         setMatchSelectedRight(null);
-        playSfx('tap', progress.soundEffects);
         if (current?.pairs && nextMatched.length === current.pairs.length) {
-          finalizeAnswer(true, 'Every chunk matched cleanly!');
+          finalizeAnswer(true, 'All matched.');
         }
       } else {
         setMatchWrongFlash(true);
@@ -220,7 +191,7 @@ export function LessonRunner({
           setMatchWrongFlash(false);
           setMatchSelectedLeft(null);
           setMatchSelectedRight(null);
-        }, 380);
+        }, 320);
       }
     }
   };
@@ -246,20 +217,17 @@ export function LessonRunner({
   if (outOfHearts) {
     return (
       <div className="fixed inset-0 z-50 bg-[var(--dz-bg)] flex items-center justify-center p-5 pt-safe pb-safe">
-        <div className="max-w-sm w-full dz-card p-6 text-center space-y-4 animate-dz-pop">
-          <div className="w-16 h-16 mx-auto rounded-full bg-rose-100 dark:bg-rose-950/60 flex items-center justify-center">
-            <Heart className="w-9 h-9 text-rose-500" />
-          </div>
-          <h2 className="text-2xl font-extrabold">Out of hearts!</h2>
+        <div className="max-w-sm w-full dz-card p-6 space-y-4">
+          <h2 className="font-serif-urdu text-2xl font-bold">Out of hearts</h2>
           <p className="text-sm text-[var(--dz-muted)] leading-relaxed">
-            No stress — Urdu grows with repetition! Do a quick review drill to earn a heart back right now, or wait for hearts to refill.
+            Do a short review drill to restore a heart right away, or wait for hearts to refill.
           </p>
-          <div className="space-y-2.5 pt-2">
-            <button type="button" onClick={onGoRestoreHeart} className="dz-btn dz-btn-primary w-full py-3.5 text-sm">
-              Practice to earn a heart
+          <div className="space-y-2 pt-2">
+            <button type="button" onClick={onGoRestoreHeart} className="dz-btn dz-btn-primary w-full py-3 text-sm">
+              Restore a heart
             </button>
-            <button type="button" onClick={onExit} className="dz-btn dz-btn-surface w-full py-3 text-sm">
-              Back to Path
+            <button type="button" onClick={onExit} className="dz-btn dz-btn-surface w-full py-2.5 text-sm">
+              Back to course
             </button>
           </div>
         </div>
@@ -272,48 +240,45 @@ export function LessonRunner({
     const passed = mode !== 'test_out' || firstTryCorrect / Math.max(1, scoredTotal) >= 0.65;
     return (
       <div className="fixed inset-0 z-50 bg-[var(--dz-bg)] flex items-center justify-center p-5 pt-safe pb-safe">
-        {passed && <Confetti />}
-        <div className="max-w-sm w-full dz-card p-6 text-center space-y-5 animate-dz-pop">
-          <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center ${
-            passed ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
-          }`}>
-            {passed ? <Award className="w-11 h-11" /> : <RotateCcw className="w-10 h-10" />}
-          </div>
+        <div className="max-w-sm w-full dz-card p-6 space-y-5">
           <div>
-            <h2 className="text-2xl font-extrabold">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--dz-primary)]">
+              {mode === 'restore_heart' ? 'Practice done' : 'Session complete'}
+            </p>
+            <h2 className="font-serif-urdu text-2xl font-bold mt-1">
               {mode === 'restore_heart'
-                ? 'Heart Restored!'
+                ? 'One heart restored'
                 : mode === 'test_out'
                 ? passed
-                  ? 'Shābāsh! Unit Unlocked!'
-                  : 'Almost there!'
-                : 'Shābāsh! Lesson Complete!'}
+                  ? 'Unit unlocked'
+                  : 'Keep practicing'
+                : 'Lesson finished'}
             </h2>
-            <p className="text-sm text-[var(--dz-muted)] mt-1">
-              {mode === 'test_out' && !passed
-                ? 'Score 4/6 or higher to skip this unit — or dive right into its sentences!'
-                : 'You practiced Urdu in full, living sentences.'}
-            </p>
+            {mode === 'test_out' && !passed && (
+              <p className="text-xs text-[var(--dz-muted)] mt-1">
+                Aim for 4 out of 6 to skip ahead, or start directly from Lesson 1.
+              </p>
+            )}
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-2xl bg-[var(--dz-surface-alt)] p-3">
-              <p className="text-[10px] font-extrabold uppercase text-[var(--dz-muted)]">Accuracy</p>
-              <p className="text-xl font-extrabold text-[var(--dz-primary)]">{accuracy}%</p>
+          <div className="grid grid-cols-3 gap-2 border-y border-[var(--dz-border)] py-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-[var(--dz-muted)]">Accuracy</p>
+              <p className="text-lg font-bold text-[var(--dz-primary)]">{accuracy}%</p>
             </div>
-            <div className="rounded-2xl bg-[var(--dz-surface-alt)] p-3">
-              <p className="text-[10px] font-extrabold uppercase text-[var(--dz-muted)]">Score</p>
-              <p className="text-xl font-extrabold">{firstTryCorrect}/{Math.max(1, scoredTotal)}</p>
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-[var(--dz-muted)]">Score</p>
+              <p className="text-lg font-bold">{firstTryCorrect}/{Math.max(1, scoredTotal)}</p>
             </div>
-            <div className="rounded-2xl bg-[var(--dz-surface-alt)] p-3">
-              <p className="text-[10px] font-extrabold uppercase text-[var(--dz-muted)]">Reward</p>
-              <p className="text-xl font-extrabold text-amber-600 dark:text-amber-400">
-                {mode === 'restore_heart' ? '+1♥' : passed ? '+20 XP' : '+5 XP'}
+            <div>
+              <p className="text-[10px] uppercase tracking-wider text-[var(--dz-muted)]">Added</p>
+              <p className="text-lg font-bold text-[var(--dz-accent)]">
+                {mode === 'restore_heart' ? '+1 heart' : passed ? '+20 XP' : '+5 XP'}
               </p>
             </div>
           </div>
 
-          <button type="button" onClick={onExit} className="dz-btn dz-btn-primary w-full py-4 text-base">
+          <button type="button" onClick={onExit} className="dz-btn dz-btn-primary w-full py-3.5 text-sm">
             Continue
           </button>
         </div>
@@ -325,82 +290,94 @@ export function LessonRunner({
 
   return (
     <div className="fixed inset-0 z-50 bg-[var(--dz-bg)] flex flex-col pt-safe">
-      {/* Top Progress Bar */}
+      {/* Top Bar */}
       <div className="max-w-xl w-full mx-auto px-4 pt-3 pb-2 flex items-center gap-3">
         <button
           type="button"
           onClick={() => setConfirmExit(true)}
           aria-label="Exit lesson"
-          className="p-2 -ml-2 text-[var(--dz-muted)] hover:text-[var(--dz-text)]"
+          className="p-1.5 -ml-1.5 text-[var(--dz-muted)] hover:text-[var(--dz-text)]"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         </button>
-        <div className="flex-1 h-3 rounded-full bg-[var(--dz-border)] overflow-hidden">
+        <div className="flex-1 h-1.5 rounded-full bg-[var(--dz-border)] overflow-hidden">
           <div
             className="h-full bg-[var(--dz-primary)] rounded-full transition-all duration-300"
             style={{ width: `${Math.max(4, progressPct)}%` }}
           />
         </div>
         {heartsActive && (
-          <div className="flex items-center gap-1 font-extrabold text-sm text-rose-500">
-            <Heart className="w-5 h-5 fill-rose-500" />
+          <div className="flex items-center gap-1 text-xs font-semibold text-[var(--dz-danger)]">
+            <Heart className="w-4 h-4 fill-current" />
             <span>{progress.hearts}</span>
           </div>
         )}
       </div>
 
-      {/* Main Exercise Canvas */}
-      <div className="flex-1 overflow-y-auto px-4 py-3">
+      {/* Main Exercise Body */}
+      <div className="flex-1 overflow-y-auto px-4 py-4">
         <div className="max-w-xl mx-auto space-y-5 pb-48">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--dz-primary)]">
-              {title} · {sentence.context}
-            </span>
-          </div>
+          <p className="text-xs font-medium text-[var(--dz-muted)]">
+            {title} · {sentence.context}
+          </p>
 
-          <h2 className="text-xl font-extrabold leading-snug">{current.prompt}</h2>
+          <h2 className="text-lg font-semibold leading-snug">{current.prompt}</h2>
 
-          {/* === INTRO CARD (Sentence-First + Full Interactive Breakdown) === */}
+          {/* INTRO CARD */}
           {current.kind === 'intro' && (
             <div className="space-y-4 animate-dz-pop">
               <div className="dz-card p-5 space-y-3">
                 <RomanText marked={sentence.marked} plain={sentence.plain} mode={progress.scriptMode} size="2xl" />
-                <p className="text-base font-bold text-[var(--dz-primary)] pt-1">{sentence.english}</p>
-                <div className="pt-2">
-                  <AudioButtons audioId={sentence.audioId} label="Play sentence" />
-                </div>
+                <p className="text-[15px] font-medium text-[var(--dz-primary)] pt-1">{sentence.english}</p>
+                {fullAudioId ? (
+                  <div className="pt-2">
+                    <AudioButtons audioId={fullAudioId} label="Play recording" />
+                  </div>
+                ) : recordedWords.length > 0 ? (
+                  <div className="pt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-[var(--dz-muted)] mr-1">Word audio:</span>
+                    {recordedWords.map((rw) => (
+                      <button
+                        key={rw.audioId}
+                        type="button"
+                        onClick={() => playClip(rw.audioId)}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--dz-border)] bg-[var(--dz-surface-alt)] text-xs font-medium text-[var(--dz-primary)] hover:border-[var(--dz-primary)]"
+                      >
+                        <Volume2 className="w-3 h-3" />
+                        <span>{rw.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
               <BreakdownPanel
                 sentence={sentence}
                 scriptMode={progress.scriptMode}
-                vocabLookup={vocabLookup}
+                audioManifest={audioManifest}
                 soundEffects={progress.soundEffects}
               />
             </div>
           )}
 
-          {/* === LISTEN & PICK === */}
+          {/* LISTEN & PICK (only generated when real human sentence audio exists) */}
           {current.kind === 'listen_pick' && (
-            <div className="space-y-5 animate-dz-pop">
-              <div className="dz-card p-6 flex flex-col items-center gap-3 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-[var(--dz-primary)] flex items-center justify-center">
-                  <Volume2 className="w-8 h-8" />
-                </div>
-                <p className="text-xs font-semibold text-[var(--dz-muted)]">Listen with ear first — sentence unlocks after you answer</p>
-                <AudioButtons audioId={sentence.audioId} size="lg" label="Play Audio" />
+            <div className="space-y-4 animate-dz-pop">
+              <div className="dz-card p-5 flex items-center justify-between gap-3">
+                <p className="text-xs text-[var(--dz-muted)]">Real speaker recording. Pick the meaning.</p>
+                <AudioButtons audioId={fullAudioId} size="md" label="Play" />
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {current.options?.map((opt) => {
                   const chosen = selectedOption === opt.id;
                   const stateCls =
                     answerState !== 'idle'
                       ? opt.isCorrect
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100'
+                        ? 'border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                         : chosen
-                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 animate-dz-shake'
-                        : 'opacity-50'
+                        ? 'border-[var(--dz-danger)] bg-[var(--dz-danger-soft)] animate-dz-shake'
+                        : 'opacity-45'
                       : chosen
-                      ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/50'
+                      ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                       : '';
                   return (
                     <button
@@ -411,7 +388,7 @@ export function LessonRunner({
                         setSelectedOption(opt.id);
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className={`dz-tile w-full p-4 text-left text-sm font-bold ${stateCls}`}
+                      className={`dz-tile w-full p-3.5 text-left text-sm font-medium ${stateCls}`}
                     >
                       {opt.label}
                     </button>
@@ -421,25 +398,27 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === URDU TO ENGLISH PICK === */}
+          {/* URDU TO ENGLISH */}
           {current.kind === 'ur_to_en_pick' && (
-            <div className="space-y-5 animate-dz-pop">
+            <div className="space-y-4 animate-dz-pop">
               <div className="dz-card p-5 space-y-3">
                 <RomanText marked={sentence.marked} plain={sentence.plain} mode={progress.scriptMode} size="xl" />
-                <AudioButtons audioId={sentence.audioId} size="sm" />
+                {fullAudioId ? (
+                  <AudioButtons audioId={fullAudioId} size="sm" />
+                ) : null}
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {current.options?.map((opt) => {
                   const chosen = selectedOption === opt.id;
                   const stateCls =
                     answerState !== 'idle'
                       ? opt.isCorrect
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-100'
+                        ? 'border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                         : chosen
-                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-100 animate-dz-shake'
-                        : 'opacity-50'
+                        ? 'border-[var(--dz-danger)] bg-[var(--dz-danger-soft)] animate-dz-shake'
+                        : 'opacity-45'
                       : chosen
-                      ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/50'
+                      ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                       : '';
                   return (
                     <button
@@ -450,7 +429,7 @@ export function LessonRunner({
                         setSelectedOption(opt.id);
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className={`dz-tile w-full p-4 text-left text-sm font-bold ${stateCls}`}
+                      className={`dz-tile w-full p-3.5 text-left text-sm font-medium ${stateCls}`}
                     >
                       {opt.label}
                     </button>
@@ -460,9 +439,9 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === GRAMMAR BLANK IN CONTEXT === */}
+          {/* GRAMMAR BLANK */}
           {current.kind === 'grammar_blank' && (
-            <div className="space-y-5 animate-dz-pop">
+            <div className="space-y-4 animate-dz-pop">
               <div className="dz-card p-5 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   {sentence.breakdown.map((tok, i) => {
@@ -471,41 +450,37 @@ export function LessonRunner({
                       return (
                         <span
                           key={i}
-                          className={`inline-flex items-center px-3 py-1.5 rounded-xl border-2 border-dashed min-w-[74px] justify-center font-extrabold text-base ${
+                          className={`inline-flex items-center px-3 py-1 rounded-md border border-dashed min-w-[68px] justify-center font-serif-urdu font-semibold text-base ${
                             opt
                               ? answerState === 'correct'
-                                ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-200 border-solid'
+                                ? 'border-[var(--dz-success)] bg-[var(--dz-success-soft)] border-solid'
                                 : answerState === 'wrong'
-                                ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-200 border-solid'
-                                : 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/50 text-[var(--dz-primary)] border-solid'
+                                ? 'border-[var(--dz-danger)] bg-[var(--dz-danger-soft)] border-solid'
+                                : 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)] border-solid'
                               : 'border-[var(--dz-muted)] text-[var(--dz-muted)]'
                           }`}
                         >
-                          {opt ? (progress.scriptMode === 'marked' ? opt.marked || opt.label : opt.plain || opt.label) : '_____'}
+                          {opt ? (progress.scriptMode === 'marked' ? opt.marked || opt.label : opt.plain || opt.label) : '____'}
                         </span>
                       );
                     }
-                    return (
-                      <RomanText key={i} marked={tok.marked} plain={tok.plain} mode={progress.scriptMode} size="md" />
-                    );
+                    return <RomanText key={i} marked={tok.marked} plain={tok.plain} mode={progress.scriptMode} size="md" />;
                   })}
                 </div>
-                <p className="text-sm font-bold text-[var(--dz-muted)] pt-1">“{sentence.english}”</p>
-                {answerState !== 'idle' && <AudioButtons audioId={sentence.audioId} size="sm" />}
+                <p className="text-sm text-[var(--dz-muted)]">{sentence.english}</p>
               </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
                 {current.options?.map((opt) => {
                   const chosen = selectedOption === opt.id;
                   const stateCls =
                     answerState !== 'idle'
                       ? opt.isCorrect
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50'
+                        ? 'border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                         : chosen
-                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 animate-dz-shake'
-                        : 'opacity-50'
+                        ? 'border-[var(--dz-danger)] bg-[var(--dz-danger-soft)] animate-dz-shake'
+                        : 'opacity-45'
                       : chosen
-                      ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/50'
+                      ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                       : '';
                   return (
                     <button
@@ -516,12 +491,12 @@ export function LessonRunner({
                         setSelectedOption(opt.id);
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className={`dz-tile p-3.5 text-center ${stateCls}`}
+                      className={`dz-tile p-3 text-center ${stateCls}`}
                     >
                       {opt.marked && opt.plain ? (
                         <RomanText marked={opt.marked} plain={opt.plain} mode={progress.scriptMode} size="md" />
                       ) : (
-                        <span className="font-extrabold text-sm">{opt.label}</span>
+                        <span className="font-semibold text-sm">{opt.label}</span>
                       )}
                     </button>
                   );
@@ -530,30 +505,25 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === ROLE SPOTTER (Why does this grammar work here?) === */}
+          {/* ROLE SPOTTER */}
           {current.kind === 'role_spotter' && (
-            <div className="space-y-5 animate-dz-pop">
-              <div className="dz-card p-5 space-y-2.5">
-                <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Grammar in Context</span>
-                </div>
+            <div className="space-y-4 animate-dz-pop">
+              <div className="dz-card p-5 space-y-2">
                 <RomanText marked={sentence.marked} plain={sentence.plain} mode={progress.scriptMode} size="xl" />
-                <p className="text-sm font-semibold text-[var(--dz-muted)]">“{sentence.english}”</p>
-                <AudioButtons audioId={sentence.audioId} size="sm" />
+                <p className="text-sm text-[var(--dz-muted)]">{sentence.english}</p>
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {current.options?.map((opt) => {
                   const chosen = selectedOption === opt.id;
                   const stateCls =
                     answerState !== 'idle'
                       ? opt.isCorrect
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50'
+                        ? 'border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                         : chosen
-                        ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 animate-dz-shake'
-                        : 'opacity-50'
+                        ? 'border-[var(--dz-danger)] bg-[var(--dz-danger-soft)] animate-dz-shake'
+                        : 'opacity-45'
                       : chosen
-                      ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/50'
+                      ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                       : '';
                   return (
                     <button
@@ -564,7 +534,7 @@ export function LessonRunner({
                         setSelectedOption(opt.id);
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className={`dz-tile w-full p-4 text-left text-sm font-bold ${stateCls}`}
+                      className={`dz-tile w-full p-3.5 text-left text-sm font-medium ${stateCls}`}
                     >
                       {opt.label}
                     </button>
@@ -574,19 +544,17 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === WORD-BANK SENTENCE BUILDER === */}
+          {/* WORD-BANK SENTENCE BUILDER */}
           {current.kind === 'en_to_ur_build' && current.wordBank && (
-            <div className="space-y-5 animate-dz-pop">
-              <div className="dz-card p-5 space-y-2">
-                <p className="text-lg font-extrabold leading-snug">“{sentence.english}”</p>
-                <p className="text-xs text-[var(--dz-muted)] font-semibold">Literal flow: {sentence.literal}</p>
+            <div className="space-y-4 animate-dz-pop">
+              <div className="dz-card p-5 space-y-1.5">
+                <p className="font-serif-urdu text-lg font-semibold leading-snug">{sentence.english}</p>
+                <p className="text-xs text-[var(--dz-muted)]">Literal order: {sentence.literal}</p>
               </div>
-
-              {/* Answer tray */}
-              <div className="min-h-[84px] rounded-2xl border-2 border-dashed border-[var(--dz-border)] bg-[var(--dz-surface-alt)]/50 p-3 flex flex-wrap gap-2 items-start content-start">
+              <div className="min-h-[76px] rounded-xl border border-dashed border-[var(--dz-border)] bg-[var(--dz-surface-alt)]/50 p-3 flex flex-wrap gap-2 items-start content-start">
                 {pickedTileIds.length === 0 && (
-                  <span className="text-xs font-semibold text-[var(--dz-muted)] m-auto">
-                    Tap chunks below in Urdu word order
+                  <span className="text-xs text-[var(--dz-muted)] m-auto">
+                    Tap chunks below in Urdu order
                   </span>
                 )}
                 {pickedTileIds.map((tid) => {
@@ -600,15 +568,13 @@ export function LessonRunner({
                         setPickedTileIds((prev) => prev.filter((x) => x !== tid));
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className="dz-tile px-3 py-2 border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/60"
+                      className="dz-tile px-3 py-1.5 border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]"
                     >
                       <RomanText marked={tile.marked} plain={tile.plain} mode={progress.scriptMode} size="sm" />
                     </button>
                   );
                 })}
               </div>
-
-              {/* Tile pool */}
               <div className="flex flex-wrap gap-2 justify-center">
                 {current.wordBank.map((tile) => {
                   const used = pickedTileIds.includes(tile.id);
@@ -621,7 +587,7 @@ export function LessonRunner({
                         setPickedTileIds((prev) => [...prev, tile.id]);
                         playSfx('tap', progress.soundEffects);
                       }}
-                      className={`dz-tile px-3.5 py-2.5 ${used ? 'opacity-25 pointer-events-none' : ''}`}
+                      className={`dz-tile px-3 py-2 ${used ? 'opacity-25 pointer-events-none' : ''}`}
                     >
                       <RomanText marked={tile.marked} plain={tile.plain} mode={progress.scriptMode} size="sm" />
                     </button>
@@ -631,10 +597,10 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === MATCH PAIRS === */}
+          {/* MATCH PAIRS */}
           {current.kind === 'match_pairs' && current.pairs && (
-            <div className={`grid grid-cols-2 gap-3 animate-dz-pop ${matchWrongFlash ? 'animate-dz-shake' : ''}`}>
-              <div className="space-y-2.5">
+            <div className={`grid grid-cols-2 gap-2.5 animate-dz-pop ${matchWrongFlash ? 'animate-dz-shake' : ''}`}>
+              <div className="space-y-2">
                 {current.pairs.map((p) => {
                   const matched = matchedIds.includes(p.id);
                   const selected = matchSelectedLeft === p.id;
@@ -644,21 +610,21 @@ export function LessonRunner({
                       type="button"
                       disabled={matched}
                       onClick={() => handleMatchTap('left', p.id, p.audioId)}
-                      className={`dz-tile w-full p-3 text-left flex items-center justify-between gap-2 min-h-[60px] ${
+                      className={`dz-tile w-full p-3 text-left flex items-center justify-between gap-2 min-h-[54px] ${
                         matched
-                          ? 'opacity-35 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30'
+                          ? 'opacity-35 border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                           : selected
-                          ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/60'
+                          ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                           : ''
                       }`}
                     >
                       <RomanText marked={p.marked} plain={p.plain} mode={progress.scriptMode} size="sm" />
-                      {p.audioId && <Volume2 className="w-3.5 h-3.5 opacity-50 shrink-0" />}
+                      {p.audioId && <Volume2 className="w-3.5 h-3.5 opacity-60 shrink-0" />}
                     </button>
                   );
                 })}
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {shuffledMatchRight.map((p) => {
                   const matched = matchedIds.includes(p.id);
                   const selected = matchSelectedRight === p.id;
@@ -668,11 +634,11 @@ export function LessonRunner({
                       type="button"
                       disabled={matched}
                       onClick={() => handleMatchTap('right', p.id)}
-                      className={`dz-tile w-full p-3 text-left text-xs font-extrabold min-h-[60px] flex items-center ${
+                      className={`dz-tile w-full p-3 text-left text-xs font-medium min-h-[54px] flex items-center ${
                         matched
-                          ? 'opacity-35 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/30'
+                          ? 'opacity-35 border-[var(--dz-success)] bg-[var(--dz-success-soft)]'
                           : selected
-                          ? 'border-[var(--dz-primary)] bg-teal-50 dark:bg-teal-950/60'
+                          ? 'border-[var(--dz-primary)] bg-[var(--dz-primary-soft)]'
                           : ''
                       }`}
                     >
@@ -684,13 +650,12 @@ export function LessonRunner({
             </div>
           )}
 
-          {/* === TYPING CHECK (Forgiving Roman Urdu) === */}
+          {/* TYPING */}
           {current.kind === 'type_roman' && (
             <div className="space-y-4 animate-dz-pop">
-              <div className="dz-card p-5 space-y-2">
-                <p className="text-lg font-extrabold">“{sentence.english}”</p>
-                <p className="text-xs text-[var(--dz-muted)]">No diacritics needed — casual spellings like “aap/ap” or “nahin/nahi” are accepted!</p>
-                <AudioButtons audioId={sentence.audioId} size="sm" />
+              <div className="dz-card p-5 space-y-1.5">
+                <p className="font-serif-urdu text-lg font-semibold">{sentence.english}</p>
+                <p className="text-xs text-[var(--dz-muted)]">Plain spelling is fine (e.g. "aap" or "nahin").</p>
               </div>
               <textarea
                 rows={2}
@@ -703,8 +668,8 @@ export function LessonRunner({
                     handleCheck();
                   }
                 }}
-                placeholder="Type in Roman Urdu…"
-                className="w-full rounded-2xl border-2 border-[var(--dz-border)] bg-[var(--dz-surface)] p-4 text-base font-bold focus:outline-none focus:border-[var(--dz-primary)] resize-none"
+                placeholder="Type in Roman Urdu..."
+                className="w-full rounded-xl border border-[var(--dz-border)] bg-[var(--dz-surface)] p-4 text-base font-medium focus:outline-none focus:border-[var(--dz-primary)] resize-none"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
@@ -714,13 +679,13 @@ export function LessonRunner({
         </div>
       </div>
 
-      {/* Bottom Action / Feedback Drawer */}
+      {/* Bottom Action Drawer */}
       <div
-        className={`fixed bottom-0 inset-x-0 z-40 border-t-2 pb-safe transition-colors ${
+        className={`fixed bottom-0 inset-x-0 z-40 border-t pb-safe transition-colors ${
           answerState === 'correct'
-            ? 'bg-emerald-100 border-emerald-300 dark:bg-emerald-950 dark:border-emerald-800'
+            ? 'bg-[var(--dz-success-soft)] border-[var(--dz-success)]/40'
             : answerState === 'wrong'
-            ? 'bg-rose-100 border-rose-300 dark:bg-rose-950 dark:border-rose-800'
+            ? 'bg-[var(--dz-danger-soft)] border-[var(--dz-danger)]/40'
             : 'bg-[var(--dz-surface)] border-[var(--dz-border)]'
         }`}
       >
@@ -728,24 +693,18 @@ export function LessonRunner({
           {answerState !== 'idle' && (
             <div className="space-y-2.5 animate-dz-pop">
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-2">
                   {answerState === 'correct' ? (
-                    <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--dz-success)] shrink-0 mt-0.5" />
                   ) : (
-                    <XCircle className="w-6 h-6 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                    <XCircle className="w-5 h-5 text-[var(--dz-danger)] shrink-0 mt-0.5" />
                   )}
                   <div>
-                    <p
-                      className={`text-base font-extrabold ${
-                        answerState === 'correct'
-                          ? 'text-emerald-900 dark:text-emerald-100'
-                          : 'text-rose-900 dark:text-rose-100'
-                      }`}
-                    >
-                      {answerState === 'correct' ? 'Shābāsh! Spot on!' : 'Not quite — check the breakdown'}
+                    <p className={`text-sm font-semibold ${answerState === 'correct' ? 'text-[var(--dz-success)]' : 'text-[var(--dz-danger)]'}`}>
+                      {answerState === 'correct' ? 'Correct' : 'Incorrect'}
                     </p>
                     {feedbackDetail && (
-                      <p className="text-xs font-semibold opacity-90 leading-relaxed mt-0.5">{feedbackDetail}</p>
+                      <p className="text-xs text-[var(--dz-text)]/90 leading-relaxed mt-0.5">{feedbackDetail}</p>
                     )}
                   </div>
                 </div>
@@ -753,7 +712,7 @@ export function LessonRunner({
                   <button
                     type="button"
                     onClick={() => setShowBreakdown((v) => !v)}
-                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/60 dark:bg-black/25 text-[11px] font-extrabold"
+                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--dz-border)] bg-[var(--dz-surface)] text-[11px] font-medium"
                   >
                     <span>Breakdown</span>
                     {showBreakdown ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -763,14 +722,10 @@ export function LessonRunner({
 
               {showBreakdown && current.kind !== 'match_pairs' && (
                 <div className="max-h-52 overflow-y-auto pr-0.5">
-                  <div className="mb-2 flex items-center justify-between gap-2 bg-white/70 dark:bg-black/20 rounded-xl p-2.5">
-                    <RomanText marked={sentence.marked} plain={sentence.plain} mode={progress.scriptMode} size="sm" />
-                    <AudioButtons audioId={sentence.audioId} size="sm" />
-                  </div>
                   <BreakdownPanel
                     sentence={sentence}
                     scriptMode={progress.scriptMode}
-                    vocabLookup={vocabLookup}
+                    audioManifest={audioManifest}
                     soundEffects={progress.soundEffects}
                     compact
                   />
@@ -781,20 +736,20 @@ export function LessonRunner({
 
           {answerState === 'idle' ? (
             current.kind === 'intro' ? (
-              <button type="button" onClick={handleContinue} className="dz-btn dz-btn-primary w-full py-3.5 text-base">
-                Got it — Practice it!
+              <button type="button" onClick={handleContinue} className="dz-btn dz-btn-primary w-full py-3 text-sm">
+                Practice this sentence
               </button>
             ) : current.kind === 'match_pairs' ? (
-              <p className="text-center text-xs font-bold text-[var(--dz-muted)] py-1.5">
-                Tap an Urdu chunk, then its matching meaning ({matchedIds.length}/{current.pairs?.length ?? 4})
+              <p className="text-center text-xs text-[var(--dz-muted)] py-1.5">
+                Match pairs ({matchedIds.length}/{current.pairs?.length ?? 4})
               </p>
             ) : (
               <div className="flex gap-2">
                 {current.kind === 'type_roman' && (
                   <button
                     type="button"
-                    onClick={() => finalizeAnswer(true, `Skipped typing — review: ${sentence.marked} (${sentence.plain})`)}
-                    className="dz-btn dz-btn-surface px-4 py-3.5 text-xs"
+                    onClick={() => finalizeAnswer(true, `Skipped. Reference: ${sentence.marked} (${sentence.plain})`)}
+                    className="dz-btn dz-btn-surface px-4 py-3 text-xs"
                   >
                     Skip
                   </button>
@@ -803,7 +758,7 @@ export function LessonRunner({
                   type="button"
                   onClick={handleCheck}
                   disabled={!canCheck}
-                  className={`dz-btn flex-1 py-3.5 text-base ${
+                  className={`dz-btn flex-1 py-3 text-sm ${
                     canCheck ? 'dz-btn-primary' : 'bg-[var(--dz-border)] text-[var(--dz-muted)] cursor-not-allowed'
                   }`}
                 >
@@ -815,9 +770,7 @@ export function LessonRunner({
             <button
               type="button"
               onClick={handleContinue}
-              className={`dz-btn w-full py-3.5 text-base ${
-                answerState === 'correct' ? 'dz-btn-success' : 'dz-btn-danger'
-              }`}
+              className={`dz-btn w-full py-3 text-sm ${answerState === 'correct' ? 'dz-btn-success' : 'dz-btn-danger'}`}
             >
               Continue
             </button>
@@ -825,17 +778,16 @@ export function LessonRunner({
         </div>
       </div>
 
-      {/* Confirm Exit Dialog */}
       {confirmExit && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-5">
-          <div className="max-w-xs w-full dz-card p-5 space-y-3 text-center animate-dz-pop">
-            <h3 className="text-lg font-extrabold">Leave this lesson?</h3>
-            <p className="text-xs text-[var(--dz-muted)]">Your progress inside this session won't be saved yet.</p>
+        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-5">
+          <div className="max-w-xs w-full dz-card p-5 space-y-3">
+            <h3 className="font-serif-urdu text-lg font-bold">Leave session?</h3>
+            <p className="text-xs text-[var(--dz-muted)]">Progress from this session will not be marked complete.</p>
             <div className="flex gap-2 pt-1">
-              <button type="button" onClick={() => setConfirmExit(false)} className="dz-btn dz-btn-primary flex-1 py-2.5 text-sm">
-                Keep going
+              <button type="button" onClick={() => setConfirmExit(false)} className="dz-btn dz-btn-primary flex-1 py-2.5 text-xs">
+                Stay
               </button>
-              <button type="button" onClick={onExit} className="dz-btn dz-btn-surface flex-1 py-2.5 text-sm text-rose-600">
+              <button type="button" onClick={onExit} className="dz-btn dz-btn-surface flex-1 py-2.5 text-xs text-[var(--dz-danger)]">
                 Leave
               </button>
             </div>

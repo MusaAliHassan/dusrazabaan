@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import rawCurriculum from './data/curriculum.json';
-import type { CurriculumData, Exercise, ScriptMode, UserProgress, VocabIndexItem } from './types';
+import type { AudioManifest, CurriculumData, Exercise, ScriptMode, UserProgress } from './types';
 import {
   applyHeartRegen,
   awardXp,
@@ -11,6 +11,7 @@ import {
   restoreOneHeart,
   saveProgress,
 } from './lib/storage';
+import { loadAudioManifest } from './lib/audio';
 import { buildLessonExercises, buildPracticeExercises, buildUnitTestOut } from './lib/exercises';
 import { TopStatsBar } from './components/TopStatsBar';
 import { BottomNav, type TabId } from './components/BottomNav';
@@ -37,19 +38,16 @@ export function App() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [tab, setTab] = useState<TabId>('path');
   const [session, setSession] = useState<ActiveSession | null>(null);
+  const [audioManifest, setAudioManifest] = useState<AudioManifest | null>(null);
 
-  const vocabLookup = useMemo(() => {
-    const map = new Map<string, VocabIndexItem>();
-    for (const v of curriculum.vocab) map.set(v.key, v);
-    return map;
+  useEffect(() => {
+    loadAudioManifest().then(setAudioManifest);
   }, []);
 
-  // Persist changes
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
 
-  // Sync dark mode class on <html>
   useEffect(() => {
     const root = document.documentElement;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -62,7 +60,6 @@ export function App() {
     return () => mq.removeEventListener?.('change', apply);
   }, [progress.darkMode]);
 
-  // Periodic heart regeneration check
   useEffect(() => {
     const timer = setInterval(() => {
       setProgress((prev) => applyHeartRegen(prev));
@@ -89,15 +86,15 @@ export function App() {
     const lesson = unit?.lessons.find((l) => l.id === lessonId);
     if (!lesson) return;
     if (progress.hearts <= 0) {
-      startPractice('Restore a Heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true);
+      startPractice('Restore a heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true);
       return;
     }
-    const exercises = buildLessonExercises(lessonId, curriculum);
+    const exercises = buildLessonExercises(lessonId, curriculum, audioManifest);
     setSession({ id: Date.now(), title: lesson.title, mode: 'lesson', lessonId, unitId: unit?.id, exercises });
   };
 
   const startPractice = (label: string, sentenceIds: string[], restoreHeart: boolean) => {
-    const exercises = buildPracticeExercises(sentenceIds, curriculum, restoreHeart ? 5 : 6);
+    const exercises = buildPracticeExercises(sentenceIds, curriculum, audioManifest, restoreHeart ? 5 : 6);
     setSession({
       id: Date.now(),
       title: label,
@@ -109,9 +106,9 @@ export function App() {
   const startTestOut = (unitId: string) => {
     const unit = curriculum.units.find((u) => u.id === unitId);
     if (!unit) return;
-    const exercises = buildUnitTestOut(unitId, curriculum);
+    const exercises = buildUnitTestOut(unitId, curriculum, audioManifest);
     setProgress((p) => ({ ...p, onboarded: true }));
-    setSession({ id: Date.now(), title: `${unit.title} Check`, mode: 'test_out', unitId, exercises });
+    setSession({ id: Date.now(), title: `${unit.title} check`, mode: 'test_out', unitId, exercises });
   };
 
   const skipUnit = (unitId: string) => {
@@ -148,7 +145,6 @@ export function App() {
         next = { ...next, completedLessons };
         next = awardXp(next, 20);
       } else if (session.mode === 'test_out' && session.unitId && stats.passed) {
-        // Unlock target unit (and skip Unit 1 if checking Unit 1, or previous units if jumping ahead)
         const target = curriculum.units.find((u) => u.id === session.unitId);
         const toSkip =
           target?.order === 1
@@ -184,7 +180,7 @@ export function App() {
             progress={progress}
             onCycleScriptMode={cycleScriptMode}
             onPracticeForHeart={() =>
-              startPractice('Restore a Heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true)
+              startPractice('Restore a heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true)
             }
           />
           <InstallBanner
@@ -197,7 +193,7 @@ export function App() {
               <PathView
                 curriculum={curriculum}
                 progress={progress}
-                vocabLookup={vocabLookup}
+                audioManifest={audioManifest}
                 onStartLesson={startLesson}
                 onSkipUnit={skipUnit}
                 onTestOutUnit={startTestOut}
@@ -215,7 +211,7 @@ export function App() {
               <PhrasebookView
                 curriculum={curriculum}
                 scriptMode={progress.scriptMode}
-                vocabLookup={vocabLookup}
+                audioManifest={audioManifest}
                 soundEffects={progress.soundEffects}
               />
             )}
@@ -223,6 +219,7 @@ export function App() {
               <ProfileView
                 curriculum={curriculum}
                 progress={progress}
+                audioManifest={audioManifest}
                 onUpdate={(patch) => setProgress((p) => ({ ...p, ...patch }))}
                 onImport={(restored) => setProgress({ ...restored, onboarded: true })}
                 onReset={() => setProgress(createInitialProgress())}
@@ -242,12 +239,12 @@ export function App() {
           mode={session.mode}
           curriculum={curriculum}
           progress={progress}
-          vocabLookup={vocabLookup}
+          audioManifest={audioManifest}
           onAnswer={handleAnswer}
           onFinish={handleFinishSession}
           onExit={() => setSession(null)}
           onGoRestoreHeart={() =>
-            startPractice('Restore a Heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true)
+            startPractice('Restore a heart', dueSentenceIds.length ? dueSentenceIds : Object.keys(curriculum.sentences), true)
           }
         />
       )}

@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u8-1',
       title: 'How speakers structure a majlis',
       patternLabel: 'Dar-aṣl · Chunāñche · Bahr-e-ḥāl · Mukhtaṣar',
-      summary: 'A zakir or scholar stitches arguments together with Persian/Arabic connectors: "dar-aṣl" (in reality), "chunāñche" (therefore/so), "goyā" (as if), "mukhtaṣar" (in short). Catch those signposts and the entire lecture becomes easier to follow!',
+      summary: 'Speakers link points using Persian and Arabic connectors: "dar-aṣl" (in fact), "chunāñche" (therefore), "goyā" (as if), "mukhtaṣar" (in short). Hearing those markers makes long talks easier to follow.',
       exampleSentenceId: 'u8_l1_s1',
     },
     {
       id: 'gp-u8-2',
-      title: 'Unlocking Izāfat chains in sermons',
+      title: 'Izāfat chains in sermons',
       patternLabel: 'rāh-e-ḥaq · dars-e-Karbalā · Ahl-e-Bayt',
-      summary: 'Remember "-e-" reads like "of": "rāh-e-ḥaq" = path of truth, "dars-e-Karbalā" = lesson of Karbala, "nām-e-Khudā" = name of God. Majālis Urdu is rich with these!',
+      summary: 'Read "-e-" as "of": "rāh-e-ḥaq" (path of truth), "dars-e-Karbalā" (lesson of Karbala), "nām-e-Khudā" (name of God).',
       exampleSentenceId: 'u8_l3_s3',
     },
   ],
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'In-origin, of-this matter depth to-understand necessary is.',
           context: 'Majālis • Lecture',
           tts: 'دراصل، اس بات کی گہرائی سمجھنا ضروری ہے۔',
-          grammarNote: '"Dar-aṣl" literally means "in the root/origin" = "actually / in fact". Speakers open key arguments with it constantly!',
+          grammarNote: '"Dar-aṣl" literally means "in the root", used to mean "actually" or "in fact".',
           grammarTags: ['majalis', 'connector', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Dar-aṣl', plain: 'Dar-asl', literal: 'in reality / actually', role: 'discourse marker', category: 'majalis', tts: 'دراصل' },
@@ -72,7 +72,7 @@ export const unit = {
           literal: 'Meaning reality this is that outer and inner one be.',
           context: 'Majālis • Lecture',
           tts: 'یعنی حقیقت یہ ہے کہ ظاہر اور باطن ایک ہوں۔',
-          grammarNote: '"Ya\'nī" = "meaning / that is". Classic contrast pair: "ẓāhir" (outward appearance) vs "bāṭin" (inward spiritual state)!',
+          grammarNote: '"Ya\'nī" means "that is". Contrasting pair: "ẓāhir" (outward) and "bāṭin" (inward).',
           grammarTags: ['majalis', 'connector'],
           breakdown: [
             { marked: 'Ya\'nī', plain: 'Yani', literal: 'that is / meaning', role: 'discourse marker', category: 'majalis', tts: 'یعنی' },
@@ -89,7 +89,7 @@ export const unit = {
           literal: 'In-every-state, to-us own intention clean to-keep is.',
           context: 'Majālis • Ethics',
           tts: 'بہر حال، ہمیں اپنی نیت صاف رکھنی ہے۔',
-          grammarNote: '"Bahr-e-ḥāl" = "anyway / in any case" (signals a speaker wrapping a tangent and returning to the main point!). "Niyyat" (intention) is feminine → "apnī niyyat sāf rakhnī hai".',
+          grammarNote: '"Bahr-e-ḥāl" means "in any case", often returning to the main point after a side note. "Niyyat" is feminine.',
           grammarTags: ['majalis', 'izafat', 'gender', 'apna'],
           breakdown: [
             { marked: 'Bahr-e-ḥāl', plain: 'Bahre-haal', literal: 'in any case', role: 'izāfat marker', category: 'izafat', tts: 'بہر حال' },
@@ -105,7 +105,7 @@ export const unit = {
           literal: 'Brief this that life test is.',
           context: 'Majālis • Summary',
           tts: 'مختصر یہ کہ زندگی امتحان ہے۔',
-          grammarNote: 'When you hear "Mukhtaṣar ye ki…" or "al-ġharaẓ…" ("in short"), the speaker is summarizing the whole theme in one crisp line!',
+          grammarNote: '"Mukhtaṣar ye ki" and "al-ġharaẓ" both mean "in short", used when summarizing a point.',
           grammarTags: ['majalis', 'connector'],
           breakdown: [
             { marked: 'Mukhtaṣar', plain: 'Mukhtasar', literal: 'in short / brief', role: 'discourse marker', category: 'majalis', tts: 'مختصر' },
@@ -121,7 +121,7 @@ export const unit = {
           literal: 'As-if this event to-us straight path shows.',
           context: 'Majālis • Narration',
           tts: 'گویا یہ واقعہ ہمیں سیدھا راستہ دکھاتا ہے۔',
-          grammarNote: '"Goyā" = "as if / in other words". "Wāqi\'a" = historical event/incident (heard constantly for "wāqi\'a-e-Karbalā"!).',
+          grammarNote: '"Goyā" means "as if" or "in other words". "Wāqi\'a" means event or incident (e.g., "wāqi\'a-e-Karbalā").',
           grammarTags: ['majalis', 'connector', 'habitual'],
           breakdown: [
             { marked: 'Goyā', plain: 'Goya', literal: 'as if / so to speak', role: 'discourse marker', category: 'majalis', tts: 'گویا' },
@@ -146,12 +146,12 @@ export const unit = {
           literal: 'Today imambargah in majlis established will-be.',
           context: 'Majālis • Gathering',
           tts: 'آج امام بارگاہ میں مجلس برپا ہوگی۔',
-          grammarNote: '"Barpā honā" = "to be convened/held" (elevated pairing specifically for majālis and gatherings!). "Majlis" is feminine → "hogī".',
+          grammarNote: '"Barpā honā" means to be held or convened, used formally for majālis. "Majlis" is feminine, so "hogī".',
           grammarTags: ['majalis', 'postposition', 'future'],
           breakdown: [
             { marked: 'Imāmbārgāh', plain: 'Imambargah', literal: 'mourning/majlis hall', role: 'noun (f.)', category: 'majalis', tts: 'امام بارگاہ' },
             { marked: 'majlis', plain: 'majlis', literal: 'assembly / lecture', role: 'noun (f.)', category: 'majalis', tts: 'مجلس' },
-            { marked: 'barpā hogī', plain: 'barpa hogi', literal: 'will be held (f.)', role: 'elevated future', category: 'majalis', tts: 'برپا ہوگی' },
+            { marked: 'barpā hogī', plain: 'barpa hogi', literal: 'will be held (f.)', role: 'formal future', category: 'majalis', tts: 'برپا ہوگی' },
           ],
         },
         {
@@ -162,7 +162,7 @@ export const unit = {
           literal: 'Zakir respected pulpit on honor placed-has.',
           context: 'Majālis • Gathering',
           tts: 'ذاکر صاحب منبر پر تشریف رکھ چکے ہیں۔',
-          grammarNote: 'Verb stem + "chukā / chukī / chuke haiñ" = "has ALREADY finished [verb]ing"! Notice "ṣāḥib" adds respect after titles.',
+          grammarNote: 'Verb stem plus "chukā / chukī / chuke haiñ" means "has already done". "Ṣāḥib" adds respect after titles.',
           grammarTags: ['majalis', 'polite', 'past'],
           breakdown: [
             { marked: 'Żākir ṣāḥib', plain: 'Zakir sahib', literal: 'respected speaker', role: 'title phrase', category: 'majalis', tts: 'ذاکر صاحب' },
@@ -178,7 +178,7 @@ export const unit = {
           literal: 'With-manners and silence with majlis listen (polite).',
           context: 'Majālis • Etiquette',
           tts: 'باادب اور خاموشی سے مجلس سنیے۔',
-          grammarNote: '"Bā-" = "with" ("bā-adab" = courteous/reverent, "bā-wafā" = faithful)! Opposite: "be-" ("be-adab" = disrespectful).',
+          grammarNote: '"Bā-" means "with" ("bā-adab" = courteous, "bā-wafā" = loyal). Opposite prefix: "be-" ("be-adab" = rude).',
           grammarTags: ['majalis', 'polite', 'imperative'],
           breakdown: [
             { marked: 'Bā-adab', plain: 'Ba-adab', literal: 'with respect / adab', role: 'adjective', category: 'majalis', tts: 'باادب' },
@@ -194,7 +194,7 @@ export const unit = {
           literal: 'End in fatiha and prayer read went (passive).',
           context: 'Majālis • Closing',
           tts: 'آخر میں فاتحہ اور دعا پڑھی گئی۔',
-          grammarNote: 'The Urdu passive! Past participle + "gayā / gayī / gaye" = "was [verb]-ed" ("paṛhī gayī" = "was recited", matching feminine "du\'ā"!).',
+          grammarNote: 'Passive form: past participle plus "gayā / gayī / gaye". "Paṛhī gayī" means "was recited", matching feminine "du\'ā".',
           grammarTags: ['majalis', 'passive', 'gender'],
           breakdown: [
             { marked: 'Ākhir meñ', plain: 'Aakhir mein', literal: 'at the end', role: 'postp. phrase', category: 'postposition', tts: 'آخر میں' },
@@ -211,7 +211,7 @@ export const unit = {
           literal: 'All among niyaz and blessing distributed done went.',
           context: 'Majālis • Tradition',
           tts: 'سب میں نیاز اور تبرک تقسیم کیا گیا۔',
-          grammarNote: '"Taqsīm karnā" = to distribute; "taqsīm kiyā gayā" = "was distributed"! "Tabarruk" literally means something carrying "barakat" (blessing).',
+          grammarNote: '"Taqsīm kiyā gayā" means "was distributed". "Tabarruk" refers to food or items carrying blessing.',
           grammarTags: ['majalis', 'passive', 'postposition'],
           breakdown: [
             { marked: 'Niyāz', plain: 'Niyaz', literal: 'blessed offering meal', role: 'noun (f.)', category: 'majalis', tts: 'نیاز' },
@@ -227,7 +227,7 @@ export const unit = {
           literal: 'Listeners [ne] big passion with address heard.',
           context: 'Majālis • Formal',
           tts: 'سامعین نے بڑے ذوق سے خطاب سنا۔',
-          grammarNote: '"Sāmi\'īn" = listeners/audience (Arabic plural of "sāmi\'"). "Zauq" = heartfelt taste/devotion; "khiṭāb" = address/sermon.',
+          grammarNote: '"Sāmi\'īn" (listeners) is the Arabic plural of "sāmi\'". "Zauq" means devotion or keen interest; "khiṭāb" means address.',
           grammarTags: ['majalis', 'ne-past', 'postposition'],
           breakdown: [
             { marked: 'Sāmi\'īn ne', plain: 'Sameen ne', literal: 'the audience [ne]', role: 'ergative noun', category: 'majalis', tts: 'سامعین نے' },
@@ -252,7 +252,7 @@ export const unit = {
           literal: 'Truth and falsehood in difference always clear is.',
           context: 'Majālis • Theme',
           tts: 'حق اور باطل میں فرق ہمیشہ صاف ہوتا ہے۔',
-          grammarNote: '"Ḥaq" (truth/right/justice) ↔ "bāṭil" (falsehood) is the central axis of Karbala sermons! "Farq" = difference.',
+          grammarNote: '"Ḥaq" (truth/right) and "bāṭil" (falsehood) are central contrasting terms in Karbala lectures.',
           grammarTags: ['majalis', 'postposition', 'habitual'],
           breakdown: [
             { marked: 'Ḥaq', plain: 'Haq', literal: 'truth / right', role: 'noun (m.)', category: 'majalis', tts: 'حق' },
@@ -268,7 +268,7 @@ export const unit = {
           literal: 'Taqwa and patience of-faith sign are.',
           context: 'Majālis • Ethics',
           tts: 'تقویٰ اور صبر ایمان کی نشانی ہیں۔',
-          grammarNote: '"Taqwā" = piety/God-consciousness; "nishānī" = sign/emblem (f.). Pair "īmān" (faith) with "yaqīn" (deep certainty)!',
+          grammarNote: '"Taqwā" means God-consciousness; "nishānī" means sign (f.). "Īmān" (faith) often appears with "yaqīn" (certainty).',
           grammarTags: ['majalis', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Taqwā', plain: 'Taqwa', literal: 'piety / God-awareness', role: 'noun (m.)', category: 'majalis', tts: 'تقویٰ' },
@@ -284,7 +284,7 @@ export const unit = {
           literal: 'Lesson-of-Karbala to-us path-of-truth on walking teaches.',
           context: 'Majālis • Izāfat',
           tts: 'درسِ کربلا ہمیں راہِ حق پر چلنا سکھاتا ہے۔',
-          grammarNote: 'Two izāfats in one powerful line! "dars-e-Karbalā" (lesson OF Karbala) and "rāh-e-ḥaq" (path OF truth). Causative "sikhānā" = to teach (vs "sīkhnā" = to learn)!',
+          grammarNote: 'Two izāfats in one sentence: "dars-e-Karbalā" (lesson of Karbala) and "rāh-e-ḥaq" (path of truth). "Sikhānā" means to teach.',
           grammarTags: ['izafat', 'majalis', 'causative'],
           breakdown: [
             { marked: 'Dars-e-Karbalā', plain: 'Dars-e-Karbala', literal: 'lesson of Karbala', role: 'izāfat phrase', category: 'izafat', tts: 'درسِ کربلا' },
@@ -306,7 +306,7 @@ export const unit = {
           literal: 'Heart in conviction and Allah on reliance keep.',
           context: 'Majālis • Faith',
           tts: 'دل میں یقین اور اللہ پر توکل رکھو۔',
-          grammarNote: 'Notice Urdu says "reliance ON Allah" ("Allāh par tawakkul")! "Yaqīn" = unwavering conviction.',
+          grammarNote: 'Urdu says reliance "on" Allah ("Allāh par tawakkul"). "Yaqīn" means firm certainty.',
           grammarTags: ['majalis', 'postposition', 'imperative'],
           breakdown: [
             { marked: 'Yaqīn', plain: 'Yaqeen', literal: 'conviction / certainty', role: 'noun (m.)', category: 'majalis', tts: 'یقین' },
@@ -322,12 +322,12 @@ export const unit = {
           literal: 'Allah to-us guidance and forgiveness granting may-command.',
           context: 'Majālis • Du\'ā',
           tts: 'اللہ ہمیں ہدایت اور مغفرت عطا فرمائے۔',
-          grammarNote: '"Farmānā" is the highest honorific twin of "karnā / denā" — used for God, Prophets, Imams, and revered scholars! "\'Aṭā farmānā" = graciously bestow.',
+          grammarNote: '"Farmānā" is a reverent verb used for God, Prophets, Imams, and scholars. "\'Aṭā farmānā" means to bestow.',
           grammarTags: ['majalis', 'polite'],
           breakdown: [
             { marked: 'Hidāyat', plain: 'Hidayat', literal: 'guidance', role: 'noun (f.)', category: 'majalis', tts: 'ہدایت' },
             { marked: 'maġhfirat', plain: 'maghfirat', literal: 'forgiveness', role: 'noun (f.)', category: 'majalis', tts: 'مغفرت' },
-            { marked: '\'aṭā farmāye', plain: 'ata farmaye', literal: 'may graciously grant', role: 'honorific du\'ā verb', category: 'majalis', tts: 'عطا فرمائے' },
+            { marked: '\'aṭā farmāye', plain: 'ata farmaye', literal: 'may grant', role: 'honorific du\'ā verb', category: 'majalis', tts: 'عطا فرمائے' },
           ],
         },
         {
@@ -338,7 +338,7 @@ export const unit = {
           literal: 'Gratitude through blessings grow.',
           context: 'Majālis • Reflection',
           tts: 'شکر گزاری سے نعمتیں بڑھتی ہیں۔',
-          grammarNote: '"Shukr" = thanks; "shukr-guzār" = grateful person; "ni\'mat" (singular) → "ni\'mateñ" (plural blessings, f.!).',
+          grammarNote: '"Shukr" (thanks), "shukr-guzār" (grateful), "ni\'mat" (blessing), plural "ni\'mateñ" (f.).',
           grammarTags: ['majalis', 'postposition', 'habitual'],
           breakdown: [
             { marked: 'Shukr-guzārī', plain: 'Shukr-guzari', literal: 'gratitude', role: 'noun (f.)', category: 'majalis', tts: 'شکر گزاری' },
@@ -362,7 +362,7 @@ export const unit = {
           literal: 'Of-worship purpose of-human changing is.',
           context: 'Majālis • Sermon',
           tts: 'عبادت کا مقصد انسان کا بدلنا ہے۔',
-          grammarNote: '"Ibādat" = worship (f.); "maqṣad" = purpose/aim (m.); "insān" = human being (a frequent word in both lectures and ghazals!).',
+          grammarNote: '"Ibādat" (worship, f.), "maqṣad" (purpose, m.), "insān" (human being).',
           grammarTags: ['majalis', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Ibādat kā', plain: 'Ibadat ka', literal: 'of worship', role: 'poss. phrase', category: 'majalis', tts: 'عبادت کا' },
@@ -379,7 +379,7 @@ export const unit = {
           literal: 'Sacrifice and selflessness by path-of-truth lit remains.',
           context: 'Majālis • Karbala',
           tts: 'قربانی اور ایثار سے راہِ حق روشن رہتی ہے۔',
-          grammarNote: '"Īṣār" (putting others before yourself / selfless sacrifice) and "qurbānī" (sacrifice) appear constantly in Muharram lectures!',
+          grammarNote: '"Īṣār" (selflessness) and "qurbānī" (sacrifice) appear frequently in Muharram talks.',
           grammarTags: ['majalis', 'izafat', 'postposition'],
           breakdown: [
             { marked: 'Qurbānī', plain: 'Qurbani', literal: 'sacrifice', role: 'noun (f.)', category: 'majalis', tts: 'قربانی' },
@@ -396,7 +396,7 @@ export const unit = {
           literal: 'Martyrdom death not, rather of-always life is.',
           context: 'Majālis • Theme',
           tts: 'شہادت موت نہیں، بلکہ ہمیشہ کی زندگی ہے۔',
-          grammarNote: '"Nahīñ, balki …" = "not X, rather Y!" — one of the most dramatic rhetorical structures in Urdu speeches.',
+          grammarNote: '"Nahīñ, balki ..." means "not X, rather Y". Common rhetorical structure in Urdu speeches.',
           grammarTags: ['majalis', 'negation', 'connector'],
           breakdown: [
             { marked: 'Shahādat', plain: 'Shahadat', literal: 'martyrdom / witness', role: 'noun (f.)', category: 'majalis', tts: 'شہادت' },
@@ -413,7 +413,7 @@ export const unit = {
           literal: 'Hereafter in to-us of-intercession hope is.',
           context: 'Majālis • Belief',
           tts: 'آخرت میں ہمیں شفاعت کی امید ہے۔',
-          grammarNote: '"Shafā\'at" (intercession), "ākhirat" (hereafter), and "ummīd" (hope) are ALL feminine — easy to remember as a cluster!',
+          grammarNote: '"Shafā\'at" (intercession), "ākhirat" (hereafter), and "ummīd" (hope) are all feminine.',
           grammarTags: ['majalis', 'ko-experiencer', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Ākhirat meñ', plain: 'Aakhirat mein', literal: 'in the hereafter', role: 'postp. phrase', category: 'majalis', tts: 'آخرت میں' },
@@ -445,7 +445,7 @@ export const unit = {
           literal: 'Remembrance-of-People-of-House heart [ko] alive keeps.',
           context: 'Majālis • Double Izāfat',
           tts: 'ذکرِ اہلِ بیت دل کو زندہ رکھتا ہے۔',
-          grammarNote: 'Double izāfat unlocked! "Zikr" (remembrance) + "-e-" + "Ahl" (people) + "-e-" + "Bayt" (House). Once you break it at each "-e-", even grand titles become crystal clear!',
+          grammarNote: 'Double izāfat: "zikr" (remembrance) of "ahl" (people) of "bayt" (house). Break each chain at "-e-".',
           grammarTags: ['izafat', 'majalis', 'postposition'],
           breakdown: [
             { marked: 'Zikr-e-Ahl-e-Bayt', plain: 'Zikr-e-Ahl-e-Bayt', literal: 'remembrance of the Ahl-e-Bayt', role: 'double izāfat', category: 'izafat', tts: 'ذکرِ اہلِ بیت' },
@@ -469,7 +469,7 @@ export const unit = {
           literal: 'Name-of-God with beginning we-do.',
           context: 'Majālis • Opening',
           tts: 'نامِ خدا سے آغاز کرتے ہیں۔',
-          grammarNote: '"Āġhāz" (beginning/commencement) ↔ "anjām" (ending/outcome) — formal twins of "shurū\'" and "khatam"!',
+          grammarNote: '"Āġhāz" (beginning) and "anjām" (ending) are the formal counterparts of "shurū\'" and "khatam".',
           grammarTags: ['izafat', 'majalis', 'habitual'],
           breakdown: [
             { marked: 'Nām-e-Khudā se', plain: 'Naam-e-Khuda se', literal: 'with the name of God', role: 'izāfat + postp.', category: 'izafat', tts: 'نامِ خدا سے' },
@@ -485,7 +485,7 @@ export const unit = {
           literal: 'Your sign sufficient is, statement clear is.',
           context: 'Majālis • Formal',
           tts: 'آپ کا اشارہ کافی ہے، بیان واضح ہے۔',
-          grammarNote: '"Bayān" (narration/statement/sermon), "kāfī" (sufficient/enough), and "wāẓiḥ" (clear/plain) are high-frequency lecture words!',
+          grammarNote: '"Bayān" (explanation/narration), "kāfī" (enough), and "wāẓiḥ" (clear) are standard lecture vocabulary.',
           grammarTags: ['majalis', 'ka-ki-ke'],
           breakdown: [
             { marked: 'Ishārā', plain: 'Ishara', literal: 'hint / sign / gesture', role: 'noun (m.)', category: 'noun', tts: 'اشارہ' },
@@ -502,7 +502,7 @@ export const unit = {
           literal: 'These accounts books in preserved are.',
           context: 'Majālis • History',
           tts: 'یہ احوال کتابوں میں محفوظ ہیں۔',
-          grammarNote: '"Aḥwāl" is the Arabic plural of "ḥāl" (condition/state/account) — the very same word from "aḥvāl pursī" in Unit 1!',
+          grammarNote: '"Aḥwāl" is the Arabic plural of "ḥāl" (state/account), the same root as "aḥvāl pursī" in Unit 1.',
           grammarTags: ['majalis', 'oblique', 'postposition'],
           breakdown: [
             { marked: 'Aḥwāl', plain: 'Ahwal', literal: 'accounts / conditions', role: 'noun (pl.)', category: 'majalis', tts: 'احوال' },
@@ -534,7 +534,7 @@ export const unit = {
           literal: 'Elevated/loud salawat send (polite), attendees!',
           context: 'Majālis • Response',
           tts: 'بلند صلوات بھیجیے، حاضرین!',
-          grammarNote: '"Buland" = high / loud / lofty (also used in poetry for "buland irāda" = lofty resolve!). "Ḥāẓirīn" = those present in the gathering.',
+          grammarNote: '"Buland" means loud, high, or lofty. "Ḥāẓirīn" refers to those present in the gathering.',
           grammarTags: ['majalis', 'polite', 'imperative'],
           breakdown: [
             { marked: 'Buland', plain: 'Buland', literal: 'loud / lofty / high', role: 'adjective', category: 'majalis', tts: 'بلند' },
@@ -551,7 +551,7 @@ export const unit = {
           literal: 'Your reverence us upon obligatory is.',
           context: 'Formal • Adab',
           tts: 'آپ کا احترام ہم پر واجب ہے۔',
-          grammarNote: '"Iḥtirām" (deep reverence/respect) elevates everyday "izzat"! Pair "ham par" (upon us) + "wājib hai" (is binding/incumbent).',
+          grammarNote: '"Iḥtirām" is a formal word for reverence or respect. "Wājib hai" means it is incumbent.',
           grammarTags: ['majalis', 'polite', 'postposition'],
           breakdown: [
             { marked: 'Iḥtirām', plain: 'Ehtiram', literal: 'reverence / respect', role: 'noun (m.)', category: 'majalis', tts: 'احترام' },

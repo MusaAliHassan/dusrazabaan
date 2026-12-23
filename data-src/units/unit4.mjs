@@ -12,14 +12,14 @@ export const unit = {
       id: 'gp-u4-1',
       title: 'Doing it vs Causing it (khānā → khilānā)',
       patternLabel: 'khānā / khilānā · pīnā / pilānā',
-      summary: 'A superpower for parents! Adding "-lā-" / "-ā-" turns a verb into "feed/help do": "khānā" (eat) → "khilānā" (feed), "pīnā" (drink) → "pilānā" (give a drink), "sonā" (sleep) → "sulānā" (put to sleep)!',
+      summary: 'Adding "-lā-" or "-ā-" turns a verb into helping or causing someone else to do it: "khānā" (eat) becomes "khilānā" (feed), "pīnā" (drink) becomes "pilānā" (give a drink), "sonā" (sleep) becomes "sulānā" (put to sleep).',
       exampleSentenceId: 'u4_l2_s4',
     },
     {
       id: 'gp-u4-2',
       title: 'Feelings that "strike" you (bhūk / pyās lagnā)',
       patternLabel: 'Mujhe bhūk lagī hai',
-      summary: 'Instead of "I am hungry", Urdu says "To me hunger has struck" ("mujhe bhūk lagī hai"). Same for thirst ("pyās"), cold ("sardī"), and heat ("garmī") — all feminine!',
+      summary: 'Instead of "I am hungry", Urdu says "to me hunger has struck" ("mujhe bhūk lagī hai"). Thirst ("pyās"), cold ("sardī"), and heat ("garmī") work the same way and are all feminine.',
       exampleSentenceId: 'u4_l1_s1',
     },
   ],
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'Question to-you hunger struck (f.) has?',
           context: 'To Kids • Mealtime',
           tts: 'کیا تمہیں بھوک لگی ہے؟',
-          grammarNote: '"Bhūk" (hunger) is feminine, so it takes "lagī hai". You\'ll hear this exact structure in *maṣā\'ib* too with thirst ("pyās")!',
+          grammarNote: '"Bhūk" (hunger) is feminine, so it takes "lagī hai". The same pattern appears in maṣā\'ib with "pyās" (thirst).',
           grammarTags: ['ko-experiencer', 'gender', 'question'],
           breakdown: [
             { marked: 'Kyā', plain: 'Kya', literal: '(yes/no marker)', role: 'question starter', category: 'question' },
@@ -64,7 +64,7 @@ export const unit = {
           literal: 'Yes, to-me much thirst struck has.',
           context: 'Home • Everyday',
           tts: 'ہاں، مجھے بہت پیاس لگی ہے۔',
-          grammarNote: '"Pyās" (thirst, f.) works identically to "bhūk". In *maṣā\'ib* poetry, you will also meet its elevated Persian twin "tishnagī" (thirst).',
+          grammarNote: '"Pyās" (thirst, f.) behaves just like "bhūk". In maṣā\'ib you also hear the Persian word "tishnagī".',
           grammarTags: ['ko-experiencer', 'gender'],
           breakdown: [
             { marked: 'Hāñ', plain: 'Haan', literal: 'yes (casual)', role: 'particle', category: 'expression', tts: 'ہاں' },
@@ -82,7 +82,7 @@ export const unit = {
           literal: 'Food ready is, dining-cloth on come.',
           context: 'Home • Mealtime',
           tts: 'کھانا تیار ہے، دسترخوان پر آؤ۔',
-          grammarNote: '"Dastarkhwān" is the dining spread / meal table — a culturally rich word evoking hospitality and family gathering.',
+          grammarNote: '"Dastarkhwān" refers to the dining cloth or table spread.',
           grammarTags: ['postposition', 'imperative'],
           breakdown: [
             { marked: 'Khānā', plain: 'Khana', literal: 'food / meal', role: 'noun (m.)', category: 'noun' },
@@ -134,7 +134,7 @@ export const unit = {
           literal: 'Stomach filled-up or more needed?',
           context: 'To Kids • Hosting',
           tts: 'پیٹ بھر گیا یا اور چاہیے؟',
-          grammarNote: '"Aur" means BOTH "and" and "more"! Here "aur chāhiye?" = "do you want more?". "Peṭ bhar jānā" literally = "belly getting full".',
+          grammarNote: '"Aur" means both "and" and "more". Here "aur chāhiye?" asks whether they want more.',
           grammarTags: ['question', 'past'],
           breakdown: [
             { marked: 'Peṭ', plain: 'Pet', literal: 'stomach / tummy', role: 'noun (m.)', category: 'noun', tts: 'پیٹ' },
@@ -160,7 +160,7 @@ export const unit = {
           literal: 'Today we [ne] lentils and rice cooked have.',
           context: 'Home • Kitchen',
           tts: 'آج ہم نے دال اور چاول پکائے ہیں۔',
-          grammarNote: 'Because "dāl aur chāwal" together form a plural object after "ne", the verb becomes plural "pakāye haiñ"!',
+          grammarNote: 'Because "dāl aur chāwal" form a plural object after "ne", the verb becomes plural "pakāye haiñ".',
           grammarTags: ['ne-past', 'past'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'adverb', category: 'adj' },
@@ -178,7 +178,7 @@ export const unit = {
           literal: 'Warm flatbread with curry eat.',
           context: 'Home • Mealtime',
           tts: 'گرم روٹی کے ساتھ سالن کھاؤ۔',
-          grammarNote: '"Garam" (warm/hot) never changes endings for gender! "Sālan" covers any home gravy/curry dish.',
+          grammarNote: '"Garam" (warm/hot) does not change for gender. "Sālan" refers to any home gravy or curry.',
           grammarTags: ['postposition', 'imperative'],
           breakdown: [
             { marked: 'Garam', plain: 'Garam', literal: 'warm / hot', role: 'adjective (inv.)', category: 'adj', tts: 'گرم' },
@@ -196,7 +196,7 @@ export const unit = {
           literal: 'Little-one to milk cause-to-drink.',
           context: 'Home • Parenting',
           tts: 'چھوٹے کو دودھ پلا دو۔',
-          grammarNote: 'Causative magic! "Pīnā" = to drink; "pilānā" = to give someone a drink / feed milk! Notice "ko" marks the child receiving it.',
+          grammarNote: '"Pīnā" is to drink; "pilānā" is to give someone a drink. "ko" marks the person receiving it.',
           grammarTags: ['causative', 'postposition', 'compound-verb'],
           breakdown: [
             { marked: 'Chhoṭe', plain: 'Chhote', literal: 'the little one (obl.)', role: 'noun (m. obl.)', category: 'noun', tts: 'چھوٹے' },
@@ -213,7 +213,7 @@ export const unit = {
           literal: 'I girl to food feeding am.',
           context: 'Home • Parenting',
           tts: 'میں بچی کو کھانا کھلا رہا ہوں۔',
-          grammarNote: 'Compare "khānā" (to eat) vs "khilānā" (to feed someone)! "Bachā" = boy/child, "bachī" = girl.',
+          grammarNote: 'Compare "khānā" (eat) and "khilānā" (feed). "Bachā" is a boy or child; "bachī" is a girl.',
           grammarTags: ['causative', 'continuous', 'postposition'],
           breakdown: [
             { marked: 'Maiñ', plain: 'Main', literal: 'I', role: 'pronoun', category: 'pronoun' },
@@ -248,7 +248,7 @@ export const unit = {
           literal: 'Breakfast do, then play.',
           context: 'To Kids • Morning',
           tts: 'ناشتہ کر لو، پھر کھیلنا۔',
-          grammarNote: 'Pair any routine with "nāshtā" (breakfast): "dopahar kā khānā" (lunch), "rāt kā khānā" (dinner). Ending with infinitive "khelnā" softens the follow-up!',
+          grammarNote: '"Nāshtā" is breakfast; lunch is "dopahar kā khānā" and dinner is "rāt kā khānā".',
           grammarTags: ['compound-verb', 'connector'],
           breakdown: [
             { marked: 'Nāshtā', plain: 'Nashta', literal: 'breakfast', role: 'noun (m.)', category: 'noun', tts: 'ناشتہ' },
@@ -273,7 +273,7 @@ export const unit = {
           literal: 'This soup very hot is, puff-of-breath hitting drink.',
           context: 'To Kids • Safety',
           tts: 'یہ سوپ بہت گرم ہے، پھونک مار کر پیو۔',
-          grammarNote: '"Phūñk mārnā" = to blow softly with your mouth (on hot food). An ultra-vivid Urdu household expression!',
+          grammarNote: '"Phūñk mārnā" means blowing softly on hot food to cool it.',
           grammarTags: ['connector', 'imperative'],
           breakdown: [
             { marked: 'Garam', plain: 'Garam', literal: 'hot', role: 'adjective', category: 'adj' },
@@ -290,7 +290,7 @@ export const unit = {
           literal: 'Food very tasty made (m.) has!',
           context: 'Home • Compliment',
           tts: 'کھانا بہت مزیدار بنا ہے!',
-          grammarNote: 'For a feminine dish (like "biryānī" or "dāl" or "kheer"), flip "banā" → "banī": "Biryānī bahut mazedār banī hai!"',
+          grammarNote: 'For a feminine dish such as "biryānī" or "dāl", change "banā" to "banī".',
           grammarTags: ['gender', 'past'],
           breakdown: [
             { marked: 'Khānā', plain: 'Khana', literal: 'food', role: 'noun (m.)', category: 'noun' },
@@ -324,7 +324,7 @@ export const unit = {
           literal: 'To-me sweet (f.) tea liked is.',
           context: 'Home • Hospitality',
           tts: 'مجھے میٹھی چائے پسند ہے۔',
-          grammarNote: '"Pasand" literally means "pleasing / liked", so use "mujhe … pasand hai"! Because "chāy" is feminine, "mīṭhā" bends to "mīṭhī".',
+          grammarNote: '"Pasand" means pleasing, so Urdu uses "mujhe ... pasand hai". Because "chāy" is feminine, "mīṭhā" becomes "mīṭhī".',
           grammarTags: ['ko-experiencer', 'gender'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -341,7 +341,7 @@ export const unit = {
           literal: 'This cold water is, ease with drink (polite).',
           context: 'Polite • Guests',
           tts: 'یہ ٹھنڈا پانی ہے، آرام سے پیجیے۔',
-          grammarNote: '"Pījiye" is the graceful polite form of "pīnā" (same family as "kījiye", "lījiye", "dījiye"!).',
+          grammarNote: '"Pījiye" is the polite form of "pīnā", matching "kījiye", "lījiye", and "dījiye".',
           grammarTags: ['polite', 'imperative', 'postposition'],
           breakdown: [
             { marked: 'ṭhanḍā', plain: 'thanda', literal: 'cold (m.)', role: 'adjective (m.)', category: 'adj' },
@@ -383,7 +383,7 @@ export const unit = {
           literal: 'Slowly and having-chewed eat.',
           context: 'To Kids • Manners',
           tts: 'آہستہ اور چبا کر کھاؤ۔',
-          grammarNote: '"Chabā kar" ("having chewed") keeps using our magic "verb stem + kar" pattern — one tiny trick that unlocks endless household Urdu!',
+          grammarNote: '"Chabā kar" ("having chewed") uses the same verb stem plus "kar" pattern seen earlier.',
           grammarTags: ['connector', 'imperative'],
           breakdown: [
             { marked: 'Āhistā', plain: 'Aahista', literal: 'slowly', role: 'adverb', category: 'adj' },
@@ -400,7 +400,7 @@ export const unit = {
           literal: 'Right hand with eat, child.',
           context: 'To Kids • Manners',
           tts: 'دائیں ہاتھ سے کھاؤ، بیٹا۔',
-          grammarNote: '"Dāyāñ" (right) shifts to "dā\'eñ" before "hāth se"! Opposite: "bā\'eñ" (left).',
+          grammarNote: '"Dāyāñ" (right) shifts to "dā\'eñ" before "hāth se". Opposite: "bā\'eñ" (left).',
           grammarTags: ['postposition', 'oblique', 'imperative'],
           breakdown: [
             { marked: 'Dā\'eñ', plain: 'Dayein', literal: 'right (obl.)', role: 'adjective (obl.)', category: 'adj', tts: 'دائیں' },
@@ -417,7 +417,7 @@ export const unit = {
           literal: 'Food drop don\'t, dish inside keep.',
           context: 'To Kids • Manners',
           tts: 'کھانا گراؤ مت، رکابی کے اندر رکھو۔',
-          grammarNote: 'Pair "girnā" (to fall/spill) with its causative "girānā" (to drop/spill). "Rakābī" is the warm classic Urdu word for a dish/plate!',
+          grammarNote: 'Pair "girnā" (to fall or spill) with "girānā" (to drop or spill). "Rakābī" is the Urdu word for a dish or plate.',
           grammarTags: ['negation', 'causative', 'postposition'],
           breakdown: [
             { marked: 'Khānā', plain: 'Khana', literal: 'food', role: 'noun (m.)', category: 'noun' },
@@ -435,7 +435,7 @@ export const unit = {
           literal: 'Own bite finished do.',
           context: 'To Kids • Mealtime',
           tts: 'اپنا نوالہ ختم کر لو۔',
-          grammarNote: '"Niwālā" (morsel/bite) is one of those tender home words — you\'ll also hear parents say "merā pyārā niwālā" when encouraging little ones!',
+          grammarNote: '"Niwālā" means a single bite or morsel of food.',
           grammarTags: ['apna', 'compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Apnā', plain: 'Apna', literal: 'your own (m.)', role: 'reflexive poss.', category: 'pronoun' },
@@ -451,7 +451,7 @@ export const unit = {
           literal: 'Sustenance wasted don\'t do.',
           context: 'To Kids • Values',
           tts: 'رزق ضائع مت کرو۔',
-          grammarNote: '"Rizq" means God-given sustenance/provision — deeper and more meaningful than simply saying "food".',
+          grammarNote: '"Rizq" refers to sustenance or provision from God.',
           grammarTags: ['majalis', 'negation', 'imperative'],
           breakdown: [
             { marked: 'Rizq', plain: 'Rizq', literal: 'sustenance / provision', role: 'noun (m.)', category: 'majalis', tts: 'رزق' },
@@ -467,7 +467,7 @@ export const unit = {
           literal: 'Eating after Alhamdulillah say.',
           context: 'To Kids • Gratitude',
           tts: 'کھانے کے بعد الحمد للہ کہو۔',
-          grammarNote: '"Ke ba\'d" = "after"; opposite: "se pahle" = "before". Both turn "-nā" verbs into "-ne" ("khāne ke ba\'d", "khāne se pahle")!',
+          grammarNote: '"Ke ba\'d" (after) and "se pahle" (before) both change "-nā" verbs to "-ne".',
           grammarTags: ['oblique', 'postposition', 'imperative'],
           breakdown: [
             { marked: 'Khāne', plain: 'Khane', literal: 'eating (obl.)', role: 'infinitive (obl.)', category: 'verb', tts: 'کھانے' },
@@ -492,7 +492,7 @@ export const unit = {
           literal: 'To-me one cup tea give (polite).',
           context: 'Polite • Kitchen',
           tts: 'مجھے ایک پیالہ چائے دے دیجیے۔',
-          grammarNote: '"De dījiye" doubles "give" gracefully ("give away for me, please"). Compare with "le lījiye" ("please take").',
+          grammarNote: '"De dījiye" is a polite way to say "please hand me". Compare with "le lījiye" ("please take").',
           grammarTags: ['polite', 'compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -509,7 +509,7 @@ export const unit = {
           literal: 'Water of glass here near do.',
           context: 'Home • Table',
           tts: 'پانی کا گلاس ادھر بڑھا دو۔',
-          grammarNote: '"Pās" = near; in everyday homes you\'ll also hear "baṛhā do" ("pass/extend over")! "Idhar" = right over here (casual/warm sibling of "yahāñ").',
+          grammarNote: 'In homes you will also hear "baṛhā do" (pass over). "Idhar" is an informal word for "over here".',
           grammarTags: ['ka-ki-ke', 'compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Pānī kā', plain: 'Pani ka', literal: 'of water', role: 'possessive phrase', category: 'grammar' },
@@ -526,7 +526,7 @@ export const unit = {
           literal: 'Dishes gathering in my help do.',
           context: 'To Kids • Chores',
           tts: 'برتن سمیٹنے میں میری مدد کرو۔',
-          grammarNote: 'Use "X karne meñ merī madad karo" ("help me in doing X")! "-ne" appears before "meñ", and "madad" is feminine → "merī".',
+          grammarNote: '"X karne meñ merī madad karo" means "help me do X". "-ne" appears before "meñ", and "madad" is feminine.',
           grammarTags: ['oblique', 'postposition', 'gender'],
           breakdown: [
             { marked: 'Bartan', plain: 'Bartan', literal: 'dishes / utensils', role: 'noun (m. pl.)', category: 'noun', tts: 'برتن' },
@@ -543,7 +543,7 @@ export const unit = {
           literal: 'Leftover food having-covered put-away.',
           context: 'Home • Kitchen',
           tts: 'بچا ہوا کھانا ڈھک کر رکھ دو۔',
-          grammarNote: '"Bachā huā" (remaining/leftover) — add "huā / hu\'ī / hue" to any past participle to make a crisp adjective ("ṭūṭā huā" = broken, "dhulā huā" = washed)!',
+          grammarNote: 'Adding "huā / hu\'ī / hue" to a past participle turns it into an adjective ("bachā huā" = leftover, "ṭūṭā huā" = broken).',
           grammarTags: ['gender', 'connector', 'compound-verb'],
           breakdown: [
             { marked: 'Bachā huā', plain: 'Bacha hua', literal: 'leftover / remaining', role: 'participle adj.', category: 'adj', tts: 'بچا ہوا' },
@@ -560,7 +560,7 @@ export const unit = {
           literal: 'Today food in what cooked is?',
           context: 'Home • Everyday',
           tts: 'آج کھانے میں کیا پکا ہے؟',
-          grammarNote: 'Classic question when walking into the house! Notice "khānā" → "khāne" right before "meñ"!',
+          grammarNote: 'A common question upon coming home. "Khānā" shifts to "khāne" before "meñ".',
           grammarTags: ['oblique', 'postposition', 'question'],
           breakdown: [
             { marked: 'Āj', plain: 'Aaj', literal: 'today', role: 'adverb', category: 'adj' },
@@ -577,7 +577,7 @@ export const unit = {
           literal: 'Tea in sugar a-little more drop give (polite).',
           context: 'Polite • Kitchen',
           tts: 'چائے میں چینی تھوڑی اور ڈال دیجیے۔',
-          grammarNote: '"Chīnī" (sugar) is feminine → "thōṛī" (not "thōṛā"!). Notice how "ḍāl dījiye" uses "-ījiye" for gentle politeness.',
+          grammarNote: '"Chīnī" (sugar) is feminine, so use "thōṛī" rather than "thōṛā".',
           grammarTags: ['gender', 'polite', 'postposition'],
           breakdown: [
             { marked: 'Chāy meñ', plain: 'Chai mein', literal: 'in the tea', role: 'postp. phrase', category: 'postposition' },

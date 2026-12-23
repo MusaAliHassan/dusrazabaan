@@ -1,4 +1,4 @@
-"""Generate crisp smooth-vector PNG PWA icons for DusraZabaan (pure Python)."""
+"""Generate calm bookplate-style PNG icons for DusraZabaan (deep forest + warm ivory/ochre)."""
 import math
 import os
 import struct
@@ -15,7 +15,6 @@ def write_png(path: str, width: int, height: int, pixels: bytes) -> None:
     for y in range(height):
         raw.append(0)
         raw.extend(pixels[y * stride : (y + 1) * stride])
-
     ihdr = struct.pack("!IIBBBBB", width, height, 8, 6, 0, 0, 0)
     idat = zlib.compress(bytes(raw), level=6)
     with open(path, "wb") as f:
@@ -25,21 +24,16 @@ def write_png(path: str, width: int, height: int, pixels: bytes) -> None:
         f.write(chunk(b"IEND", b""))
 
 
-def blend(dst, src_r, src_g, src_b, alpha):
-    if alpha <= 0:
+def blend(dst, r, g, b, a):
+    if a <= 0:
         return dst
-    if alpha >= 1:
-        return (src_r, src_g, src_b, 255)
+    if a >= 1:
+        return (r, g, b, 255)
     dr, dg, db, _ = dst
-    return (
-        int(src_r * alpha + dr * (1 - alpha)),
-        int(src_g * alpha + dg * (1 - alpha)),
-        int(src_b * alpha + db * (1 - alpha)),
-        255,
-    )
+    return (int(r * a + dr * (1 - a)), int(g * a + dg * (1 - a)), int(b * a + db * (1 - a)), 255)
 
 
-def seg_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+def seg_dist(px, py, ax, ay, bx, by):
     vx, vy = bx - ax, by - ay
     wx, wy = px - ax, py - ay
     c1 = vx * wx + vy * wy
@@ -52,142 +46,88 @@ def seg_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -
     return math.hypot(px - (ax + t * vx), py - (ay + t * vy))
 
 
-def arch_sdf(nx: float, ny: float) -> float:
-    dx = abs(nx - 0.5)
-    if ny > 0.80:
-        return max(ny - 0.80, dx - 0.27)
-    if ny >= 0.54:
-        d_side = dx - 0.27
-        d_bot = ny - 0.80
-        return d_side if d_side > 0 else max(d_side, d_bot)
-    return math.hypot(dx + 0.22, ny - 0.54) - 0.49
-
-
-def rounded_rect_sdf(x: float, y: float, w: float, h: float, r: float) -> float:
+def rounded_rect_sdf(x, y, w, h, r):
     qx = abs(x - 0.5) - (w * 0.5 - r)
     qy = abs(y - 0.5) - (h * 0.5 - r)
     return math.hypot(max(qx, 0.0), max(qy, 0.0)) + min(max(qx, qy), 0.0) - r
 
 
-def dz_sdf(px: float, py: float) -> float:
-    """Smooth geometric SDF for 'DZ' monogram centered around (0.5, 0.585)."""
-    # Letter height 0.21 (y from 0.48 to 0.69), stroke radius 0.021
-    y_top, y_bot, y_mid = 0.485, 0.685, 0.585
-    half_h = 0.100
-    stroke = 0.022
-
-    # 'D' spine at x=0.335, curving out to x=0.455
-    d_spine = seg_dist(px, py, 0.335, y_top, 0.335, y_bot)
-    d_top_bar = seg_dist(px, py, 0.335, y_top, 0.375, y_top)
-    d_bot_bar = seg_dist(px, py, 0.335, y_bot, 0.375, y_bot)
-    # Right semicircular arc centered at (0.375, 0.585) radius 0.100 (for px >= 0.375)
-    if px >= 0.375:
-        d_arc = abs(math.hypot(px - 0.375, py - y_mid) - half_h)
+def dz_serif_sdf(px, py):
+    y_top, y_bot, y_mid = 0.34, 0.62, 0.48
+    half_h = 0.14
+    stroke = 0.025
+    # D
+    d_spine = seg_dist(px, py, 0.285, y_top, 0.285, y_bot)
+    d_dtop = seg_dist(px, py, 0.255, y_top, 0.345, y_top)
+    d_dbot = seg_dist(px, py, 0.255, y_bot, 0.345, y_bot)
+    if px >= 0.345:
+        d_arc = abs(math.hypot(px - 0.345, py - y_mid) - half_h)
     else:
-        d_arc = min(math.hypot(px - 0.375, py - y_top), math.hypot(px - 0.375, py - y_bot))
-    d_D = min(d_spine, d_top_bar, d_bot_bar, d_arc) - stroke
-
-    # 'Z' from x=0.525 to x=0.665
-    d_z_top = seg_dist(px, py, 0.530, y_top, 0.665, y_top)
-    d_z_diag = seg_dist(px, py, 0.665, y_top, 0.530, y_bot)
-    d_z_bot = seg_dist(px, py, 0.530, y_bot, 0.665, y_bot)
-    d_Z = min(d_z_top, d_z_diag, d_z_bot) - stroke
-
+        d_arc = min(math.hypot(px - 0.345, py - y_top), math.hypot(px - 0.345, py - y_bot))
+    d_D = min(d_spine, d_dtop, d_dbot, d_arc) - stroke
+    # Z
+    d_ztop = seg_dist(px, py, 0.545, y_top, 0.725, y_top)
+    d_zdiag = seg_dist(px, py, 0.725, y_top, 0.545, y_bot)
+    d_zbot = seg_dist(px, py, 0.545, y_bot, 0.725, y_bot)
+    d_Z = min(d_ztop, d_zdiag, d_zbot) - stroke
     return min(d_D, d_Z)
 
 
 def render_icon(size: int, maskable: bool = False) -> bytes:
     buf = bytearray(size * size * 4)
-    scale = 0.72 if maskable else 1.0
+    scale = 0.76 if maskable else 1.0
     aa = 1.6 / size
 
     for y in range(size):
         ny = (y + 0.5) / size
         for x in range(size):
             nx = (x + 0.5) / size
-            t = max(0.0, min(1.0, (nx * 0.50 + ny * 0.70)))
-            bg_r = int(16 * (1 - t) + 7 * t)
-            bg_g = int(122 * (1 - t) + 64 * t)
-            bg_b = int(112 * (1 - t) + 60 * t)
-
             if not maskable:
-                rs = rounded_rect_sdf(nx, ny, 1.0, 1.0, 0.22)
+                rs = rounded_rect_sdf(nx, ny, 1.0, 1.0, 0.19)
                 if rs > aa:
                     continue
-
-            col = (bg_r, bg_g, bg_b, 255)
-
-            dist_c = math.hypot(nx - 0.5, ny - 0.44)
-            col = blend(col, 251, 191, 36, max(0.0, 1.0 - dist_c * 2.0) * 0.16)
-
+            # Solid matte deep forest green (subtle top-to-bottom ink shift)
+            col = (int(31 + (1 - ny) * 6), int(74 + (1 - ny) * 8), int(58 + (1 - ny) * 6), 255)
             sx = (nx - 0.5) / scale + 0.5
             sy = (ny - 0.5) / scale + 0.5
-            d = arch_sdf(sx, sy)
-            if d < -0.020:
-                col = blend(col, 7, 46, 44, 0.56)
-            edge = abs(d) - 0.019
-            if edge < aa:
-                alpha = max(0.0, min(1.0, (aa - edge) / (2 * aa)))
-                gt = max(0.0, min(1.0, (sy - 0.16) / 0.65))
-                col = blend(
-                    col,
-                    int(254 * (1 - gt) + 217 * gt),
-                    int(240 * (1 - gt) + 145 * gt),
-                    int(165 * (1 - gt) + 18 * gt),
-                    alpha,
-                )
 
-            # Subtle inner hairline arch
-            edge_inner = abs(d + 0.052) - 0.0045
-            if edge_inner < aa and sy > 0.22 and sy < 0.77:
-                alpha = max(0.0, min(1.0, (aa - edge_inner) / (2 * aa))) * 0.35
-                col = blend(col, 253, 230, 138, alpha)
+            # Thin warm ochre hairline inset frame
+            fr = abs(rounded_rect_sdf(sx, sy, 0.80, 0.80, 0.12)) - 0.008
+            if fr < aa:
+                col = blend(col, 200, 146, 98, max(0.0, min(1.0, (aa - fr) / (2 * aa))) * 0.72)
 
-            # Crescent moon
-            c_outer = math.hypot(sx - 0.50, sy - 0.350) - 0.048
-            c_inner = math.hypot(sx - 0.519, sy - 0.339) - 0.039
-            if c_outer < aa and c_inner > -aa:
-                a_out = max(0.0, min(1.0, (aa - c_outer) / (2 * aa)))
-                a_in = max(0.0, min(1.0, (c_inner + aa) / (2 * aa)))
-                col = blend(col, 252, 211, 77, a_out * a_in)
+            # Underline rule beneath DZ
+            ru = seg_dist(sx, sy, 0.31, 0.705, 0.69, 0.705) - 0.011
+            if ru < aa:
+                col = blend(col, 200, 146, 98, max(0.0, min(1.0, (aa - ru) / (2 * aa))))
 
-            # Smooth drop shadow + crisp DZ monogram
-            d_shadow = dz_sdf(sx, sy - 0.009)
-            if d_shadow < aa:
-                a_sh = max(0.0, min(1.0, (aa - d_shadow) / (2 * aa))) * 0.32
-                col = blend(col, 3, 25, 24, a_sh)
-
-            d_txt = dz_sdf(sx, sy)
-            if d_txt < aa:
-                a_txt = max(0.0, min(1.0, (aa - d_txt) / (2 * aa)))
-                col = blend(col, 254, 246, 214, a_txt)
+            # DZ monogram in warm ivory
+            dt = dz_serif_sdf(sx, sy)
+            if dt < aa:
+                col = blend(col, 247, 243, 235, max(0.0, min(1.0, (aa - dt) / (2 * aa))))
 
             if not maskable:
-                rs = rounded_rect_sdf(nx, ny, 1.0, 1.0, 0.22)
+                rs = rounded_rect_sdf(nx, ny, 1.0, 1.0, 0.19)
                 if rs > -aa:
                     a = max(0.0, min(1.0, (aa - rs) / (2 * aa)))
                     col = (col[0], col[1], col[2], int(255 * a))
 
             idx = (y * size + x) * 4
             buf[idx : idx + 4] = bytes(col)
-
     return bytes(buf)
 
 
-def main() -> None:
-    out_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public", "icons")
-    os.makedirs(out_dir, exist_ok=True)
-    specs = [
+def main():
+    out = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public", "icons")
+    os.makedirs(out, exist_ok=True)
+    for name, sz, m in [
         ("icon-192.png", 192, False),
         ("icon-512.png", 512, False),
         ("icon-maskable-512.png", 512, True),
         ("apple-touch-icon.png", 180, True),
-    ]
-    for filename, size, maskable in specs:
-        pixels = render_icon(size, maskable=maskable)
-        target = os.path.join(out_dir, filename)
-        write_png(target, size, size, pixels)
-        print(f"Generated {target} ({size}x{size}, maskable={maskable})")
+    ]:
+        write_png(os.path.join(out, name), sz, sz, render_icon(sz, maskable=m))
+        print("Generated", name)
 
 
 if __name__ == "__main__":

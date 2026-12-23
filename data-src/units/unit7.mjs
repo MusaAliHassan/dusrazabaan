@@ -10,9 +10,9 @@ export const unit = {
   grammarPoints: [
     {
       id: 'gp-u7-1',
-      title: '"Saknā" — saying "can / able to"',
+      title: '"Saknā" (can / able to)',
       patternLabel: 'stem + saktā / saktī / sakte + hūñ/hai/haiñ',
-      summary: 'Attach "saknā" right after ANY bare verb stem: "Maiñ bol saktā hūñ" (I can speak, m.), "Tum khel sakte ho" (you can play), "Bache samajh sakte haiñ" (kids can understand)!',
+      summary: 'Put "saknā" after any bare verb stem: "Maiñ bol saktā hūñ" (I can speak, m.), "Tum khel sakte ho" (you can play), "Bache samajh sakte haiñ" (kids can understand).',
       exampleSentenceId: 'u7_l1_s4',
     },
     {
@@ -38,7 +38,7 @@ export const unit = {
           literal: 'Come, outside having-gone let-us-play.',
           context: 'To Kids • Play',
           tts: 'آؤ، باہر جا کر کھیلتے ہیں۔',
-          grammarNote: '"Āo … [verb]-te haiñ" means "Let\'s [verb]!" — super natural for family life ("chalte haiñ" = let\'s go, "paṛhte haiñ" = let\'s read).',
+          grammarNote: '"Āo ... [verb]-te haiñ" means "let us [verb]" ("chalte haiñ", "paṛhte haiñ").',
           grammarTags: ['connector', 'habitual'],
           breakdown: [
             { marked: 'Bāhar', plain: 'Bahar', literal: 'outside', role: 'adverb', category: 'adj' },
@@ -54,7 +54,7 @@ export const unit = {
           literal: 'To-me this picture having-made show.',
           context: 'To Kids • Creative',
           tts: 'مجھے یہ تصویر بنا کر دکھاؤ۔',
-          grammarNote: 'Pair "dekhnā" (to see) ↔ "dikhānā" (to show), and "bannā" (to be made) ↔ "banānā" (to make/draw)!',
+          grammarNote: 'Compare "dekhnā" (see) with "dikhānā" (show), and "bannā" (be made) with "banānā" (make/draw).',
           grammarTags: ['causative', 'connector', 'imperative'],
           breakdown: [
             { marked: 'Taṣwīr', plain: 'Tasveer', literal: 'picture / drawing', role: 'noun (f.)', category: 'noun', tts: 'تصویر' },
@@ -70,7 +70,7 @@ export const unit = {
           literal: 'Look, above sky in moon emerged-has.',
           context: 'To Kids • Wonder',
           tts: 'دیکھو، اوپر آسمان میں چاند نکل آیا ہے۔',
-          grammarNote: '"Chāñd nikalnā" (moon emerging) is the joyful phrase for sighting the moon — in family evenings AND for Eid & Muharram! Pair "ūpar" (up) ↔ "nīche" (down).',
+          grammarNote: '"Chāñd nikalnā" (moon emerging) is used both casually and for sighting the Eid or Muharram moon. Opposites: "ūpar" (up) and "nīche" (down).',
           grammarTags: ['postposition', 'past', 'poetic'],
           breakdown: [
             { marked: 'Dekho', plain: 'Dekho', literal: 'look', role: 'familiar imperative', category: 'verb', tts: 'دیکھو' },
@@ -88,7 +88,7 @@ export const unit = {
           literal: 'Now you self read can.',
           context: 'To Kids • Growth',
           tts: 'اب تم خود پڑھ سکتے ہو۔',
-          grammarNote: '"Khud" = oneself / by yourself! And "stem + sakte ho" = "can do" ("saktī ho" to a daughter).',
+          grammarNote: '"Khud" means oneself. Stem plus "sakte ho" means "can do" ("saktī ho" for a daughter).',
           grammarTags: ['sakna', 'gender'],
           breakdown: [
             { marked: 'Khud', plain: 'Khud', literal: 'yourself / on own', role: 'reflexive pronoun', category: 'pronoun', tts: 'خود' },
@@ -104,7 +104,7 @@ export const unit = {
           literal: 'Cycle driving time attention keep.',
           context: 'To Kids • Outdoors',
           tts: 'سائیکل چلاتے وقت دھیان رکھو۔',
-          grammarNote: 'Verb stem + "-te waqt" = "while [verb]-ing"! ("khāte waqt" = while eating, "chalte waqt" = while walking, "sote waqt" = while sleeping).',
+          grammarNote: 'Verb stem plus "-te waqt" means "while doing": "khāte waqt" (while eating), "chalte waqt" (while walking), "sote waqt" (while sleeping).',
           grammarTags: ['imperative', 'word-order'],
           breakdown: [
             { marked: 'Chalate waqt', plain: 'Chalate waqt', literal: 'while riding/driving', role: 'time participle', category: 'verb', tts: 'چلاتے وقت' },
@@ -119,7 +119,7 @@ export const unit = {
           literal: 'Today to-me garden in much fun came.',
           context: 'Home • Play',
           tts: 'آج مجھے باغ میں بہت مزہ آیا۔',
-          grammarNote: 'Urdu says "fun came to me" ("mujhe mazā āyā")! Remember "bāġh" (garden/park) — you\'ll hear it in poetry too.',
+          grammarNote: 'Urdu says "fun came to me" ("mujhe mazā āyā"). "Bāġh" means garden or park.',
           grammarTags: ['ko-experiencer', 'postposition', 'past'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'to me', role: 'oblique pronoun', category: 'pronoun' },
@@ -143,7 +143,7 @@ export const unit = {
           literal: 'My key not being-found, finding in help do.',
           context: 'Home • Everyday',
           tts: 'میری چابی نہیں مل رہی، ڈھونڈنے میں مدد کرو۔',
-          grammarNote: 'Instead of "I can\'t find X", Urdu says "X is not being found to me" ("chābī nahīñ mil rahī")! Notice "ḍhūñḍnā" = to search.',
+          grammarNote: 'Urdu frames "I cannot find X" as "X is not being found" ("chābī nahīñ mil rahī"). "Ḍhūñḍnā" means to search.',
           grammarTags: ['negation', 'continuous', 'oblique'],
           breakdown: [
             { marked: 'Chābī', plain: 'Chabi', literal: 'key', role: 'noun (f.)', category: 'noun', tts: 'چابی' },
@@ -176,7 +176,7 @@ export const unit = {
           literal: 'Own liking of thing pick-take.',
           context: 'To Kids • Everyday',
           tts: 'اپنی پسند کی چیز چن لو۔',
-          grammarNote: '"Pasand" is feminine → "apnī pasand". "Chīz" is also feminine → "kī chīz"! "Chunnā" = to pick/choose.',
+          grammarNote: '"Pasand" and "chīz" are both feminine, so "apnī" and "kī". "Chunnā" means to pick or choose.',
           grammarTags: ['apna', 'gender', 'compound-verb'],
           breakdown: [
             { marked: 'Apnī pasand kī', plain: 'Apni pasand ki', literal: 'of your choice (f.)', role: 'poss. phrase', category: 'pronoun', tts: 'اپنی پسند کی' },
@@ -192,7 +192,7 @@ export const unit = {
           literal: 'This pen down fell-went, lift-take.',
           context: 'Home • Everyday',
           tts: 'یہ قلم نیچے گر گیا، اٹھا لو۔',
-          grammarNote: 'Pair "uṭhnā" (to rise/get up) ↔ "uṭhānā" (to lift/pick up)! Notice "nīche" = down/under.',
+          grammarNote: 'Compare "uṭhnā" (get up) with "uṭhānā" (pick up). "Nīche" means down or underneath.',
           grammarTags: ['compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Qalam', plain: 'Qalam', literal: 'pen', role: 'noun (m.)', category: 'noun', tts: 'قلم' },
@@ -208,7 +208,7 @@ export const unit = {
           literal: 'Having-thought having-understood answer give.',
           context: 'Home • Advice',
           tts: 'سوچ سمجھ کر جواب دو۔',
-          grammarNote: 'Two paired verbs before "kar"! "Soch samajh kar" = "thoughtfully / with careful reflection". Pair "sawāl" (question) ↔ "jawāb" (answer).',
+          grammarNote: '"Soch samajh kar" combines two verbs ("thinking carefully"). Pair "sawāl" (question) with "jawāb" (answer).',
           grammarTags: ['connector', 'imperative'],
           breakdown: [
             { marked: 'Soch samajh kar', plain: 'Soch samajh kar', literal: 'thinking carefully', role: 'paired connector', category: 'verb', tts: 'سوچ سمجھ کر' },
@@ -224,7 +224,7 @@ export const unit = {
           literal: 'Now to-me to-go give, work necessary is.',
           context: 'Everyday • Natural',
           tts: 'اب مجھے جانے دو، کام ضروری ہے۔',
-          grammarNote: 'Easy permission/letting pattern: "[person + ko] + [verb-ne] + denā" = "let [person] [verb]". ("Mujhe jāne do" = let me go, "bache ko sone do" = let the child sleep!).',
+          grammarNote: 'Permission pattern: person with "ko", oblique infinitive ("-ne"), then "denā" ("mujhe jāne do", "bache ko sone do").',
           grammarTags: ['oblique', 'imperative'],
           breakdown: [
             { marked: 'Mujhe', plain: 'Mujhe', literal: 'me', role: 'oblique pronoun', category: 'pronoun' },
@@ -257,7 +257,7 @@ export const unit = {
           literal: 'Today outside sharp sunlight is.',
           context: 'Home • Weather',
           tts: 'آج باہر تیز دھوپ ہے۔',
-          grammarNote: '"Tez" means fast, sharp, spicy, OR bright/strong ("tez dhūp" = strong sun, "tez bārish" = heavy rain, "tez hawā" = strong wind)!',
+          grammarNote: '"Tez" covers fast, sharp, spicy, and intense ("tez dhūp", "tez bārish", "tez hawā").',
           grammarTags: ['adj'],
           breakdown: [
             { marked: 'Tez', plain: 'Tez', literal: 'strong / sharp / fast', role: 'adjective', category: 'adj', tts: 'تیز' },
@@ -272,7 +272,7 @@ export const unit = {
           literal: 'Black clouds spread-over, rain happening-about is.',
           context: 'Outdoors • Weather',
           tts: 'کالے بادل چھا گئے، بارش ہونے والی ہے۔',
-          grammarNote: '"-ne wālā / wālī hai" = "is about to [verb]"! ("gāṛī āne wālī hai" = the car is about to arrive; "bārish hone wālī hai" = it is about to rain!).',
+          grammarNote: '"-ne wālā / wālī hai" means "is about to" ("gāṛī āne wālī hai", "bārish hone wālī hai").',
           grammarTags: ['gender', 'oblique', 'poetic'],
           breakdown: [
             { marked: 'Kāle bādal', plain: 'Kale badal', literal: 'dark/black clouds', role: 'noun phrase (pl.)', category: 'poetic', tts: 'کالے بادل' },
@@ -288,7 +288,7 @@ export const unit = {
           literal: 'Cool breeze walking is, good weather is.',
           context: 'Home • Weather',
           tts: 'ٹھنڈی ہوا چل رہی ہے، اچھا موسم ہے۔',
-          grammarNote: 'Urdu says the wind "walks" ("hawā chal rahī hai")! Compare feminine "ṭhanḍī hawā" with masculine "achhā mausam" right next to it.',
+          grammarNote: 'Wind "walks" in Urdu ("hawā chal rahī hai"). Note feminine "ṭhanḍī hawā" beside masculine "achhā mausam".',
           grammarTags: ['gender', 'continuous'],
           breakdown: [
             { marked: 'Ṭhanḍī hawā', plain: 'Thandi hawa', literal: 'cool breeze (f.)', role: 'noun phrase (f.)', category: 'noun', tts: 'ٹھنڈی ہوا' },
@@ -304,7 +304,7 @@ export const unit = {
           literal: 'Umbrella with take-go, outside wet will-become.',
           context: 'To Kids • Weather',
           tts: 'چھتری ساتھ لے جاؤ، باہر بھیگ جاؤ گے۔',
-          grammarNote: '"Le jānā" = to take away (vs "le ānā" = to bring!). "Bhīg jānā" = to get soaked/drenched.',
+          grammarNote: '"Le jānā" is to take away; "le ānā" is to bring. "Bhīg jānā" means getting soaked.',
           grammarTags: ['compound-verb', 'future'],
           breakdown: [
             { marked: 'Chhatrī', plain: 'Chhatri', literal: 'umbrella', role: 'noun (f.)', category: 'noun', tts: 'چھتری' },
@@ -320,7 +320,7 @@ export const unit = {
           literal: 'Darkness becoming before home reach-go.',
           context: 'To Kids • Safety',
           tts: 'اندھیرا ہونے سے پہلے گھر پہنچ جاؤ۔',
-          grammarNote: '"Andherā" (darkness) ↔ "roshnī" (light)! Both words appear constantly at home AND in poetry.',
+          grammarNote: '"Andherā" (darkness) contrasts with "roshnī" (light), used in both daily speech and poetry.',
           grammarTags: ['postposition', 'oblique', 'poetic'],
           breakdown: [
             { marked: 'Andherā', plain: 'Andhera', literal: 'darkness', role: 'noun (m.)', category: 'poetic', tts: 'اندھیرا' },
@@ -359,7 +359,7 @@ export const unit = {
           literal: 'My head and throat in pain happening is.',
           context: 'Home • Health',
           tts: 'میرے سر اور گلے میں درد ہو رہا ہے۔',
-          grammarNote: '"Galā" (throat/neck) bends to "gale" before "meñ"! Replace with "peṭ meñ" (stomach), "kān meñ" (ear), or "pā\'oñ meñ" (foot).',
+          grammarNote: '"Galā" (throat) changes to "gale" before "meñ". Swap in "peṭ meñ" (stomach), "kān meñ" (ear), or "pā\'oñ meñ" (foot).',
           grammarTags: ['oblique', 'postposition', 'continuous'],
           breakdown: [
             { marked: 'Sir', plain: 'Sir', literal: 'head', role: 'noun (m.)', category: 'noun' },
@@ -376,7 +376,7 @@ export const unit = {
           literal: 'Child to light fever and cough is.',
           context: 'Home • Health',
           tts: 'بچے کو ہلکا بخار اور کھانسی ہے۔',
-          grammarNote: 'Use "ko … hai" for illnesses! "Halkā" = mild/light (opposite: "tez bukhār" = high fever).',
+          grammarNote: 'Use "ko ... hai" for illness. "Halkā" means mild or light (opposite: "tez bukhār", high fever).',
           grammarTags: ['ko-experiencer', 'oblique'],
           breakdown: [
             { marked: 'Bache ko', plain: 'Bache ko', literal: 'the child (has)', role: 'oblique + postp.', category: 'postposition', tts: 'بچے کو' },
@@ -392,7 +392,7 @@ export const unit = {
           literal: 'Time on medicine eat and rest do.',
           context: 'Home • Care',
           tts: 'وقت پر دوا کھا لو اور آرام کرو۔',
-          grammarNote: 'Fun Urdu idiom: you "EAT" medicine ("dawā khānā") for pills, and "DRINK" it ("dawā pīnā") for syrup!',
+          grammarNote: 'Urdu says "eat" medicine ("dawā khānā") for pills and "drink" it ("dawā pīnā") for liquid syrups.',
           grammarTags: ['postposition', 'compound-verb', 'imperative'],
           breakdown: [
             { marked: 'Waqt par', plain: 'Waqt par', literal: 'on time', role: 'postp. phrase', category: 'postposition', tts: 'وقت پر' },
@@ -409,7 +409,7 @@ export const unit = {
           literal: 'Allah to-you health and healing may-give.',
           context: 'Warm • Du\'ā',
           tts: 'اللہ آپ کو صحت اور شفا دے۔',
-          grammarNote: 'Subjunctive "de" ("may He give") makes heartfelt Urdu blessings! Pair "ṣiḥat" (health) with "shifā" (healing/recovery).',
+          grammarNote: 'Subjunctive "de" ("may He give") forms blessings. "Ṣiḥat" (health) is often paired with "shifā" (healing).',
           grammarTags: ['majalis', 'polite', 'postposition'],
           breakdown: [
             { marked: 'Ṣiḥat', plain: 'Sehat', literal: 'health', role: 'noun (f.)', category: 'majalis', tts: 'صحت' },
@@ -425,7 +425,7 @@ export const unit = {
           literal: 'Foot in injury where struck has?',
           context: 'To Kids • Comfort',
           tts: 'پاؤں میں چوٹ کہاں لگی ہے؟',
-          grammarNote: 'Keep noting how pain/bumps "strike" ("chōṭ lagī hai")! "Pā\'oñ" = foot (and "ṭāñg" = leg, "bāzū" = arm, "kamar" = back).',
+          grammarNote: 'Again, bumps "strike" ("chōṭ lagī hai"). Other body words: "ṭāñg" (leg), "bāzū" (arm), "kamar" (back).',
           grammarTags: ['postposition', 'question', 'gender'],
           breakdown: [
             { marked: 'Pā\'oñ meñ', plain: 'Paon mein', literal: 'in/on the foot', role: 'postp. phrase', category: 'noun', tts: 'پاؤں میں' },
@@ -441,7 +441,7 @@ export const unit = {
           literal: 'Now before than better felt being is.',
           context: 'Home • Recovery',
           tts: 'اب پہلے سے بہتر محسوس ہو رہا ہے۔',
-          grammarNote: '"X se behtar" = "better than X"! ("Se" forms comparisons in Urdu: "mujh se baṛā" = older than me, "pahle se behtar" = better than before.)',
+          grammarNote: '"X se behtar" means "better than X". "Se" makes comparisons ("mujh se baṛā" = older than me).',
           grammarTags: ['postposition', 'continuous'],
           breakdown: [
             { marked: 'Pahle se', plain: 'Pahle se', literal: 'than before', role: 'comparative phrase', category: 'postposition', tts: 'پہلے سے' },
@@ -466,7 +466,7 @@ export const unit = {
           literal: 'I effort do that less anger I-may-do.',
           context: 'Home • Reflection',
           tts: 'میں کوشش کرتا ہوں کہ کم غصہ کروں۔',
-          grammarNote: 'After "koshish karnā … ki", Urdu switches to the subjunctive ("karūñ" = "that I may do")! A hugely useful sentence pattern.',
+          grammarNote: 'After "koshish karnā ... ki", the next verb is subjunctive ("karūñ").',
           grammarTags: ['connector', 'habitual'],
           breakdown: [
             { marked: 'Koshish kartā hūñ', plain: 'Koshish karta hoon', literal: 'I try (m.)', role: 'verb phrase', category: 'verb', tts: 'کوشش کرتا ہوں' },
@@ -481,9 +481,9 @@ export const unit = {
           plain: 'Jo baat dil se nikle, wo asar karti hai.',
           english: 'Words that come from the heart leave an impact.',
           literal: 'Which word heart from emerges, that effect does.',
-          context: 'Wisdom • Majālis bridge',
+          context: 'Home • Proverb',
           tts: 'جو بات دل سے نکلے، وہ اثر کرتی ہے۔',
-          grammarNote: 'Classic "Jo … vo …" ("That which … it …")! You will hear this exact proverb structure in *majālis* sermons constantly.',
+          grammarNote: 'The "jo ... vo ..." frame ("that which ... it ...") shows up often in proverbs and sermons.',
           grammarTags: ['connector', 'postposition', 'poetic'],
           breakdown: [
             { marked: 'Jo', plain: 'Jo', literal: 'which / that which', role: 'relative pronoun', category: 'grammar', tts: 'جو' },
@@ -500,7 +500,7 @@ export const unit = {
           literal: 'This-much quickly defeat don\'t accept.',
           context: 'To Kids • Grit',
           tts: 'اتنی جلدی ہار مت مانو۔',
-          grammarNote: '"Hār mānnā" = "to accept defeat / give up" (opposite: "jīt" = victory!). "Itnī" = so/this much (matching feminine "jaldī").',
+          grammarNote: '"Hār mānnā" means to give up (opposite of "jīt", victory). "Itnī" matches feminine "jaldī".',
           grammarTags: ['negation', 'gender', 'imperative'],
           breakdown: [
             { marked: 'Itnī jaldī', plain: 'Itni jaldi', literal: 'so quickly', role: 'adverbial phrase', category: 'adj', tts: 'اتنی جلدی' },
@@ -516,7 +516,7 @@ export const unit = {
           literal: 'Of-time value to-do should.',
           context: 'Wisdom • Home',
           tts: 'وقت کی قدر کرنی چاہیے۔',
-          grammarNote: '"Chāhiye" + infinitive ("karnī chāhiye") = "should / ought to"! Matches feminine "qadr" (worth/appreciation).',
+          grammarNote: '"Chāhiye" with an infinitive means "should" or "ought to". It agrees with feminine "qadr".',
           grammarTags: ['ka-ki-ke', 'gender', 'majalis'],
           breakdown: [
             { marked: 'Waqt kī', plain: 'Waqt ki', literal: 'of time', role: 'poss. phrase', category: 'grammar' },
@@ -532,7 +532,7 @@ export const unit = {
           literal: 'Work small be or big, honesty with do.',
           context: 'To Kids • Character',
           tts: 'کام چھوٹا ہو یا بڑا، ایمانداری سے کرو۔',
-          grammarNote: '"Ho yā …" = "whether it be … or …"! "Īmān" (faith) + "-dārī" (-ness) = "īmāndārī" (honesty/integrity).',
+          grammarNote: '"Ho yā ..." means "whether it be ... or ...". "Īmān" (faith) plus "-dārī" forms "īmāndārī" (honesty).',
           grammarTags: ['postposition', 'majalis', 'imperative'],
           breakdown: [
             { marked: 'Chhoṭā ho yā baṛā', plain: 'Chhota ho ya bara', literal: 'small or big', role: 'concessive phrase', category: 'adj' },
@@ -547,7 +547,7 @@ export const unit = {
           literal: 'Difficult time also pass-goes.',
           context: 'Wisdom • Comfort',
           tts: 'مشکل وقت بھی گزر جاتا ہے۔',
-          grammarNote: 'Pair "mushkil" (difficult) ↔ "āsān" (easy), and "guzarnā" (to pass — used for time, life, grief, and caravans!).',
+          grammarNote: 'Opposites: "mushkil" (difficult) and "āsān" (easy). "Guzarnā" (to pass) is used for time, life, and grief.',
           grammarTags: ['compound-verb', 'habitual'],
           breakdown: [
             { marked: 'Mushkil waqt', plain: 'Mushkil waqt', literal: 'difficult time', role: 'noun phrase (m.)', category: 'noun', tts: 'مشکل وقت' },

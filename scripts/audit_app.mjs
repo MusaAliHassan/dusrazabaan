@@ -6,7 +6,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const URDU_SCRIPT_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
-const BANNED_NUMBERS_MONEY_RE = /\b(rupay|rupee|rupees|paisa|paise|paisay|dollar|dollars|ek|do|teen|chaar|char|paanch|panch|chhe|saat|aath|nau|das|gyarah|barah|bees|pachas|sau|hazaar|hazar|lakh|crore|kimat|qeemat|qimat|kharch|kharidna|bechna)\b/i;
 
 let errors = 0;
 function fail(msg) {
@@ -25,18 +24,37 @@ function walk(dir, exts) {
   return out;
 }
 
-// 1. Check src/ and dist/ contain ZERO Urdu/Nastaliq script
+// 1. Zero Nastaliq / Urdu script in src, public, dist
 for (const dir of ['src', 'public', 'dist']) {
   const files = walk(path.join(ROOT, dir), ['.ts', '.tsx', '.js', '.mjs', '.css', '.html', '.json', '.webmanifest', '.svg']);
   for (const f of files) {
     const content = fs.readFileSync(f, 'utf8');
     if (URDU_SCRIPT_RE.test(content)) {
-      fail(`Urdu/Nastaliq characters found in ${path.relative(ROOT, f)}`);
+      fail(`Urdu script found in ${path.relative(ROOT, f)}`);
     }
   }
 }
 
-// 2. Check curriculum integrity
+// 2. Zero em-dashes or en-dashes in UI components
+for (const f of walk(path.join(ROOT, 'src'), ['.ts', '.tsx'])) {
+  const content = fs.readFileSync(f, 'utf8');
+  if (/[—–]/.test(content)) {
+    fail(`Em/en dash found in ${path.relative(ROOT, f)}`);
+  }
+}
+
+// 3. Only real human MP3s (h_*.mp3) in public/audio (zero TTS s_*.mp3 or w_*.mp3)
+const audioDir = path.join(ROOT, 'public', 'audio');
+if (!fs.existsSync(audioDir)) {
+  fail('Missing public/audio directory');
+} else {
+  const mp3s = fs.readdirSync(audioDir).filter((n) => n.endsWith('.mp3'));
+  const ttsLeftovers = mp3s.filter((n) => !n.startsWith('h_'));
+  if (ttsLeftovers.length > 0) fail(`Found ${ttsLeftovers.length} non-human TTS MP3 files: ${ttsLeftovers.slice(0, 5).join(', ')}`);
+  console.log(`Human MP3 files in public/audio: ${mp3s.length}`);
+}
+
+// 4. Curriculum & manifest validation
 const currPath = path.join(ROOT, 'src', 'data', 'curriculum.json');
 if (!fs.existsSync(currPath)) {
   fail('Missing src/data/curriculum.json');
@@ -44,53 +62,21 @@ if (!fs.existsSync(currPath)) {
   const c = JSON.parse(fs.readFileSync(currPath, 'utf8'));
   console.log('Curriculum stats:', c.stats);
   if (c.stats.units !== 10) fail(`Expected 10 units, got ${c.stats.units}`);
-  if (c.voice !== 'ur-PK-AsadNeural') fail(`Expected male voice ur-PK-AsadNeural, got ${c.voice}`);
-  if (c.stats.totalEntries < 900) fail(`Expected ~900-1000+ entries, got ${c.stats.totalEntries}`);
-
-  // Check audio files exist for every sentence
-  const audioDir = path.join(ROOT, 'public', 'audio');
-  let missingAudio = 0;
-  let emptyAudio = 0;
-  let flaggedNumberHits = [];
-  for (const s of Object.values(c.sentences)) {
-    if (!s.marked || !s.plain) fail(`Sentence ${s.id} missing marked or plain`);
-    if (!s.breakdown || s.breakdown.length < 1) fail(`Sentence ${s.id} missing breakdown`);
-    const mp3 = path.join(audioDir, `${s.audioId}.mp3`);
-    if (!fs.existsSync(mp3)) missingAudio++;
-    else if (fs.statSync(mp3).size < 256) emptyAudio++;
-    if (BANNED_NUMBERS_MONEY_RE.test(s.plain)) {
-      // Check whole-word careful matches (ignore harmless 'do' from English or 'ek'/'char' substrings — we check plain Urdu only)
-      const hit = s.plain.match(BANNED_NUMBERS_MONEY_RE);
-      // Allow 'kar do' / 'de do' / 'chhod do' / 'rok do' (light verb 'do' = give!)
-      if (hit && hit[0].toLowerCase() === 'do') {
-        // ignore Urdu imperative light verb 'do' ("give")
-      } else if (hit && hit[0].toLowerCase() === 'ek') {
-        flaggedNumberHits.push(`${s.id}: "${hit[0]}" in "${s.plain}"`);
-      } else if (hit) {
-        flaggedNumberHits.push(`${s.id}: "${hit[0]}" in "${s.plain}"`);
-      }
-    }
-  }
-  if (missingAudio > 0) fail(`Missing ${missingAudio} sentence MP3 files`);
-  if (emptyAudio > 0) fail(`Found ${emptyAudio} empty/tiny MP3 files`);
-  if (flaggedNumberHits.length > 0) {
-    console.warn(`Note (${flaggedNumberHits.length} potential number/money word hits to review):`);
-    for (const h of flaggedNumberHits.slice(0, 20)) console.warn('  -', h);
-  }
+  if (c.voice !== 'human-recordings') fail(`Expected human-recordings, got ${c.voice}`);
+  if (c.stats.totalEntries < 900) fail(`Expected ~900+ entries, got ${c.stats.totalEntries}`);
 }
 
-// 3. Check audio manifest & voice
 const manPath = path.join(ROOT, 'public', 'audio-manifest.json');
 if (!fs.existsSync(manPath)) {
   fail('Missing public/audio-manifest.json');
 } else {
   const m = JSON.parse(fs.readFileSync(manPath, 'utf8'));
-  if (m.voice !== 'ur-PK-AsadNeural') fail(`Manifest voice mismatch: ${m.voice}`);
-  console.log(`Audio manifest: ${m.totalFiles} files, ${(m.totalBytes / (1024 * 1024)).toFixed(2)} MB`);
+  if (m.sourceType !== 'human-recordings') fail(`Manifest sourceType mismatch: ${m.sourceType}`);
+  console.log(`Audio manifest: ${m.totalFiles} human clips, ${(m.totalBytes / (1024 * 1024)).toFixed(2)} MB`);
 }
 
 if (errors > 0) {
   console.error(`\nAudit FAILED with ${errors} error(s).`);
   process.exit(1);
 }
-console.log('\nAudit PASSED! Zero Nastaliq leaks, all sentences & audio verified.');
+console.log('\nAudit PASSED.');

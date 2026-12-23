@@ -1,134 +1,155 @@
 import { useState } from 'react';
-import { Volume2, BookOpen, Sparkles } from 'lucide-react';
-import type { BreakdownToken, ScriptMode, SentenceItem, TokenRole, VocabIndexItem } from '../types';
-import { playClip, playSfx } from '../lib/audio';
+import { Volume2 } from 'lucide-react';
+import type { AudioManifest, BreakdownToken, ScriptMode, SentenceItem, TokenRole } from '../types';
+import { normWordKey, playClip, playSfx } from '../lib/audio';
 import { RomanText } from './RomanText';
 
+// Restrained 5-tone editorial palette (calm ink tints, 1px hairline borders)
 const ROLE_STYLES: Record<TokenRole, string> = {
-  pronoun: 'bg-sky-100 text-sky-900 border-sky-300 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-700',
-  verb: 'bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-700',
-  noun: 'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-700',
-  adj: 'bg-lime-100 text-lime-900 border-lime-300 dark:bg-lime-950/60 dark:text-lime-200 dark:border-lime-700',
-  postposition: 'bg-purple-100 text-purple-900 border-purple-300 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-700',
-  grammar: 'bg-indigo-100 text-indigo-900 border-indigo-300 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-700',
-  polite: 'bg-teal-100 text-teal-900 border-teal-300 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-700',
-  negation: 'bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-700',
-  question: 'bg-orange-100 text-orange-900 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-700',
-  izafat: 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-300 dark:bg-fuchsia-950/60 dark:text-fuchsia-200 dark:border-fuchsia-700',
-  majalis: 'bg-blue-100 text-blue-900 border-blue-300 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-700',
-  poetic: 'bg-pink-100 text-pink-900 border-pink-300 dark:bg-pink-950/60 dark:text-pink-200 dark:border-pink-700',
-  expression: 'bg-yellow-100 text-yellow-900 border-yellow-300 dark:bg-yellow-950/60 dark:text-yellow-200 dark:border-yellow-700',
+  verb: 'bg-[#eaf0eb] text-[#1f4433] border-[#c5d4c8] dark:bg-[#1e2a23] dark:text-[#b2d3be] dark:border-[#34493c]',
+  noun: 'bg-[#f4eee2] text-[#5c3d16] border-[#e0d2b8] dark:bg-[#2b241a] dark:text-[#dfc294] dark:border-[#493b28]',
+  adj: 'bg-[#f4eee2] text-[#5c3d16] border-[#e0d2b8] dark:bg-[#2b241a] dark:text-[#dfc294] dark:border-[#493b28]',
+  expression: 'bg-[#f4eee2] text-[#5c3d16] border-[#e0d2b8] dark:bg-[#2b241a] dark:text-[#dfc294] dark:border-[#493b28]',
+  pronoun: 'bg-[#e9eef3] text-[#284056] border-[#c8d4df] dark:bg-[#1d252d] dark:text-[#b0c6dc] dark:border-[#32414f]',
+  postposition: 'bg-[#e9eef3] text-[#284056] border-[#c8d4df] dark:bg-[#1d252d] dark:text-[#b0c6dc] dark:border-[#32414f]',
+  grammar: 'bg-[#e9eef3] text-[#284056] border-[#c8d4df] dark:bg-[#1d252d] dark:text-[#b0c6dc] dark:border-[#32414f]',
+  polite: 'bg-[#e9eef3] text-[#284056] border-[#c8d4df] dark:bg-[#1d252d] dark:text-[#b0c6dc] dark:border-[#32414f]',
+  negation: 'bg-[#f4e8e8] text-[#6d2626] border-[#e0c4c4] dark:bg-[#2e1e1e] dark:text-[#e3b2b2] dark:border-[#4c3030]',
+  question: 'bg-[#f4e8e8] text-[#6d2626] border-[#e0c4c4] dark:bg-[#2e1e1e] dark:text-[#e3b2b2] dark:border-[#4c3030]',
+  izafat: 'bg-[#f4eae3] text-[#7a3c1d] border-[#dfcabd] dark:bg-[#2f221b] dark:text-[#e3b99f] dark:border-[#4f382b]',
+  majalis: 'bg-[#f4eae3] text-[#7a3c1d] border-[#dfcabd] dark:bg-[#2f221b] dark:text-[#e3b99f] dark:border-[#4f382b]',
+  poetic: 'bg-[#f4eae3] text-[#7a3c1d] border-[#dfcabd] dark:bg-[#2f221b] dark:text-[#e3b99f] dark:border-[#4f382b]',
 };
 
 interface BreakdownPanelProps {
   sentence: SentenceItem;
   scriptMode: ScriptMode;
-  vocabLookup: Map<string, VocabIndexItem>;
+  audioManifest: AudioManifest | null;
   soundEffects: boolean;
   compact?: boolean;
 }
 
-function normKey(plain: string): string {
-  return plain
-    .toLowerCase()
-    .replace(/['’‘ʻʼ.,?!;:"()\-–—]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+function getTokenSubAudio(manifest: AudioManifest | null, plain: string): Array<{ label: string; audioId: string }> {
+  if (!manifest?.wordMap) return [];
+  const full = normWordKey(plain);
+  if (full && manifest.wordMap[full]) {
+    return [{ label: plain.replace(/[.,?!]+$/, ''), audioId: manifest.wordMap[full] }];
+  }
+  const hits: Array<{ label: string; audioId: string }> = [];
+  const seen = new Set<string>();
+  for (const part of full.split(' ')) {
+    const aid = manifest.wordMap[part];
+    if (part && aid && !seen.has(aid)) {
+      seen.add(aid);
+      hits.push({ label: part, audioId: aid });
+    }
+  }
+  return hits;
 }
 
 export function BreakdownPanel({
   sentence,
   scriptMode,
-  vocabLookup,
+  audioManifest,
   soundEffects,
   compact = false,
 }: BreakdownPanelProps) {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(compact ? null : 0);
-  const [playingIdx, setPlayingIdx] = useState<number | null>(null);
+  const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
 
   const selected: BreakdownToken | null = selectedIdx !== null ? sentence.breakdown[selectedIdx] ?? null : null;
+  const selectedClips = selected ? getTokenSubAudio(audioManifest, selected.plain) : [];
 
   const handleTokenTap = (tok: BreakdownToken, idx: number) => {
     setSelectedIdx((prev) => (prev === idx && compact ? null : idx));
-    const entry = vocabLookup.get(normKey(tok.plain));
-    if (entry?.audioId) {
-      setPlayingIdx(idx);
-      playClip(entry.audioId, {
-        onEnd: () => setPlayingIdx(null),
-      });
+    const clips = getTokenSubAudio(audioManifest, tok.plain);
+    if (clips.length === 1) {
+      setPlayingAudioId(clips[0].audioId);
+      playClip(clips[0].audioId, { onEnd: () => setPlayingAudioId(null) });
     } else {
       playSfx('tap', soundEffects);
     }
   };
 
   return (
-    <div className={`rounded-2xl border-2 border-[var(--dz-border)] bg-[var(--dz-surface-alt)]/70 ${compact ? 'p-3' : 'p-4'} space-y-3`}>
+    <div className={`rounded-xl border border-[var(--dz-border)] bg-[var(--dz-surface-alt)]/55 ${compact ? 'p-3' : 'p-4'} space-y-3`}>
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--dz-muted)]">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Sentence Breakdown</span>
-        </div>
-        <span className="text-[11px] font-semibold text-[var(--dz-muted)]">Tap any piece</span>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dz-muted)]">
+          Breakdown
+        </span>
+        <span className="text-[11px] text-[var(--dz-muted)]">Tap a chunk for notes and audio</span>
       </div>
 
-      {/* Interactive token chips */}
       <div className="flex flex-wrap gap-2">
         {sentence.breakdown.map((tok, idx) => {
           const isSelected = selectedIdx === idx;
-          const vEntry = vocabLookup.get(normKey(tok.plain));
-          const hasAudio = Boolean(vEntry?.audioId);
+          const clips = getTokenSubAudio(audioManifest, tok.plain);
           return (
             <button
               key={`${sentence.id}_b_${idx}`}
               type="button"
               onClick={() => handleTokenTap(tok, idx)}
-              className={`group flex flex-col items-start text-left px-3 py-2 rounded-xl border-2 transition-all ${
+              className={`flex flex-col items-start text-left px-3 py-1.5 rounded-lg border transition ${
                 ROLE_STYLES[tok.category]
-              } ${isSelected ? 'ring-2 ring-[var(--dz-primary)] scale-[1.03] shadow-sm' : 'hover:brightness-95'} ${
-                playingIdx === idx ? 'animate-pulse' : ''
-              }`}
+              } ${isSelected ? 'ring-1 ring-[var(--dz-primary)] border-[var(--dz-primary)]' : 'hover:opacity-90'}`}
             >
               <div className="flex items-center gap-1.5">
                 <RomanText marked={tok.marked} plain={tok.plain} mode={scriptMode} size="sm" />
-                {hasAudio && <Volume2 className="w-3 h-3 opacity-60 shrink-0" />}
+                {clips.length > 0 && (
+                  <Volume2 className={`w-3 h-3 opacity-65 shrink-0 ${playingAudioId === clips[0]?.audioId ? 'opacity-100' : ''}`} />
+                )}
               </div>
-              <span className="text-[11px] font-semibold opacity-80 leading-tight mt-0.5">{tok.literal}</span>
+              <span className="text-[11px] opacity-80 leading-tight mt-0.5">{tok.literal}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active token detail */}
       {selected && (
-        <div className="rounded-xl bg-[var(--dz-surface)] border border-[var(--dz-border)] p-3 text-sm animate-dz-pop">
+        <div className="rounded-lg bg-[var(--dz-surface)] border border-[var(--dz-border)] p-3 text-sm animate-dz-pop space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div>
               <RomanText marked={selected.marked} plain={selected.plain} mode={scriptMode} size="md" inline />
-              <p className="text-xs text-[var(--dz-muted)] font-medium mt-0.5">
-                Literally: <span className="font-bold text-[var(--dz-text)]">“{selected.literal}”</span>
+              <p className="text-xs text-[var(--dz-muted)] mt-0.5">
+                Literal: <span className="font-semibold text-[var(--dz-text)]">{selected.literal}</span>
               </p>
             </div>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide border shrink-0 ${ROLE_STYLES[selected.category]}`}>
+            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${ROLE_STYLES[selected.category]}`}>
               {selected.role}
             </span>
           </div>
           {selected.note && (
-            <p className="text-xs text-[var(--dz-muted)] mt-2 pt-2 border-t border-[var(--dz-border)] leading-relaxed">
+            <p className="text-xs text-[var(--dz-muted)] pt-2 border-t border-[var(--dz-border)] leading-relaxed">
               {selected.note}
             </p>
+          )}
+          {selectedClips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[11px] text-[var(--dz-muted)]">Audio:</span>
+              {selectedClips.map((c) => (
+                <button
+                  key={c.audioId}
+                  type="button"
+                  onClick={() => {
+                    setPlayingAudioId(c.audioId);
+                    playClip(c.audioId, { onEnd: () => setPlayingAudioId(null) });
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--dz-border)] bg-[var(--dz-surface-alt)] text-[11px] font-medium text-[var(--dz-primary)] hover:border-[var(--dz-primary)]"
+                >
+                  <Volume2 className="w-3 h-3" />
+                  <span>{c.label}</span>
+                </button>
+              ))}
+            </div>
           )}
         </div>
       )}
 
-      {/* Literal gloss + in-context grammar insight */}
-      <div className="space-y-1.5 pt-1 border-t border-[var(--dz-border)]/70">
+      <div className="space-y-1.5 pt-2 border-t border-[var(--dz-border)]/70">
         <p className="text-xs text-[var(--dz-muted)]">
-          <span className="font-bold">Literal flow:</span> <span className="italic">{sentence.literal}</span>
+          <span className="font-semibold text-[var(--dz-text)]">Literal order:</span> <span className="italic">{sentence.literal}</span>
         </p>
-        <div className="flex items-start gap-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-2.5">
-          <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-xs leading-relaxed text-amber-950 dark:text-amber-100">{sentence.grammarNote}</p>
-        </div>
+        <p className="text-xs leading-relaxed text-[var(--dz-text)]/90">{sentence.grammarNote}</p>
       </div>
     </div>
   );

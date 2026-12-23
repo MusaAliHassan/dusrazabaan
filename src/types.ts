@@ -136,11 +136,14 @@ export interface CurriculumData {
 }
 
 export interface AudioManifest {
-  voice: string;
+  sourceType: 'human-recordings';
+  attribution: string;
   totalFiles: number;
   totalBytes: number;
   units: Record<string, string[]>;
   wordClips: string[];
+  wordMap: Record<string, string>;
+  sentenceMap: Record<string, string>;
 }
 
 export type ExerciseKind =
